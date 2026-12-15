@@ -1,0 +1,24 @@
+{
+  "ultima_ejecucion_bot": "15/12/2026 15:36:32 (PY)",
+  "dmh_fecha_parte_concepcion": "15/12/2026",
+  "dmh_hora_lectura_oficial": "07:00 AM (Hora oficial regla DMH)",
+  "dmh_cabecera_servidor": "No informado",
+  "dmh_automatica_sensor": "No disponible",
+  "dmh_lluvia_auto_conc_mm": null,
+  "dmh_fechas_por_estacion": {
+    "concepcion": "15/12/2026",
+    "vallemi": "15/12/2026",
+    "isla_margarita": "15/12/2026",
+    "puerto_murtinho": "14/12/2026",
+    "fuerte_olimpo": "15/12/2026",
+    "bahia_negra": "15/12/2026",
+    "ladario": "14/12/2026",
+    "rosario": "11/12/2026",
+    "asuncion": "15/12/2026",
+    "paso_de_patria": "15/12/2026",
+    "rio_ypane": "15/12/2026"
+  },
+  "open_meteo_actualizacion": "Sincronizado 15/12/2026 15:36 PY (ciclo 6h)",
+  "noaa_oni_ultimo_valor": 2.73,
+  "noaa_nino34_semanal": 3.6
+}

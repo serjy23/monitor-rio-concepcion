@@ -1,0 +1,36 @@
+name: Actualización Diaria Río Concepción
+
+on:
+  schedule:
+    - cron: "30 13 * * *"  # 10:30 AM hora de Paraguay (luego del parte DMH)
+    - cron: "0 18 * * *"   # 15:00 PM respaldo
+  workflow_dispatch:       # Permite ejecutarlo manualmente desde GitHub
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar modelo y actualizar proyecciones
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python rio_concepcion_ml.py
+
+      - name: Guardar datos actualizados en GitHub
+        run: |
+          git config user.name "HydroBot"
+          git config user.email "bot@users.noreply.github.com"
+          git add datos_rio_concepcion/
+          git diff --staged --quiet || git commit -m "Actualización diaria $(date +%F)"
+          git push
