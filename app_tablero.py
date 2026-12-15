@@ -200,6 +200,207 @@ def construir_grafico_adaptativo(df_hist: pd.DataFrame, df_proj: pd.DataFrame, t
 
 def renderizar_mapa_concepcion(nivel_evaluado: float, etiqueta_fecha: str, tema: dict):
     """
+    Mapa territorial de Concepción con ubicación geográfica real por cuadrantes,
+    polígonos sombreados y causa específica de afectación (río, arroyo o lluvia).
+    """
+    lluvia_48h = 0.0
+    if "lluvia_conc" in df_hist.columns:
+        lluvia_48h = float(df_hist["lluvia_conc"].dropna().tail(2).sum())
+
+    # Penalización en metros para arroyos/drenajes internos cuando hubo lluvias fuertes (> 40 mm en 48h)
+    ajuste_lluvia_interna = min(0.85, max(0.0, (lluvia_48h - 40.0) / 140.0))
+
+    # (Nombre, Zona, Lat, Lon, Cota río m, Es drenaje interno, Radio polígono, Causa principal, Descripción)
+    sectores_base = [
+        # --- NORTE (AL NORTE DEL CENTRO / AV. PINEDO) ---
+        (
+            "San José Olero", "Norte (Detrás del muro)", -23.3949, -57.4561, 7.45, True, 0.0028,
+            "🌊 Crecida Río Paraguay + Filtración muro",
+            "Extremo noroeste; zona de olerías afectada por el avance del río detrás del muro norte y lluvias."
+        ),
+        (
+            "Barrio Inmaculada", "Norte", -23.3952, -57.4494, 7.60, True, 0.0028,
+            "🏞️ Arroyo Calaverita + Crecida Río",
+            "Sector norte afectado por el repunte del río Paraguay y el desborde del Arroyo Calaverita."
+        ),
+        (
+            "Sector Calaverita (San Roque)", "Norte", -23.3918, -57.4435, 7.55, True, 0.0026,
+            "🏞️ Desborde Arroyo Calaverita + Lluvia",
+            "Cauce del Arroyo Calaverita represado por el nivel alto del río y escurrimiento pluvial."
+        ),
+        (
+            "Barrio Redención", "Extremo Norte", -23.3885, -57.4410, 7.70, True, 0.0028,
+            "🏞️ Arroyo Calaverita + Lluvia intensa",
+            "Comunidad norte afectada por desborde del Arroyo Calaverita y saturación de drenajes."
+        ),
+        (
+            "Barrio Itacurubí", "Noreste", -23.3955, -57.4310, 8.15, True, 0.0032,
+            "🌧️ Lluvias + Cañadas locales",
+            "Sectores bajos cercanos a cañadas internas con acumulación pluvial."
+        ),
+        (
+            "Campus FCEA - UNC", "Noreste Alto", -23.3895, -57.4195, 10.20, False, 0.0036,
+            "⛰️ Cota alta (Sin afectación fluvial)",
+            "Zona elevada fuera del alcance de crecidas históricas; punto seguro de referencia."
+        ),
+
+        # --- OESTE Y CENTRO ---
+        (
+            "Isla Chaco'i / Isla Bonita", "Oeste (Insular)", -23.4045, -57.4585, 6.20, False, 0.0038,
+            "🌊 Crecida directa Río Paraguay",
+            "Zona insular frente al puerto; anegamiento directo por altura del río y evacuación fluvial."
+        ),
+        (
+            "Puerto Antiguo / Muelle", "Centro-Oeste (Ribera)", -23.4055, -57.4470, 7.20, False, 0.0022,
+            "🌊 Crecida Río + Socavación estructural",
+            "Muelle histórico con hundimientos y peligro de derrumbe por socavación del río."
+        ),
+        (
+            "Centro Urbano / Catedral", "Centro Alto", -23.4035, -57.4355, 9.60, False, 0.0034,
+            "⛰️ Cota alta (Sin afectación fluvial)",
+            "Casco urbano elevado; resguardo frente a crecidas del río."
+        ),
+
+        # --- SUR (AL SUR DEL CENTRO / AV. PINEDO) ---
+        (
+            "Barrio San Antonio / A. Guasu", "Sur-Oeste", -23.4135, -57.4445, 6.90, True, 0.0034,
+            "🏞️ Arroyo Guasu + Río (Efecto tapón)",
+            "El río alto bloquea la salida del Arroyo Guasu; depende de estación de bombeo."
+        ),
+        (
+            "Zanja León / Barrio Fátima", "Sur-Centro", -23.4150, -57.4350, 7.80, True, 0.0032,
+            "🌧️ Canal Zanja León + Lluvia urbana",
+            "Corredor de drenaje pluvial crítico; desborda con lluvias intensas al estar frenado el desagüe."
+        ),
+        (
+            "Puente Nanawa / Ruta PY05", "Extremo Sur", -23.4557, -57.4458, 8.50, False, 0.0038,
+            "🌊 Crecida Río en valle de inundación",
+            "Terraplén vial de acceso al puente; monitoreo crítico si se acerca al récord de 8,66 m."
+        ),
+    ]
+
+    filas = []
+    features_geojson = []
+
+    for idx, (nombre, zona, lat, lon, cota, es_interno, radio_deg, causa, desc) in enumerate(sectores_base):
+        cota_efectiva = cota - (ajuste_lluvia_interna if es_interno else 0.0)
+        margen_cm = (cota_efectiva - nivel_evaluado) * 100
+
+        if margen_cm <= 0:
+            estado = "🔴 Bajo agua / Impacto directo"
+            color = "#DC2626"
+            detalle = f"Afectado (superado por {abs(margen_cm):.0f} cm)"
+        elif margen_cm <= 45:
+            estado = "🟠 Alerta alta / Saturación"
+            color = "#EA580C"
+            detalle = f"Riesgo inminente (a {margen_cm:.0f} cm de cota crítica)"
+        else:
+            estado = "🟢 Zona alta / Sin desborde"
+            color = "#16A34A"
+            detalle = f"Resguardo de {margen_cm:.0f} cm sobre el nivel evaluado"
+
+        filas.append({
+            "id": str(idx),
+            "Sector / Barrio": nombre,
+            "Ubicación": zona,
+            "lat": lat,
+            "lon": lon,
+            "Estado": estado,
+            "Causa Principal": causa,
+            "Color": color,
+            "Detalle": detalle,
+            "Situación Operativa": desc,
+        })
+
+        angulos = np.linspace(0, 2 * np.pi, 9)
+        coords_poli = [
+            [
+                round(lon + radio_deg * 1.15 * np.cos(a), 6),
+                round(lat + radio_deg * np.sin(a), 6),
+            ]
+            for a in angulos
+        ]
+        features_geojson.append({
+            "type": "Feature",
+            "id": str(idx),
+            "properties": {"name": nombre},
+            "geometry": {"type": "Polygon", "coordinates": [coords_poli]},
+        })
+
+    df_mapa = pd.DataFrame(filas)
+    geojson_zonas = {"type": "FeatureCollection", "features": features_geojson}
+
+    fig_map = go.Figure()
+    usar_map_nuevo = hasattr(go, "Scattermap") and hasattr(go, "Choroplethmap")
+
+    choro_cls = go.Choroplethmap if usar_map_nuevo else go.Choroplethmapbox
+    mapa_colores = {
+        "🔴 Bajo agua / Impacto directo": 0,
+        "🟠 Alerta alta / Saturación": 1,
+        "🟢 Zona alta / Sin desborde": 2,
+    }
+    z_vals = [mapa_colores[e] for e in df_mapa["Estado"]]
+
+    fig_map.add_trace(choro_cls(
+        geojson=geojson_zonas,
+        locations=df_mapa["id"],
+        z=z_vals,
+        zmin=0,
+        zmax=2,
+        colorscale=[
+            [0.0, "rgba(220, 38, 38, 0.36)"],
+            [0.5, "rgba(234, 88, 12, 0.34)"],
+            [1.0, "rgba(22, 163, 74, 0.28)"],
+        ],
+        showscale=False,
+        marker_line_width=2,
+        marker_line_color=df_mapa["Color"],
+        hoverinfo="skip",
+    ))
+
+    scatter_cls = go.Scattermap if usar_map_nuevo else go.Scattermapbox
+    for estado_grp, grp in df_mapa.groupby("Estado"):
+        fig_map.add_trace(scatter_cls(
+            lat=grp["lat"],
+            lon=grp["lon"],
+            mode="markers+text",
+            name=estado_grp,
+            marker=dict(size=12, color=grp["Color"], opacity=0.95),
+            text=grp["Sector / Barrio"],
+            textposition="top center",
+            textfont=dict(size=11, color=tema["text_main"]),
+            customdata=np.stack([grp["Ubicación"], grp["Causa Principal"], grp["Detalle"], grp["Situación Operativa"]], axis=-1),
+            hovertemplate=(
+                "<b>%{text}</b> (%{customdata[0]})<br>"
+                "<b>Causa:</b> %{customdata[1]}<br>"
+                "<b>Situación:</b> %{customdata[2]}<br>"
+                "<i>%{customdata[3]}</i><extra></extra>"
+            ),
+        ))
+
+    layout_geo = dict(
+        style=tema["map_style"],
+        center=dict(lat=-23.402, lon=-57.441),
+        zoom=12.6,
+    )
+    geo_key = "map" if usar_map_nuevo else "mapbox"
+    fig_map.update_layout(**{
+        geo_key: layout_geo,
+        "margin": dict(l=0, r=0, t=44, b=0),
+        "height": 550,
+        "title": f"Mapa Territorial de Concepción — {etiqueta_fecha} ({nivel_evaluado:.2f} m | Lluvia 48h: {lluvia_48h:.0f} mm)",
+        "legend": dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0),
+        "paper_bgcolor": "rgba(0,0,0,0)",
+        "font": dict(color=tema["text_main"]),
+    })
+
+    st.plotly_chart(fig_map, use_container_width=True)
+    st.dataframe(
+        df_mapa[["Sector / Barrio", "Ubicación", "Estado", "Causa Principal", "Detalle", "Situación Operativa"]],
+        use_container_width=True,
+        hide_index=True,
+    )
+    """
     Mapa territorial de Concepción con polígonos por sector, etiquetas fijas
     y ajuste por lluvia acumulada reciente (desborde de arroyos internos Calaverita y Guasu).
     """
