@@ -199,63 +199,156 @@ def construir_grafico_adaptativo(df_hist: pd.DataFrame, df_proj: pd.DataFrame, t
 
 
 def renderizar_mapa_concepcion(nivel_evaluado: float, etiqueta_fecha: str, tema: dict):
-    sectores = [
-        ("Isla Chaco'i (Ribera)", -23.4045, -57.4545, 6.20, 26, "Zona insular baja; evacuación temprana por vía fluvial."),
-        ("Barrio San Antonio (Sector Bajo)", -23.4135, -57.4455, 6.90, 24, "Ribera sur y desembocadura de drenajes; requiere bombeo continuo."),
-        ("Cuenca Arroyo Guasu (Tramo Bajo)", -23.4170, -57.4360, 7.15, 25, "Efecto 'palangana': el río frena el desagüe pluvial y represa el arroyo."),
-        ("Puerto Antiguo / Ribera Centro", -23.4055, -57.4445, 7.30, 22, "Zona con peligro de derrumbe en muelle; evacuación preventiva."),
-        ("Barrio Calaverita (Sector Bajo)", -23.4210, -57.4310, 7.85, 22, "Vulnerable a acumulación pluvial y desborde indirecto sobre 7,80 m."),
-        ("Barrio Itacurubí (Bordes bajos)", -23.3940, -57.4390, 8.10, 22, "Afectación en sectores bajos cercanos a cañadas al superar 8,00 m."),
-        ("Acceso Puente Nanawa / Ruta PY05", -23.4315, -57.4385, 8.45, 24, "Terraplén vial; monitoreo crítico al acercarse al récord de 8,66 m."),
-        ("Centro Urbano Alto / Catedral", -23.4030, -57.4340, 9.50, 20, "Cota urbana elevada; zona segura y punto de referencia."),
-        ("Campus FCEA - UNC / Zona Alta", -23.3910, -57.4220, 10.20, 20, "Cota alta fuera del alcance de crecidas históricas."),
+    """
+    Mapa territorial de Concepción con polígonos por sector, etiquetas fijas
+    y ajuste por lluvia acumulada reciente (desborde de arroyos internos Calaverita y Guasu).
+    """
+    # Calcular lluvia acumulada reciente (últimas 48h en Concepción) para ajustar arroyos internos
+    lluvia_48h = 0.0
+    if "lluvia_conc" in df_hist.columns:
+        lluvia_48h = float(df_hist["lluvia_conc"].dropna().tail(2).sum())
+
+    # Penalización en metros para zonas de arroyo/drenaje interno si llovió fuerte (> 50 mm en 48h)
+    ajuste_lluvia_interna = min(0.85, max(0.0, (lluvia_48h - 40.0) / 140.0))
+
+    # (Nombre, Lat, Lon, Cota río m, Es arroyo/drenaje interno, Semiancho polígono, Descripción)
+    sectores_base = [
+        # --- OESTE (ISLA) ---
+        ("Isla Chaco'i / Isla Bonita", -23.4040, -57.4565, 6.20, False, 0.0042, "Oeste · Zona insular frente al puerto; evacuación por vía fluvial."),
+        # --- NORTE (AL NORTE DE AV. PINEDO) ---
+        ("Barrio Calaverita (Norte)", -23.3930, -57.4415, 7.65, True, 0.0032, "Norte (San Roque) · Desborde del Arroyo Calaverita y saturación pluvial."),
+        ("Barrio Redención (Norte)", -23.3880, -57.4390, 7.75, True, 0.0032, "Norte · Comunidad afectada por el desborde del Arroyo Calaverita."),
+        ("Punta Pinedo Norte", -23.3990, -57.4470, 7.60, False, 0.0025, "Norte · Extremo norte de la franja costera."),
+        ("Barrio Itacurubí (Noreste)", -23.3955, -57.4295, 8.15, True, 0.0035, "Noreste · Sectores bajos cercanos a cañadas y drenajes."),
+        ("Campus FCEA - UNC (Noreste)", -23.3895, -57.4195, 10.20, False, 0.0038, "Noreste · Cota alta segura fuera del alcance de crecidas."),
+        # --- CENTRO / RIBERA ---
+        ("Puerto Antiguo / Muelle", -23.4055, -57.4470, 7.20, False, 0.0022, "Centro-Oeste · Socavación activa y peligro de derrumbe en el muelle."),
+        ("Centro Urbano / Catedral", -23.4035, -57.4355, 9.60, False, 0.0036, "Centro · Casco urbano elevado; zona segura de referencia."),
+        # --- SUR (AL SUR DE AV. PINEDO) ---
+        ("Barrio San Antonio / A. Guasu", -23.4135, -57.4445, 6.90, True, 0.0036, "Sur · Desembocadura del Arroyo Guasu y estación de bombeo."),
+        ("Zanja León / Barrio Fátima", -23.4150, -57.4350, 7.80, True, 0.0034, "Sur-Centro · Corredor de drenaje pluvial crítico ante lluvias intensas."),
+        ("San José Obrero / Inmaculada", -23.4215, -57.4380, 8.05, True, 0.0036, "Sur · Zona residencial baja con riesgo por repunte y lluvias."),
+        ("Puente Nanawa / Ruta PY05", -23.4557, -57.4458, 8.50, False, 0.0038, "Extremo Sur · Terraplén de acceso al puente sobre el río Paraguay."),
     ]
 
     filas = []
-    for nombre, lat, lon, cota, radio, desc in sectores:
-        margen_cm = (cota - nivel_evaluado) * 100
+    features_geojson = []
+
+    for idx, (nombre, lat, lon, cota, es_interno, radio_deg, desc) in enumerate(sectores_base):
+        cota_efectiva = cota - (ajuste_lluvia_interna if es_interno else 0.0)
+        margen_cm = (cota_efectiva - nivel_evaluado) * 100
+
         if margen_cm <= 0:
-            estado, color = "🔴 Anegado / Impacto directo", "#DC2626"
-            detalle = f"Superado por {abs(margen_cm):.0f} cm (cota crítica: {cota:.2f} m)"
+            estado = "🔴 Bajo agua / Impacto directo"
+            color = "#DC2626"
+            detalle = f"Afectado (superado por {abs(margen_cm):.0f} cm)"
         elif margen_cm <= 45:
-            estado, color = "🟠 Riesgo alto / Saturación", "#EA580C"
-            detalle = f"A solo {margen_cm:.0f} cm de la cota crítica ({cota:.2f} m)"
+            estado = "🟠 Alerta alta / Saturación"
+            color = "#EA580C"
+            detalle = f"Riesgo inminente (a {margen_cm:.0f} cm de cota crítica)"
         else:
-            estado, color = "🟢 Zona alta / Sin desborde", "#16A34A"
+            estado = "🟢 Zona alta / Sin desborde"
+            color = "#16A34A"
             detalle = f"Resguardo de {margen_cm:.0f} cm sobre el nivel evaluado"
+
         filas.append({
-            "Sector": nombre, "lat": lat, "lon": lon, "Cota Crítica (m)": cota,
-            "Estado": estado, "Color": color, "Detalle": detalle, "Descripción": desc, "Radio": radio,
+            "id": str(idx),
+            "Sector": nombre,
+            "lat": lat,
+            "lon": lon,
+            "Cota Río (m)": cota,
+            "Estado": estado,
+            "Color": color,
+            "Detalle": detalle,
+            "Descripción": desc,
+        })
+
+        # Construir polígono octogonal alrededor del centro del barrio para sombreado real
+        angulos = np.linspace(0, 2 * np.pi, 9)
+        coords_poli = [
+            [
+                round(lon + radio_deg * 1.15 * np.cos(a), 6),
+                round(lat + radio_deg * np.sin(a), 6),
+            ]
+            for a in angulos
+        ]
+        features_geojson.append({
+            "type": "Feature",
+            "id": str(idx),
+            "properties": {"name": nombre},
+            "geometry": {"type": "Polygon", "coordinates": [coords_poli]},
         })
 
     df_mapa = pd.DataFrame(filas)
-    fig_map = go.Figure()
-    usar_scattermap = hasattr(go, "Scattermap")
+    geojson_zonas = {"type": "FeatureCollection", "features": features_geojson}
 
+    fig_map = go.Figure()
+    usar_map_nuevo = hasattr(go, "Scattermap") and hasattr(go, "Choroplethmap")
+
+    # 1. Capa de polígonos sombreados por estado
+    choro_cls = go.Choroplethmap if usar_map_nuevo else go.Choroplethmapbox
+    mapa_colores = {"🔴 Bajo agua / Impacto directo": 0, "🟠 Alerta alta / Saturación": 1, "🟢 Zona alta / Sin desborde": 2}
+    z_vals = [mapa_colores[e] for e in df_mapa["Estado"]]
+
+    fig_map.add_trace(choro_cls(
+        geojson=geojson_zonas,
+        locations=df_mapa["id"],
+        z=z_vals,
+        zmin=0,
+        zmax=2,
+        colorscale=[
+            [0.0, "rgba(220, 38, 38, 0.36)"],
+            [0.5, "rgba(234, 88, 12, 0.34)"],
+            [1.0, "rgba(22, 163, 74, 0.28)"],
+        ],
+        showscale=False,
+        marker_line_width=2,
+        marker_line_color=df_mapa["Color"],
+        hoverinfo="skip",
+    ))
+
+    # 2. Capa de marcadores + etiquetas de texto visibles directamente en el mapa
+    scatter_cls = go.Scattermap if usar_map_nuevo else go.Scattermapbox
     for estado_grp, grp in df_mapa.groupby("Estado"):
-        trace_cls = go.Scattermap if usar_scattermap else go.Scattermapbox
-        fig_map.add_trace(trace_cls(
-            lat=grp["lat"], lon=grp["lon"], mode="markers", name=estado_grp,
-            marker=dict(size=grp["Radio"], color=grp["Color"], opacity=0.75),
-            text=grp["Sector"], customdata=np.stack([grp["Detalle"], grp["Descripción"]], axis=-1),
-            hovertemplate="<b>%{text}</b><br><b>Situación:</b> %{customdata[0]}<br><i>%{customdata[1]}</i><extra></extra>",
+        fig_map.add_trace(scatter_cls(
+            lat=grp["lat"],
+            lon=grp["lon"],
+            mode="markers+text",
+            name=estado_grp,
+            marker=dict(size=12, color=grp["Color"], opacity=0.95),
+            text=grp["Sector"],
+            textposition="top center",
+            textfont=dict(size=11, color=tema["text_main"]),
+            customdata=np.stack([grp["Detalle"], grp["Descripción"]], axis=-1),
+            hovertemplate=(
+                "<b>%{text}</b><br>"
+                "<b>Situación:</b> %{customdata[0]}<br>"
+                "<i>%{customdata[1]}</i><extra></extra>"
+            ),
         ))
 
-    layout_geo = dict(style=tema["map_style"], center=dict(lat=-23.408, lon=-57.438), zoom=12.6)
-    geo_key = "map" if usar_scattermap else "mapbox"
+    layout_geo = dict(
+        style=tema["map_style"],
+        center=dict(lat=-23.405, lon=-57.439),
+        zoom=12.4,
+    )
+    geo_key = "map" if usar_map_nuevo else "mapbox"
     fig_map.update_layout(**{
         geo_key: layout_geo,
-        "margin": dict(l=0, r=0, t=42, b=0),
-        "height": 490,
-        "title": f"Impacto Territorial en Concepción — {etiqueta_fecha} ({nivel_evaluado:.2f} m)",
+        "margin": dict(l=0, r=0, t=44, b=0),
+        "height": 540,
+        "title": f"Mapa Territorial de Concepción — {etiqueta_fecha} ({nivel_evaluado:.2f} m | Lluvia 48h: {lluvia_48h:.0f} mm)",
         "legend": dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0),
         "paper_bgcolor": "rgba(0,0,0,0)",
         "font": dict(color=tema["text_main"]),
     })
 
     st.plotly_chart(fig_map, use_container_width=True)
-    st.dataframe(df_mapa[["Sector", "Cota Crítica (m)", "Estado", "Detalle", "Descripción"]], use_container_width=True, hide_index=True)
-
+    st.dataframe(
+        df_mapa[["Sector", "Estado", "Detalle", "Descripción"]],
+        use_container_width=True,
+        hide_index=True,
+    )
 
 with st.sidebar:
     st.subheader("⚙️ Administración del Modelo")
