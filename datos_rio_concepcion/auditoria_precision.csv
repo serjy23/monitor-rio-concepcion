@@ -1,0 +1,2 @@
+fecha_emision,fecha_objetivo,horizonte_dias,nivel_actual_m,delta_estimado_m,nivel_estimado_m,escenario_conservador_p10_m,escenario_critico_p90_m,rmse_cm,mae_cm,sesgo_cm,mae_persistencia_cm,skill_score_pct,modelo_usado,dias_entrenamiento,nivel_real_m,error_cm,error_abs_cm
+2026-12-15,2026-12-16,1,7.87,0.191,8.06,7.86,8.16,4.4,2.4,-0.4,3.5,32.6,Ensamble Optimizado L1 (10% Ridge + 90% XGBoost),1797,8.1,-4.0,4.0
