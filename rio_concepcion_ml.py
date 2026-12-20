@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Motor Predictivo Integral del Nivel del Río Paraguay en Concepción (v5.0)
+Motor Predictivo Integral del Nivel del Río Paraguay en Concepción (v5.2)
 Fuentes oficiales:
   - DMH Paraguay: 10 estaciones convencionales + automática Río Ypané + pluviómetros
   - Open-Meteo: precipitación diaria (5 puntos), intensidad horaria (1h/3h/6h), ET0 y humedad del suelo (0-28 cm)
@@ -57,7 +57,6 @@ ARCHIVO_HIPERPARAMS = BASE_DIR / "mejores_hiperparametros.json"
 ARCHIVO_METADATOS = BASE_DIR / "metadatos_fuentes.json"
 ARCHIVO_NOTICIAS = BASE_DIR / "noticias_locales.json"
 
-# Endpoints oficiales
 URL_DMH_PAGINADO = "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php"
 URL_DMH_RECIENTE = "https://www.meteorologia.gov.py/nivel-rio/vermas.php"
 URL_DMH_AUTOMATICA = "https://www.meteorologia.gov.py/nivel-rio/indexautomatica.php"
@@ -67,7 +66,6 @@ URL_OPEN_METEO_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
 URL_NOAA_ONI = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 URL_NOAA_WEEKLY_SST = "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
 
-# 10 Estaciones activas en la DMH (15 registros por página en vermas_convencional.php)
 CODIGOS_ESTACIONES_DMH = {
     "concepcion": "2000086134",
     "vallemi": "2000086088",
@@ -125,6 +123,7 @@ UMBRAL_CRITICO = 6.50
 UMBRAL_DESASTRE = 7.13
 UMBRAL_BARRERA_8M = 8.00
 RECORD_HISTORICO_1992 = 8.66
+COTA_CORONAMIENTO_MURO = 9.00
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
@@ -450,7 +449,6 @@ def obtener_clima_open_meteo(fecha_inicio: pd.Timestamp) -> pd.DataFrame:
             s_et0 = s_et0[~s_et0.index.duplicated(keep="last")].sort_index().ffill().bfill().fillna(3.5)
             columnas_clima["et0_conc"] = s_et0
 
-    # Intensidad horaria de lluvia (picos 1h/3h/6h en Concepción y 6h en cuenca del Aquidabán)
     try:
         s_hc = _descargar_serie_horaria_lluvia(sesion, *PUNTOS_CLIMA["conc"], fecha_inicio, hoy)
         if not s_hc.empty:
@@ -467,7 +465,6 @@ def obtener_clima_open_meteo(fecha_inicio: pd.Timestamp) -> pd.DataFrame:
     except Exception as e:
         log.info(f"Intensidad horaria de Paso Barreto (Aquidabán) omitida ({e}).")
 
-    # Humedad volumétrica real del suelo en Concepción (0-7 cm y 7-28 cm)
     try:
         lat_c, lon_c = PUNTOS_CLIMA["conc"]
         partes_sm_sup, partes_sm_prof = [], []
@@ -640,6 +637,7 @@ def guardar_metadatos_fuentes(
         "lluvia_max_1h_conc_mm": round(ultima_1h, 1) if ultima_1h is not None else None,
         "lluvia_max_3h_conc_mm": round(ultima_3h, 1) if ultima_3h is not None else None,
         "umbral_p98_historico_m": round(p98_hist, 2),
+        "cota_coronamiento_muro_m": COTA_CORONAMIENTO_MURO,
         "noaa_oni_ultimo_valor": round(float(df_rio["oni"].dropna().iloc[-1]), 2) if "oni" in df_rio.columns and df_rio["oni"].notna().any() else 0.0,
         "noaa_nino34_semanal": round(float(nino34_semanal), 2),
     }
@@ -680,7 +678,6 @@ def sincronizar_base_datos(paginas_backfill: int = PAGINAS_BACKFILL_INICIAL):
     df_clima = obtener_clima_open_meteo(df_rio.index.min())
     serie_oni, nino34_semanal = obtener_indices_noaa()
 
-    # Solo ffill/bfill en variables de estado (ET0 y humedad), NO en lluvia/intensidad
     for col in df_clima.columns:
         if col.startswith("lluvia_"):
             df_rio[col] = df_clima[col].reindex(df_rio.index).fillna(0.0)
@@ -710,7 +707,7 @@ def sincronizar_base_datos(paginas_backfill: int = PAGINAS_BACKFILL_INICIAL):
 
 
 # ==============================================================================
-# 3. INGENIERÍA DE VARIABLES FÍSICAS (CON OPCIÓN DE DELTAS PUROS)
+# 3. INGENIERÍA DE VARIABLES FÍSICAS (MURO 9m + DELTAS PUROS)
 # ==============================================================================
 def calcular_api_saturacion(serie_lluvia: pd.Series, k: float = 0.90) -> pd.Series:
     valores = serie_lluvia.fillna(0.0).values
@@ -736,6 +733,8 @@ def construir_matriz_features(
             X[f"conc_lag_{lag}"] = df["concepcion"].shift(lag)
         X["conc_media_7d"] = df["concepcion"].rolling(7, min_periods=1).mean()
         X["cota_desborde_680"] = np.maximum(0.0, df["concepcion"] - 6.80)
+        X["rebaso_muro"] = np.maximum(0.0, df["concepcion"] - COTA_CORONAMIENTO_MURO)
+        X["muro_sobrepasado"] = (df["concepcion"] >= COTA_CORONAMIENTO_MURO).astype(float)
         X["concepcion_cuadrado"] = df["concepcion"] ** 2
 
     diff_1d = df["concepcion"].diff(1)
@@ -745,7 +744,7 @@ def construir_matriz_features(
     X["conc_diff_7d"] = df["concepcion"].diff(7)
     X["conc_aceleracion"] = diff_1d - diff_1d.shift(1)
 
-    # 2. Estaciones aguas arriba (gradientes + variaciones invariantes a récords)
+    # 2. Estaciones aguas arriba
     if "vallemi" in df.columns:
         X["gradiente_vallemi_conc"] = df["vallemi"] - df["concepcion"]
         X["vallemi_diff_1d"] = df["vallemi"].diff(1)
@@ -842,7 +841,6 @@ def construir_matriz_features(
             s_et0 = df_clima["et0_conc"].sort_index()
             X["balance_hidrico_7d"] = (s_eje - s_et0).rolling(7, min_periods=1).sum().reindex(df.index)
 
-    # Intensidad sub-diaria de lluvia (captura tormentas bruscas de alto impacto)
     for col_int in ("lluvia_max_1h", "lluvia_max_3h", "lluvia_max_6h", "lluvia_max_6h_afluentes"):
         if col_int in df_clima.columns:
             s_int = df_clima[col_int].sort_index()
@@ -880,7 +878,6 @@ def grupo_horizonte(h: int) -> str:
 
 
 def calcular_pesos_muestra(idx_fechas: pd.DatetimeIndex, serie_conc: pd.Series) -> np.ndarray:
-    """Combina ponderación exponencial por recencia con énfasis moderado en regímenes de alerta/crecida."""
     n = len(idx_fechas)
     pesos_tiempo = np.exp(np.linspace(-0.85, 0.0, n))
     niveles = serie_conc.reindex(idx_fechas).fillna(0.0).values
@@ -932,7 +929,6 @@ def optimizar_hiperparametros_mae(df: pd.DataFrame, df_clima: pd.DataFrame) -> d
 
         oof_niveles = np.concatenate([df["concepcion"].reindex(X_tr.iloc[idx_v].index).values for _, idx_v in tscv.split(X_tr)])
 
-        # 1. Tuning HuberRegressor (lineal robusto alineado con MAE)
         espacio_huber = list(ParameterSampler(
             {"alpha": [1.0, 5.0, 15.0, 40.0, 100.0], "epsilon": [1.15, 1.35, 1.50]},
             n_iter=8,
@@ -952,7 +948,6 @@ def optimizar_hiperparametros_mae(df: pd.DataFrame, df_clima: pd.DataFrame) -> d
             if mae_c < mae_huber:
                 mae_huber, mejor_huber, oof_huber, oof_y = mae_c, p, op, oy
 
-        # 2. Tuning HistGradientBoostingRegressor (pérdida absolute_error)
         espacio_hgb = list(ParameterSampler(
             {
                 "max_iter": [180, 260, 380],
@@ -977,7 +972,6 @@ def optimizar_hiperparametros_mae(df: pd.DataFrame, df_clima: pd.DataFrame) -> d
             if mae_c < mae_hgb:
                 mae_hgb, mejor_hgb, oof_hgb = mae_c, p, op
 
-        # 3. Tuning XGBoost (reg:absoluteerror con hist tree method)
         mejor_xgb, mae_xgb, oof_xgb = {}, None, None
         if TIENE_XGBOOST:
             espacio_xgb = list(ParameterSampler(
@@ -1014,7 +1008,6 @@ def optimizar_hiperparametros_mae(df: pd.DataFrame, df_clima: pd.DataFrame) -> d
                 if mae_c < mae_xgb:
                     mae_xgb, mejor_xgb, oof_xgb = mae_c, p, op
 
-        # 4. Búsqueda exacta de pesos del simplex (w_h + w_x + w_g = 1.0) sobre las mismas OOF
         mejor_pesos = (0.2, 0.5, 0.3) if TIENE_XGBOOST else (0.3, 0.0, 0.7)
         mejor_mae_ens = 999.0
         mejor_oof_ens = oof_hgb
@@ -1057,6 +1050,7 @@ def optimizar_hiperparametros_mae(df: pd.DataFrame, df_clima: pd.DataFrame) -> d
             "cv_mae_ensamble_cm": round(mejor_mae_ens * 100, 2),
             "cv_mae_crecida_cm": mae_crecida_cm,
         }
+
         xgb_log = f"{mae_xgb * 100:.2f}" if mae_xgb is not None else "N/D"
         log.info(
             f"  [{grupo}] MAE CV -> Huber: {mae_huber*100:.2f} | "
@@ -1075,7 +1069,6 @@ def cargar_o_calibrar_hiperparametros(
     if ARCHIVO_HIPERPARAMS.exists() and not forzar_tuning:
         with open(ARCHIVO_HIPERPARAMS, "r", encoding="utf-8") as f:
             cfg = json.load(f)
-        # Re-calibrar automáticamente si el JSON es del esquema viejo (sin v5_l1_tri)
         if cfg and all(v.get("esquema") == "v5_l1_tri" for v in cfg.values()):
             return cfg
         log.info("Detectado archivo de hiperparámetros previo; recalibrando a esquema v5 (L1 tri-ensamble)...")
@@ -1167,10 +1160,6 @@ def estimar_bandas_cuantilicas(X_train, y_train, x_hoy, delta_central: float, rm
 
 
 def _predecir_submodelo_deltas_puros(df: pd.DataFrame, df_clima: pd.DataFrame, h: int, ultima_fecha: pd.Timestamp) -> float | None:
-    """
-    Submodelo invariante a escala (excluye alturas absolutas crudas) para evitar
-    saturación de hojas en árboles cuando el río supera máximos históricos.
-    """
     Xd, yd = construir_matriz_features(df, df_clima, horizonte=h, solo_deltas=True)
     validos = yd.notna()
     Xd_tr, yd_tr = Xd.loc[validos], yd.loc[validos]
@@ -1254,7 +1243,6 @@ def entrenar_y_predecir(
         skill_pct = max(-100.0, (1.0 - (mae / mae_persist)) * 100.0) if mae_persist > 0 else 0.0
         mae_crecida_cm = _calcular_mae_crecida(oof_y, oof_p, oof_niv)
 
-        # Entrenamiento final sobre 100% de los datos
         x_hoy = X.loc[[ultima_fecha]]
         m_hf = _ajustar_pipeline(b_huber(), "huberregressor", X_train, y_train, w_all)
         delta_pred = wh * float(m_hf.predict(x_hoy)[0])

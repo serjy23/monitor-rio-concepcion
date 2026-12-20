@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tablero Web Interactivo — Monitor Hidrológico de Concepción (v5.1)
-Blindado contra errores de caché/desincronización con rio_concepcion_ml.py.
+Tablero Web Interactivo — Monitor Hidrológico de Concepción (v5.2)
+Incluye: Capa satelital Sentinel-1 SAR, alerta de coronamiento de muro (~9,00 m),
+riesgo pluvial urbano, informe descriptivo, clima en vivo y noticias locales.
 Ejecutar con: streamlit run app_tablero.py
 """
 
@@ -38,6 +39,7 @@ st.set_page_config(
 
 ZONA_PY = ZoneInfo("America/Asuncion")
 COORD_CONCEPCION = (-23.40, -57.43)
+COTA_CORONAMIENTO_MURO = 9.00
 
 TEMAS = {
     "Claro": {
@@ -76,7 +78,7 @@ WMO_DESC = {
 
 
 def calcular_riesgo_pluvial_seguro(lluvia_24h: float, max_1h: float, max_3h: float, nivel_rio: float) -> dict:
-    """Usa motor.calcular_riesgo_pluvial si existe; de lo contrario aplica respaldo local sin romper la app."""
+    """Usa motor.calcular_riesgo_pluvial si existe; de lo contrario aplica respaldo local."""
     if hasattr(motor, "calcular_riesgo_pluvial"):
         return motor.calcular_riesgo_pluvial(lluvia_24h, max_1h, max_3h, nivel_rio)
     factor_bloqueo = float(np.clip((nivel_rio - 6.00) / 2.50, 0.0, 1.0))
@@ -94,6 +96,20 @@ def calcular_riesgo_pluvial_seguro(lluvia_24h: float, max_1h: float, max_3h: flo
     if score >= 25:
         return {"score": score, "nivel": "Moderado", "color_key": "accent", "resumen": "Presión pluvial manejable con drenaje lento."}
     return {"score": score, "nivel": "Bajo", "color_key": "success", "resumen": "Sin tormentas bruscas inmediatas."}
+
+
+def cargar_geojson_satelital():
+    """Lee la mancha de inundación real (Sentinel-1 SAR) si fue guardada en datos_rio_concepcion/."""
+    ruta_sat = motor.BASE_DIR / "inundacion_satelital.geojson"
+    if not ruta_sat.exists():
+        return None
+    try:
+        datos = json.loads(ruta_sat.read_text(encoding="utf-8"))
+        for idx, feat in enumerate(datos.get("features", [])):
+            feat["id"] = str(feat.get("id", idx))
+        return datos
+    except Exception:
+        return None
 
 
 def direccion_viento_txt(grados: float) -> str:
@@ -243,6 +259,7 @@ def renderizar_gauge_hidrologico(nivel_hoy: float, nivel_pico: float, fecha_pico
       <span style="position:absolute;left:{(7.13/escala_max)*100:.2f}%;transform:translateX(-50%);">7,13</span>
       <span style="position:absolute;left:{(8.00/escala_max)*100:.2f}%;transform:translateX(-50%);color:{t['danger']};font-weight:700;">8,00</span>
       <span style="position:absolute;left:{(8.66/escala_max)*100:.2f}%;transform:translateX(-50%);">8,66</span>
+      <span style="position:absolute;left:{(COTA_CORONAMIENTO_MURO/escala_max)*100:.2f}%;transform:translateX(-50%);color:{t['danger']};">9,00</span>
     </div>
   </div>
 </div>""", unsafe_allow_html=True)
@@ -290,9 +307,14 @@ def renderizar_informe_descriptivo(df_hist, df_proj, nivel_hoy, var_hoy_cm, fech
         val_mc = float(df_proj.loc[df_proj["horizonte_dias"] <= 7, "mae_crecida_cm"].dropna().mean())
         mc_txt = f" (en crecidas ≥ 6,50 m: <b>±{val_mc:.1f} cm</b>)"
 
+    aviso_muro = ""
+    if nivel_hoy >= COTA_CORONAMIENTO_MURO:
+        aviso_muro = (f"<div style='margin-top:8px;padding:9px 12px;border-radius:8px;background:{tema['danger_soft']};border:1px solid {tema['danger']}55;font-size:13px;'>"
+                      f"<b>⚠️ Régimen de sobrepaso de muro (≥ {COTA_CORONAMIENTO_MURO:.2f} m):</b> el agua rebasa la defensa física; la expansión hacia barrios bajos es no lineal. Priorizar avisos del COE y la DMH.</div>")
+
     reg_ext = bool(df_proj["regimen_extremo"].iloc[0]) if "regimen_extremo" in df_proj.columns else (nivel_hoy >= 8.30)
     aviso_ext = (f"<div style='margin-top:8px;padding:8px 11px;border-radius:8px;background:{tema['warning_soft']};border:1px solid {tema['warning']}44;font-size:12.8px;'>"
-                 "<b>Nota técnica (régimen récord):</b> se activa mezcla con el submodelo de deltas puros y banda superior P90 ampliada; acompañar con partes del COE y la DMH.</div>"
+                 "<b>Nota técnica (régimen récord):</b> se activa mezcla con el submodelo de deltas puros y banda superior P90 ampliada.</div>"
                  if (reg_ext or nivel_hoy >= 8.30) else "")
 
     acc_alta = [a for a in (noticias_pkg.get("acciones") or []) if a.get("prioridad") == "Alta"][:2]
@@ -311,7 +333,7 @@ def renderizar_informe_descriptivo(df_hist, df_proj, nivel_hoy, var_hoy_cm, fech
   <p style="margin:0 0 6px 0;"><b>2. Impacto pluvial en barrios:</b> {diag_lluvia}</p>
   <p style="margin:0 0 6px 0;"><b>3. Cuenca:</b> {txt_c}.</p>
   <p style="margin:0;"><b>4. Proyección y margen:</b> pico estimado de <b>{n_pico:.2f} m</b> hacia el <b>{f_pico}</b> · MAE <b>±{mae_3d:.1f} cm</b> (1–3d) y <b>±{mae_7d:.1f} cm</b> (4–7d){mc_txt}.</p>
-  {aviso_ext}{b_not}
+  {aviso_muro}{aviso_ext}{b_not}
 </div>""", unsafe_allow_html=True)
 
 
@@ -363,8 +385,9 @@ def construir_grafico_adaptativo(df_hist: pd.DataFrame, df_proj: pd.DataFrame, t
     ))
     fig.add_vline(x=f_hoy, line_width=1.5, line_dash="dot", line_color=t["accent"])
     fig.add_hline(y=motor.UMBRAL_DESASTRE, line_dash="dashdot", line_color=t["warning"], line_width=1.3, annotation_text=f"Desastre ({motor.UMBRAL_DESASTRE:.2f} m)", annotation_position="top left", annotation_font_color=t["warning"])
-    fig.add_hline(y=motor.UMBRAL_BARRERA_8M, line_dash="dot", line_color=t["proj_color"], line_width=1.5, annotation_text=f"Barrera ({motor.UMBRAL_BARRERA_8M:.2f} m)", annotation_position="top left", annotation_font_color=t["proj_color"])
+    fig.add_hline(y=motor.UMBRAL_BARRERA_8M, line_dash="dot", line_color=t["proj_color"], line_width=1.4, annotation_text=f"Barrera ({motor.UMBRAL_BARRERA_8M:.2f} m)", annotation_position="top left", annotation_font_color=t["proj_color"])
     fig.add_hline(y=motor.RECORD_HISTORICO_1992, line_dash="dash", line_color=t["text_soft"], line_width=1.2, annotation_text=f"Récord 1992 ({motor.RECORD_HISTORICO_1992:.2f} m)", annotation_position="top left", annotation_font_color=t["text_soft"])
+    fig.add_hline(y=COTA_CORONAMIENTO_MURO, line_dash="dash", line_color=t["danger"], line_width=1.6, annotation_text=f"Coronamiento Muro (~{COTA_CORONAMIENTO_MURO:.2f} m)", annotation_position="bottom left", annotation_font_color=t["danger"])
     fig.add_annotation(x=f_hoy, y=n_hoy, text=f"<b>HOY ({f_hoy.strftime('%d/%m')}): {n_hoy:.2f} m ({v_hoy:+.0f} cm)</b>", showarrow=True, arrowhead=2, ax=-95, ay=-42, bgcolor=t["hoy_box_bg"], bordercolor=t["hoy_box_border"], borderwidth=1.5, borderpad=6, font=dict(color=t["hoy_box_text"], size=12))
     fig.add_annotation(x=f_pico, y=n_pico, text=f"<b>Pico est. ({f_pico.strftime('%d/%m')}): {n_pico:.2f} m</b>", showarrow=True, arrowhead=2, ax=0, ay=-38, bgcolor=t["pico_box_bg"], bordercolor=t["pico_box_border"], borderwidth=1.4, borderpad=5, font=dict(color=t["pico_box_text"], size=11.5))
     fig.update_layout(
@@ -382,6 +405,15 @@ def construir_grafico_adaptativo(df_hist: pd.DataFrame, df_proj: pd.DataFrame, t
 def renderizar_mapa_concepcion(df_hist: pd.DataFrame, meta: dict, nivel_evaluado: float, etiqueta_fecha: str, tema: dict):
     _, lluvia_48h, _, _ = obtener_lluvia_efectiva(df_hist, meta)
     ajuste = min(0.85, max(0.0, (lluvia_48h - 40.0) / 140.0))
+
+    geojson_sat = cargar_geojson_satelital()
+    mostrar_sat = False
+    if geojson_sat and geojson_sat.get("features"):
+        periodo_ev = geojson_sat.get("metadata", {}).get("periodo_evento", "Reciente")
+        mostrar_sat = st.toggle(f"🛰️ Superponer mancha de agua satelital Sentinel-1 SAR ({periodo_ev})", value=True)
+    else:
+        st.caption("💡 Tip: Cuando subas `datos_rio_concepcion/inundacion_satelital.geojson`, aparecerá aquí la capa de radar satelital.")
+
     sectores = [
         ("San José Olero", "Norte (Detrás del muro)", -23.3949, -57.4561, 7.45, True, 0.0028, "Crecida Río Paraguay + Filtración muro", "Extremo noroeste; zona de olerías afectada por el avance del río y lluvias."),
         ("Barrio Inmaculada", "Norte", -23.3952, -57.4494, 7.60, True, 0.0028, "Arroyo Calaverita + Crecida Río", "Sector norte afectado por repunte del río y Arroyo Calaverita."),
@@ -414,11 +446,20 @@ def renderizar_mapa_concepcion(df_hist: pd.DataFrame, meta: dict, nivel_evaluado
     nuevo = hasattr(go, "Scattermap") and hasattr(go, "Choroplethmap")
     choro = go.Choroplethmap if nuevo else go.Choroplethmapbox
     scat = go.Scattermap if nuevo else go.Scattermapbox
+
+    if mostrar_sat and geojson_sat:
+        ids_sat = [f["id"] for f in geojson_sat["features"]]
+        fig_m.add_trace(choro(
+            geojson=geojson_sat, locations=ids_sat, z=[1] * len(ids_sat), zmin=0, zmax=1, showscale=False,
+            colorscale=[[0.0, "rgba(14,165,233,0.45)"], [1.0, "rgba(2,132,199,0.52)"]],
+            marker_line_width=0.6, marker_line_color="rgba(56,189,248,0.85)", name="Agua real (Sentinel-1)", hoverinfo="skip",
+        ))
+
     cmap = {"Bajo agua / Impacto directo": 0, "Alerta alta / Saturación": 1, "Zona alta / Sin desborde": 2}
     fig_m.add_trace(choro(
         geojson={"type": "FeatureCollection", "features": feats}, locations=df_m["id"],
         z=[cmap[e] for e in df_m["Estado"]], zmin=0, zmax=2, showscale=False,
-        colorscale=[[0.0, "rgba(220,38,38,.36)"], [0.5, "rgba(234,88,12,.34)"], [1.0, "rgba(22,163,74,.28)"]],
+        colorscale=[[0.0, "rgba(220,38,38,.28)"], [0.5, "rgba(234,88,12,.28)"], [1.0, "rgba(22,163,74,.22)"]],
         marker_line_width=2, marker_line_color=df_m["Color"], hoverinfo="skip",
     ))
     for eg, grp in df_m.groupby("Estado"):
@@ -431,7 +472,7 @@ def renderizar_mapa_concepcion(df_hist: pd.DataFrame, meta: dict, nivel_evaluado
         ))
     fig_m.update_layout(**{
         ("map" if nuevo else "mapbox"): dict(style=tema["map_style"], center=dict(lat=-23.402, lon=-57.441), zoom=12.6),
-        "margin": dict(l=0, r=0, t=44, b=0), "height": 520,
+        "margin": dict(l=0, r=0, t=44, b=0), "height": 540,
         "title": f"Mapa Territorial — {etiqueta_fecha} ({nivel_evaluado:.2f} m | Lluvia 48h: {lluvia_48h:.0f} mm)",
         "legend": dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0),
         "paper_bgcolor": tema["bg_card"], "font": dict(color=tema["text_main"], family="Inter, sans-serif"),
@@ -546,7 +587,7 @@ with st.sidebar:
             st.cache_data.clear()
             st.rerun()
     st.divider()
-    st.markdown("**Variables activas (v5.1):**\n- 10 estaciones DMH + Ypané\n- Subcuencas Aquidabán y Apa\n- Lluvia horaria 1h / 3h / 6h\n- Humedad del suelo (0–28 cm) y ET0\n- Laminación (> 6,80 m) + deltas puros\n- ONI + Niño 3.4 semanal")
+    st.markdown("**Variables activas (v5.2):**\n- 10 estaciones DMH + Ypané\n- Subcuencas Aquidabán y Apa\n- Lluvia horaria 1h / 3h / 6h\n- Humedad del suelo (0–28 cm) y ET0\n- Laminación (> 6,80 m) + deltas puros\n- Sobrepaso de muro (~9,00 m)\n- Capa satelital Sentinel-1 SAR (GeoJSON)")
 
 col_tit, col_top = st.columns([3.0, 1.5])
 with col_top:
@@ -564,7 +605,9 @@ s_conc = df_hist["concepcion"].dropna()
 f_hoy, n_hoy = s_conc.index[-1], float(s_conc.iloc[-1])
 v_hoy = (n_hoy - float(s_conc.iloc[-2])) * 100 if len(s_conc) >= 2 else 0.0
 
-if n_hoy >= motor.UMBRAL_DESASTRE:
+if n_hoy >= COTA_CORONAMIENTO_MURO:
+    b_txt, b_bg, b_fg = "SOBREPASO DE MURO (≥ 9,00 m)", tema["danger_soft"], tema["danger"]
+elif n_hoy >= motor.UMBRAL_DESASTRE:
     b_txt, b_bg, b_fg = "NIVEL DE DESASTRE (≥ 7,13 m)", tema["danger_soft"], tema["danger"]
 elif n_hoy >= motor.UMBRAL_CRITICO:
     b_txt, b_bg, b_fg = "NIVEL CRÍTICO (≥ 6,50 m)", tema["warning_soft"], tema["warning"]
