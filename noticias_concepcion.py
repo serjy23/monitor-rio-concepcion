@@ -34,7 +34,6 @@ CONSULTAS_GOOGLE_NEWS = [
 
 URL_ABC_NACIONALES = "https://www.abc.com.py/arc/outboundfeeds/rss/nacionales/"
 
-# (Categoría, Prioridad, Orden, Palabras clave normalizadas, Acción sugerida)
 REGLAS_ACCION = [
     (
         "Evacuación y albergues",

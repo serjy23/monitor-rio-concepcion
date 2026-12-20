@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tablero Web Interactivo — Monitor Hidrológico de Concepción (v5.2)
-Incluye: Capa satelital Sentinel-1 SAR, alerta de coronamiento de muro (~9,00 m),
-riesgo pluvial urbano, informe descriptivo, clima en vivo y noticias locales.
-Ejecutar con: streamlit run app_tablero.py
+Tablero Web Interactivo — Monitor Hidrológico de Concepción (v5.3)
+Sin hexágonos aproximados, capa satelital Sentinel-1 SAR opcional,
+selector Calles/Satélite (Esri), 15 puntos clave, lectura manual COE,
+alerta de coronamiento de muro (~9,00 m), clima en vivo, sparklines y noticias.
 """
 
 from datetime import datetime
@@ -99,7 +99,6 @@ def calcular_riesgo_pluvial_seguro(lluvia_24h: float, max_1h: float, max_3h: flo
 
 
 def cargar_geojson_satelital():
-    """Lee la mancha de inundación real (Sentinel-1 SAR) si fue guardada en datos_rio_concepcion/."""
     ruta_sat = motor.BASE_DIR / "inundacion_satelital.geojson"
     if not ruta_sat.exists():
         return None
@@ -407,30 +406,36 @@ def renderizar_mapa_concepcion(df_hist: pd.DataFrame, meta: dict, nivel_evaluado
     ajuste = min(0.85, max(0.0, (lluvia_48h - 40.0) / 140.0))
 
     geojson_sat = cargar_geojson_satelital()
-    mostrar_sat = False
-    if geojson_sat and geojson_sat.get("features"):
-        periodo_ev = geojson_sat.get("metadata", {}).get("periodo_evento", "Reciente")
-        mostrar_sat = st.toggle(f"🛰️ Superponer mancha de agua satelital Sentinel-1 SAR ({periodo_ev})", value=True)
-    else:
-        st.caption("💡 Tip: Cuando subas `datos_rio_concepcion/inundacion_satelital.geojson`, aparecerá aquí la capa de radar satelital.")
+    col_ctrl1, col_ctrl2 = st.columns([2.2, 1.3])
+    with col_ctrl1:
+        mostrar_sat = False
+        if geojson_sat and geojson_sat.get("features"):
+            periodo_ev = geojson_sat.get("metadata", {}).get("periodo_evento", "Reciente")
+            mostrar_sat = st.toggle(f"🛰️ Mostrar mancha de agua satelital Sentinel-1 SAR ({periodo_ev})", value=True)
+        else:
+            st.caption("💡 Subí `datos_rio_concepcion/inundacion_satelital.geojson` para visualizar la mancha de agua real.")
+    with col_ctrl2:
+        vista_base = st.segmented_control("Fondo del mapa", ["Calles", "Satélite"], default="Calles", label_visibility="collapsed", key="ctrl_fondo_mapa") or "Calles"
 
     sectores = [
-        ("San José Olero", "Norte (Detrás del muro)", -23.3949, -57.4561, 7.45, True, 0.0028, "Crecida Río Paraguay + Filtración muro", "Extremo noroeste; zona de olerías afectada por el avance del río y lluvias."),
-        ("Barrio Inmaculada", "Norte", -23.3952, -57.4494, 7.60, True, 0.0028, "Arroyo Calaverita + Crecida Río", "Sector norte afectado por repunte del río y Arroyo Calaverita."),
-        ("Sector Calaverita (San Roque)", "Norte", -23.3918, -57.4435, 7.55, True, 0.0026, "Desborde Arroyo Calaverita + Lluvia", "Cauce represado por el nivel alto del río Paraguay."),
-        ("Barrio Redención", "Extremo Norte", -23.3885, -57.4410, 7.70, True, 0.0028, "Arroyo Calaverita + Lluvia intensa", "Comunidad norte afectada por desborde y saturación."),
-        ("Barrio Itacurubí", "Noreste", -23.3955, -57.4310, 8.15, True, 0.0032, "Lluvias + Cañadas locales", "Sectores bajos cercanos a cañadas internas."),
-        ("Campus FCEA - UNC", "Noreste Alto", -23.3895, -57.4195, 10.20, False, 0.0036, "Cota alta (Sin afectación fluvial)", "Zona elevada fuera de crecidas históricas."),
-        ("Isla Chaco'i / Isla Bonita", "Oeste (Insular)", -23.4045, -57.4585, 6.20, False, 0.0038, "Crecida directa Río Paraguay", "Zona insular frente al puerto; evacuación fluvial."),
-        ("Puerto Antiguo / Muelle", "Centro-Oeste (Ribera)", -23.4055, -57.4470, 7.20, False, 0.0022, "Crecida Río + Socavación", "Muelle histórico con peligro de derrumbe."),
-        ("Centro Urbano / Catedral", "Centro Alto", -23.4035, -57.4355, 9.60, False, 0.0034, "Cota alta (Sin afectación fluvial)", "Casco urbano elevado; zona segura."),
-        ("Barrio San Antonio / A. Guasu", "Sur-Oeste", -23.4135, -57.4445, 6.90, True, 0.0034, "Arroyo Guasu + Río (Efecto tapón)", "Río alto bloquea salida del Arroyo Guasu; depende de bombeo."),
-        ("Zanja León / Barrio Fátima", "Sur-Centro", -23.4150, -57.4350, 7.80, True, 0.0032, "Canal Zanja León + Lluvia urbana", "Corredor de drenaje pluvial crítico ante tormentas."),
-        ("Puente Nanawa / Ruta PY05", "Extremo Sur", -23.4557, -57.4458, 8.50, False, 0.0038, "Crecida Río en valle", "Terraplén vial de acceso al puente."),
+        ("San José Olero", "Norte (Detrás del muro)", -23.3949, -57.4561, 7.45, True, "Crecida Río Paraguay + Filtración muro", "Extremo noroeste; zona de olerías afectada por el avance del río y lluvias."),
+        ("Barrio Inmaculada", "Norte", -23.3952, -57.4494, 7.60, True, "Arroyo Calaverita + Crecida Río", "Sector norte afectado por repunte del río y Arroyo Calaverita."),
+        ("Sector Calaverita (San Roque)", "Norte", -23.3918, -57.4435, 7.55, True, "Desborde Arroyo Calaverita + Lluvia", "Cauce represado por el nivel alto del río Paraguay."),
+        ("Barrio Redención", "Extremo Norte", -23.3885, -57.4410, 7.70, True, "Arroyo Calaverita + Lluvia intensa", "Comunidad norte afectada por desborde y saturación."),
+        ("Terminal / Acceso Ruta PY22", "Norte (Acceso vial)", -23.3965, -57.4255, 8.85, False, "Movilidad / Conectividad Norte", "Punto clave de referencia para ingreso y egreso hacia el norte."),
+        ("Barrio Itacurubí", "Noreste", -23.3955, -57.4310, 8.15, True, "Lluvias + Cañadas locales", "Sectores bajos cercanos a cañadas internas."),
+        ("Campus FCEA - UNC", "Noreste Alto", -23.3895, -57.4195, 10.20, False, "Cota alta (Sin afectación fluvial)", "Zona elevada fuera de crecidas históricas."),
+        ("Isla Chaco'i / Isla Bonita", "Oeste (Insular)", -23.4045, -57.4585, 6.20, False, "Crecida directa Río Paraguay", "Zona insular frente al puerto; evacuación fluvial."),
+        ("Puerto Antiguo / Muelle", "Centro-Oeste (Ribera)", -23.4055, -57.4470, 7.20, False, "Crecida Río + Socavación", "Muelle histórico con peligro de derrumbe."),
+        ("Paseo Costero / Costanera", "Centro-Oeste (Ribera)", -23.4090, -57.4472, 7.10, False, "Línea de ribera / Defensa", "Referencia visual directa del avance del río sobre el borde urbano."),
+        ("Centro Urbano / Catedral", "Centro Alto", -23.4035, -57.4355, 9.60, False, "Cota alta (Sin afectación fluvial)", "Casco urbano elevado; zona segura."),
+        ("Estación de Bombeo (A. Guasu)", "Sur-Oeste (Operativo)", -23.4125, -57.4458, 6.80, True, "Infraestructura crítica de drenaje", "Punto clave para monitorear el desagote del sector sur."),
+        ("Barrio San Antonio / A. Guasu", "Sur-Oeste", -23.4135, -57.4445, 6.90, True, "Arroyo Guasu + Río (Efecto tapón)", "Río alto bloquea salida del Arroyo Guasu; depende de bombeo."),
+        ("Zanja León / Barrio Fátima", "Sur-Centro", -23.4150, -57.4350, 7.80, True, "Canal Zanja León + Lluvia urbana", "Corredor de drenaje pluvial crítico ante tormentas."),
+        ("Puente Nanawa / Ruta PY05", "Extremo Sur", -23.4557, -57.4458, 8.50, False, "Crecida Río en valle", "Terraplén vial de acceso al puente."),
     ]
-    filas, feats = [], []
-    ang = np.linspace(0, 2 * np.pi, 9)
-    for i, (nom, zona, lat, lon, cota, interno, rad, causa, desc) in enumerate(sectores):
+    filas = []
+    for nom, zona, lat, lon, cota, interno, causa, desc in sectores:
         margen = (cota - (ajuste if interno else 0.0) - nivel_evaluado) * 100
         if margen <= 0:
             est, col, det = "Bajo agua / Impacto directo", "#DC2626", f"Superado por {abs(margen):.0f} cm"
@@ -438,8 +443,10 @@ def renderizar_mapa_concepcion(df_hist: pd.DataFrame, meta: dict, nivel_evaluado
             est, col, det = "Alerta alta / Saturación", "#EA580C", f"A {margen:.0f} cm de cota crítica"
         else:
             est, col, det = "Zona alta / Sin desborde", "#16A34A", f"Resguardo de {margen:.0f} cm"
-        filas.append({"id": str(i), "Sector / Barrio": nom, "Ubicación": zona, "lat": lat, "lon": lon, "Estado": est, "Causa Principal": causa, "Color": col, "Detalle": det, "Situación Operativa": desc})
-        feats.append({"type": "Feature", "id": str(i), "properties": {"name": nom}, "geometry": {"type": "Polygon", "coordinates": [[[round(lon + rad * 1.15 * np.cos(a), 6), round(lat + rad * np.sin(a), 6)] for a in ang]]}})
+        filas.append({
+            "Sector / Barrio": nom, "Ubicación": zona, "lat": lat, "lon": lon,
+            "Estado": est, "Causa Principal": causa, "Color": col, "Detalle": det, "Situación Operativa": desc,
+        })
 
     df_m = pd.DataFrame(filas)
     fig_m = go.Figure()
@@ -447,32 +454,39 @@ def renderizar_mapa_concepcion(df_hist: pd.DataFrame, meta: dict, nivel_evaluado
     choro = go.Choroplethmap if nuevo else go.Choroplethmapbox
     scat = go.Scattermap if nuevo else go.Scattermapbox
 
-    if mostrar_sat and geojson_sat:
+    if mostrar_sat and geojson_sat and geojson_sat.get("features"):
         ids_sat = [f["id"] for f in geojson_sat["features"]]
         fig_m.add_trace(choro(
             geojson=geojson_sat, locations=ids_sat, z=[1] * len(ids_sat), zmin=0, zmax=1, showscale=False,
-            colorscale=[[0.0, "rgba(14,165,233,0.45)"], [1.0, "rgba(2,132,199,0.52)"]],
-            marker_line_width=0.6, marker_line_color="rgba(56,189,248,0.85)", name="Agua real (Sentinel-1)", hoverinfo="skip",
+            colorscale=[[0.0, "rgba(14,165,233,0.50)"], [1.0, "rgba(2,132,199,0.58)"]],
+            marker_line_width=0.7, marker_line_color="rgba(125,211,252,0.90)", name="Agua real (Sentinel-1 SAR)", hoverinfo="skip",
         ))
 
-    cmap = {"Bajo agua / Impacto directo": 0, "Alerta alta / Saturación": 1, "Zona alta / Sin desborde": 2}
-    fig_m.add_trace(choro(
-        geojson={"type": "FeatureCollection", "features": feats}, locations=df_m["id"],
-        z=[cmap[e] for e in df_m["Estado"]], zmin=0, zmax=2, showscale=False,
-        colorscale=[[0.0, "rgba(220,38,38,.28)"], [0.5, "rgba(234,88,12,.28)"], [1.0, "rgba(22,163,74,.22)"]],
-        marker_line_width=2, marker_line_color=df_m["Color"], hoverinfo="skip",
-    ))
+    color_texto = "#FFFFFF" if (vista_base == "Satélite" or tema["es_oscuro"]) else tema["text_main"]
     for eg, grp in df_m.groupby("Estado"):
         fig_m.add_trace(scat(
             lat=grp["lat"], lon=grp["lon"], mode="markers+text", name=eg,
-            marker=dict(size=12, color=grp["Color"], opacity=0.95), text=grp["Sector / Barrio"],
-            textposition="top center", textfont=dict(size=11, color=tema["text_main"]),
+            marker=dict(size=11, color=grp["Color"], opacity=0.95), text=grp["Sector / Barrio"],
+            textposition="top center", textfont=dict(size=11, color=color_texto),
             customdata=np.stack([grp["Ubicación"], grp["Causa Principal"], grp["Detalle"], grp["Situación Operativa"]], axis=-1),
             hovertemplate="<b>%{text}</b> (%{customdata[0]})<br><b>Causa:</b> %{customdata[1]}<br><b>Situación:</b> %{customdata[2]}<br><i>%{customdata[3]}</i><extra></extra>",
         ))
+
+    geo_key = "map" if nuevo else "mapbox"
+    if vista_base == "Satélite":
+        geo_cfg = dict(
+            style="white-bg",
+            layers=[{
+                "below": "traces", "sourcetype": "raster", "sourceattribution": "Esri World Imagery",
+                "source": ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+            }],
+            center=dict(lat=-23.402, lon=-57.441), zoom=12.8,
+        )
+    else:
+        geo_cfg = dict(style=tema["map_style"], center=dict(lat=-23.402, lon=-57.441), zoom=12.8)
+
     fig_m.update_layout(**{
-        ("map" if nuevo else "mapbox"): dict(style=tema["map_style"], center=dict(lat=-23.402, lon=-57.441), zoom=12.6),
-        "margin": dict(l=0, r=0, t=44, b=0), "height": 540,
+        geo_key: geo_cfg, "margin": dict(l=0, r=0, t=44, b=0), "height": 560,
         "title": f"Mapa Territorial — {etiqueta_fecha} ({nivel_evaluado:.2f} m | Lluvia 48h: {lluvia_48h:.0f} mm)",
         "legend": dict(orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0),
         "paper_bgcolor": tema["bg_card"], "font": dict(color=tema["text_main"], family="Inter, sans-serif"),
@@ -587,7 +601,11 @@ with st.sidebar:
             st.cache_data.clear()
             st.rerun()
     st.divider()
-    st.markdown("**Variables activas (v5.2):**\n- 10 estaciones DMH + Ypané\n- Subcuencas Aquidabán y Apa\n- Lluvia horaria 1h / 3h / 6h\n- Humedad del suelo (0–28 cm) y ET0\n- Laminación (> 6,80 m) + deltas puros\n- Sobrepaso de muro (~9,00 m)\n- Capa satelital Sentinel-1 SAR (GeoJSON)")
+    st.markdown("**Lectura rápida de emergencia (COE / Puerto)**")
+    usar_override = st.toggle("Usar lectura manual en tiempo real", value=False, key="toggle_coe")
+    nivel_coe = st.number_input("Altura actual reportada (m)", min_value=0.0, max_value=12.0, value=9.05, step=0.01, format="%.2f", disabled=not usar_override, key="input_coe_m")
+    st.divider()
+    st.markdown("**Variables activas (v5.3):**\n- 10 estaciones DMH + Ypané\n- Subcuencas Aquidabán y Apa\n- Lluvia horaria 1h / 3h / 6h\n- Humedad del suelo (0–28 cm) y ET0\n- Laminación (> 6,80 m) + deltas puros\n- Sobrepaso de muro (~9,00 m)\n- Capa satelital Sentinel-1 SAR (GeoJSON)")
 
 col_tit, col_top = st.columns([3.0, 1.5])
 with col_top:
@@ -604,6 +622,11 @@ noticias_pkg = cargar_noticias_locales(dias_max=4)
 s_conc = df_hist["concepcion"].dropna()
 f_hoy, n_hoy = s_conc.index[-1], float(s_conc.iloc[-1])
 v_hoy = (n_hoy - float(s_conc.iloc[-2])) * 100 if len(s_conc) >= 2 else 0.0
+
+if st.session_state.get("toggle_coe", False):
+    n_prev = n_hoy
+    n_hoy = float(st.session_state.get("input_coe_m", n_hoy))
+    v_hoy = (n_hoy - n_prev) * 100
 
 if n_hoy >= COTA_CORONAMIENTO_MURO:
     b_txt, b_bg, b_fg = "SOBREPASO DE MURO (≥ 9,00 m)", tema["danger_soft"], tema["danger"]
