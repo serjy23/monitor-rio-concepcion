@@ -1057,9 +1057,10 @@ def optimizar_hiperparametros_mae(df: pd.DataFrame, df_clima: pd.DataFrame) -> d
             "cv_mae_ensamble_cm": round(mejor_mae_ens * 100, 2),
             "cv_mae_crecida_cm": mae_crecida_cm,
         }
+        xgb_log = f"{mae_xgb * 100:.2f}" if mae_xgb is not None else "N/D"
         log.info(
             f"  [{grupo}] MAE CV -> Huber: {mae_huber*100:.2f} | "
-            f"XGB: {mae_xgb*100:.2f if mae_xgb else 0.0} | HistGB: {mae_hgb*100:.2f} | "
+            f"XGB: {xgb_log} | HistGB: {mae_hgb*100:.2f} | "
             f"Ensamble {mejor_pesos}: {mejor_mae_ens*100:.2f} cm"
         )
 
