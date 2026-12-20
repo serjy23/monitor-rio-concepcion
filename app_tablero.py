@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tablero Web Interactivo — Monitor Hidrológico de Concepción (v5.0)
+Tablero Web Interactivo — Monitor Hidrológico de Concepción (v5.1)
+Blindado contra errores de caché/desincronización con rio_concepcion_ml.py.
 Ejecutar con: streamlit run app_tablero.py
 """
 
@@ -72,6 +73,27 @@ WMO_DESC = {
     80: "Chaparrones ligeros", 81: "Chaparrones moderados", 82: "Chaparrones intensos",
     95: "Tormenta eléctrica", 96: "Tormenta con granizo", 99: "Tormenta severa",
 }
+
+
+def calcular_riesgo_pluvial_seguro(lluvia_24h: float, max_1h: float, max_3h: float, nivel_rio: float) -> dict:
+    """Usa motor.calcular_riesgo_pluvial si existe; de lo contrario aplica respaldo local sin romper la app."""
+    if hasattr(motor, "calcular_riesgo_pluvial"):
+        return motor.calcular_riesgo_pluvial(lluvia_24h, max_1h, max_3h, nivel_rio)
+    factor_bloqueo = float(np.clip((nivel_rio - 6.00) / 2.50, 0.0, 1.0))
+    score = int(round(min(
+        100.0,
+        min(40.0, (max(0.0, lluvia_24h) / 120.0) * 40.0)
+        + min(20.0, (max(0.0, max_1h) / 35.0) * 20.0)
+        + min(20.0, (max(0.0, max_3h) / 60.0) * 20.0)
+        + factor_bloqueo * 20.0,
+    )))
+    if score >= 75:
+        return {"score": score, "nivel": "Extremo", "color_key": "danger", "resumen": "Alta probabilidad de anegamiento brusco en barrios bajos."}
+    if score >= 50:
+        return {"score": score, "nivel": "Alto", "color_key": "warning", "resumen": "Riesgo elevado en Calaverita, San Antonio y Zanja León."}
+    if score >= 25:
+        return {"score": score, "nivel": "Moderado", "color_key": "accent", "resumen": "Presión pluvial manejable con drenaje lento."}
+    return {"score": score, "nivel": "Bajo", "color_key": "success", "resumen": "Sin tormentas bruscas inmediatas."}
 
 
 def direccion_viento_txt(grados: float) -> str:
@@ -228,7 +250,7 @@ def renderizar_gauge_hidrologico(nivel_hoy: float, nivel_pico: float, fecha_pico
 
 def renderizar_informe_descriptivo(df_hist, df_proj, nivel_hoy, var_hoy_cm, fecha_hoy, meta, noticias_pkg, tema):
     l24, l48, m1, m3 = obtener_lluvia_efectiva(df_hist, meta)
-    rp = motor.calcular_riesgo_pluvial(l24, m1, m3, nivel_hoy)
+    rp = calcular_riesgo_pluvial_seguro(l24, m1, m3, nivel_hoy)
     c_rp, bg_rp = tema[rp["color_key"]], tema[f"{rp['color_key']}_soft"]
     dif_rec = (nivel_hoy - motor.RECORD_HISTORICO_1992) * 100
     if dif_rec > 0:
@@ -441,7 +463,7 @@ def renderizar_modulo_clima(clima: dict, tema: dict, meta: dict, nivel_hoy: floa
     m1 = float(df_hf.head(24)["lluvia_mm"].max()) if not df_hf.empty else 0.0
     m3 = float(df_hf.head(24)["lluvia_mm"].rolling(3, min_periods=1).sum().max()) if not df_hf.empty else 0.0
     pmax = float(df_hf.head(24)["prob_pct"].max()) if not df_hf.empty else 0.0
-    rf = motor.calcular_riesgo_pluvial(l24, m1, m3, nivel_hoy)
+    rf = calcular_riesgo_pluvial_seguro(l24, m1, m3, nivel_hoy)
     dmh = meta.get("dmh_lluvia_auto_conc_mm")
     dmh_txt = f"DMH hoy: {dmh:.1f} mm" if dmh is not None else "DMH: sin dato hoy"
 
@@ -519,12 +541,12 @@ with st.sidebar:
             st.cache_data.clear()
             st.rerun()
     if st.button("Recalibrar hiperparámetros (MAE)", use_container_width=True):
-        with st.spinner("Optimizando ensamble L1 (Huber + XGB + HistGB)..."):
+        with st.spinner("Optimizando ensamble L1..."):
             motor.main(forzar_tuning=True)
             st.cache_data.clear()
             st.rerun()
     st.divider()
-    st.markdown("**Variables activas (v5.0):**\n- 10 estaciones DMH + Ypané\n- Subcuencas Aquidabán y Apa\n- Lluvia horaria 1h / 3h / 6h\n- Humedad del suelo (0–28 cm) y ET0\n- Laminación (> 6,80 m) + deltas puros\n- ONI + Niño 3.4 semanal")
+    st.markdown("**Variables activas (v5.1):**\n- 10 estaciones DMH + Ypané\n- Subcuencas Aquidabán y Apa\n- Lluvia horaria 1h / 3h / 6h\n- Humedad del suelo (0–28 cm) y ET0\n- Laminación (> 6,80 m) + deltas puros\n- ONI + Niño 3.4 semanal")
 
 col_tit, col_top = st.columns([3.0, 1.5])
 with col_top:
