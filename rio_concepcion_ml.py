@@ -56,6 +56,7 @@ ARCHIVO_AUDITORIA = BASE_DIR / "auditoria_precision.csv"
 ARCHIVO_HIPERPARAMS = BASE_DIR / "mejores_hiperparametros.json"
 ARCHIVO_METADATOS = BASE_DIR / "metadatos_fuentes.json"
 ARCHIVO_NOTICIAS = BASE_DIR / "noticias_locales.json"
+ARCHIVO_IMPORTANCIA = BASE_DIR / "importancia_variables.json"
 
 URL_DMH_PAGINADO = "https://www.meteorologia.gov.py/nivel-rio/vermas_convencional.php"
 URL_DMH_RECIENTE = "https://www.meteorologia.gov.py/nivel-rio/vermas.php"
@@ -1006,6 +1007,72 @@ def clasificar_estado_visual(nivel: float):
         return "NIVEL DE ALERTA", "#ca8a04", "#fefce8", "#fef08a"
     return "NIVEL NORMAL", "#059669", "#ecfdf5", "#a7f3d0"
 
+def _agrupar_categoria_variable(nombre: str) -> str:
+    n = nombre.lower()
+    if any(k in n for k in ("vallemi", "isla_margarita", "puerto_murtinho", "fuerte_olimpo", "bahia_negra", "ladario")):
+        return "Onda del Norte (Cuenca Alta)"
+    if any(k in n for k in ("lluvia", "api_saturacion", "humedad_suelo", "et0", "balance_hidrico")):
+        return "Lluvia Local y Saturación"
+    if any(k in n for k in ("rosario", "asuncion", "paso_de_patria")):
+        return "Remanso / Aguas Abajo"
+    if any(k in n for k in ("oni", "sin_anio", "cos_anio")):
+        return "Estacionalidad / ENSO"
+    return "Dinámica Local y Muro"
+
+
+def guardar_importancia_variables(df: pd.DataFrame, df_clima: pd.DataFrame, config_hp: dict):
+    """Calcula la importancia relativa de variables para h=2, h=6 y h=12 sin requerir SHAP."""
+    resumen = {}
+    for grupo, h_rep in {"corto_1_3d": 2, "medio_4_8d": 6, "largo_9_15d": 12}.items():
+        X, y_delta = construir_matriz_features(df, df_clima, horizonte=h_rep, solo_deltas=False)
+        validos = y_delta.notna()
+        X_tr, y_tr = X.loc[validos], y_delta.loc[validos]
+        if len(X_tr) < 40:
+            continue
+        w_all = calcular_pesos_muestra(X_tr.index, df["concepcion"])
+        _, b_xgb, b_hgb, _, _ = construir_modelos_desde_config(len(X_tr), config_hp.get(grupo, {}))
+
+        imp = None
+        if b_xgb is not None:
+            pipe_x = _ajustar_pipeline(b_xgb(), "xgbregressor", X_tr, y_tr, w_all)
+            imp = pipe_x.named_steps["xgbregressor"].feature_importances_
+        elif b_hgb is not None:
+            from sklearn.inspection import permutation_importance
+            pipe_g = _ajustar_pipeline(b_hgb(), "histgradientboostingregressor", X_tr, y_tr, w_all)
+            perm = permutation_importance(
+                pipe_g, X_tr.tail(180), y_tr.tail(180),
+                n_repeats=3, random_state=42, scoring="neg_mean_absolute_error",
+            )
+            imp = np.maximum(0.0, perm.importances_mean)
+
+        if imp is None or np.sum(imp) <= 0:
+            continue
+
+        imp_pct = (imp / np.sum(imp)) * 100.0
+        df_imp = pd.DataFrame({"variable": X_tr.columns, "peso_pct": imp_pct})
+        df_imp["categoria"] = df_imp["variable"].apply(_agrupar_categoria_variable)
+
+        top_vars = (
+            df_imp.sort_values("peso_pct", ascending=False)
+            .head(10)[["variable", "categoria", "peso_pct"]]
+            .assign(peso_pct=lambda d: d["peso_pct"].round(1))
+            .to_dict(orient="records")
+        )
+        por_cat = (
+            df_imp.groupby("categoria")["peso_pct"].sum()
+            .sort_values(ascending=False)
+            .round(1)
+            .to_dict()
+        )
+        resumen[grupo] = {
+            "horizonte_rep": h_rep,
+            "top_variables": top_vars,
+            "por_categoria": por_cat,
+        }
+
+    if resumen:
+        ARCHIVO_IMPORTANCIA.write_text(json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
+        log.info("Importancia de variables guardada en importancia_variables.json.")
 
 def ejecutar_auditoria(df_hist: pd.DataFrame):
     if not ARCHIVO_HIST_PROJ.exists():
@@ -1061,6 +1128,7 @@ def main(paginas_iniciales: int = PAGINAS_BACKFILL_INICIAL, forzar_tuning: bool 
     df_hist, df_clima, _ = sincronizar_base_datos(paginas_backfill=args.paginas)
     config_hp = cargar_o_calibrar_hiperparametros(df_hist, df_clima, forzar_tuning=(forzar_tuning or args.tune))
     df_proj = entrenar_y_predecir(df_hist, df_clima, config_hp, max_dias=15)
+    guardar_importancia_variables(df_hist, df_clima, config_hp)
     ejecutar_auditoria(df_hist)
     actualizar_cache_noticias_seguro()
     enviar_alerta_telegram(df_hist, df_proj)

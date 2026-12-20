@@ -773,6 +773,68 @@ with t_tec:
         st.dataframe(ra, use_container_width=True, hide_index=True)
     else:
         st.info("A partir de mañana aparecerá aquí el error real verificado contra los nuevos partes de la DMH.")
+        
+    if not df_aud.empty and "error_cm" in df_aud.columns:
+        st.markdown("##### Diagnóstico de Sesgo en Vivo (Estimado − Real)")
+        sesgo_h = (
+            df_aud.groupby("horizonte_dias")["error_cm"]
+            .agg(["count", "mean"])
+            .reset_index()
+            .rename(columns={"horizonte_dias": "Horizonte (d)", "count": "Eval.", "mean": "Sesgo (cm)"})
+        )
+        sesgo_h["Sesgo (cm)"] = sesgo_h["Sesgo (cm)"].round(1)
+        fig_ses = px.bar(
+            sesgo_h, x="Horizonte (d)", y="Sesgo (cm)", text="Sesgo (cm)",
+            title="Sesgo promedio por horizonte (< 0 subestima crecida | > 0 sobreestima)",
+            template=tema["plotly_template"],
+            color=sesgo_h["Sesgo (cm)"].apply(lambda v: "Sobreestima" if v > 0 else "Subestima"),
+            color_discrete_map={"Sobreestima": tema["accent"], "Subestima": tema["danger"]},
+        )
+        fig_ses.add_hline(y=0, line_dash="dot", line_color=tema["text_soft"])
+        fig_ses.update_layout(paper_bgcolor=tema["bg_card"], plot_bgcolor=tema["bg_card"], height=280, margin=dict(l=20, r=20, t=42, b=20))
+        st.plotly_chart(fig_ses, use_container_width=True)
+
+    st.markdown("##### Explicabilidad del Modelo (Qué impulsa la proyección)")
+    ruta_imp = motor.BASE_DIR / "importancia_variables.json"
+    if ruta_imp.exists():
+        imp_data = json.loads(ruta_imp.read_text(encoding="utf-8"))
+        tramo_sel = st.segmented_control(
+            "Horizonte a explicar",
+            list(imp_data.keys()),
+            default=list(imp_data.keys())[0],
+            key="ctrl_imp_tramo",
+        ) or list(imp_data.keys())[0]
+        info_t = imp_data[tramo_sel]
+
+        c_i1, c_i2 = st.columns([1.0, 1.35])
+        with c_i1:
+            df_cat = pd.DataFrame(
+                [{"Factor Físico": k, "Peso (%)": v} for k, v in info_t["por_categoria"].items()]
+            ).sort_values("Peso (%)", ascending=True)
+            fig_cat = px.bar(
+                df_cat, x="Peso (%)", y="Factor Físico", orientation="h",
+                title=f"Peso por Factor Físico (+{info_t['horizonte_rep']}d)",
+                template=tema["plotly_template"], color_discrete_sequence=[tema["accent"]],
+            )
+            fig_cat.update_layout(paper_bgcolor=tema["bg_card"], plot_bgcolor=tema["bg_card"], height=300, margin=dict(l=10, r=15, t=42, b=20))
+            st.plotly_chart(fig_cat, use_container_width=True)
+
+        with c_i2:
+            df_top = pd.DataFrame(info_t["top_variables"]).sort_values("peso_pct", ascending=True)
+            fig_top = px.bar(
+                df_top, x="peso_pct", y="variable", color="categoria", orientation="h",
+                labels={"peso_pct": "Importancia (%)", "variable": "Variable", "categoria": "Grupo"},
+                title=f"Top 10 Variables Influyentes (+{info_t['horizonte_rep']}d)",
+                template=tema["plotly_template"],
+            )
+            fig_top.update_layout(
+                paper_bgcolor=tema["bg_card"], plot_bgcolor=tema["bg_card"], height=300,
+                margin=dict(l=10, r=15, t=42, b=20),
+                legend=dict(orientation="h", yanchor="top", y=-0.22),
+            )
+            st.plotly_chart(fig_top, use_container_width=True)
+    else:
+        st.info("Ejecutá `python rio_concepcion_ml.py` para generar `importancia_variables.json`.")
 
 with t_not:
     renderizar_tab_noticias(tema)
