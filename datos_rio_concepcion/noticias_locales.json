@@ -1,5 +1,5 @@
 {
-  "actualizado_py": "27/12/2026 18:48 PY",
+  "actualizado_py": "27/12/2026 20:21 PY",
   "noticias": [
     {
       "titulo": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
@@ -30,6 +30,119 @@
       "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNS21RRm45TVJKbF9zUV9wWXNFYXA4LUJLY0Z5cllUTUhvNGIxcDlzckdMckJ6ckhvYXhtbmRjSzBweU9pbjBFVXpsdnRaNy10Zl9wYmZMOTdLdDhhcnFfUnVudy1TTDRmeUJCeVFfRUFDSkRNeGswVUJMcmRPWU1KYmZZOXJfMDg0Uko1QTluU3NMdC12aGxUa2VTcU9nX1hsRU1meHlGemhwOWl5SFJlNy1jcWNjbjg1RnU3dkszUEFXSDJOX21CR0hxRWdVZWZJa201YnRrMWltTU1Rb1V3Z3RpRU9oZw?oc=5",
       "fecha_txt": "24/12/2026 11:58 PY",
       "resumen": "Inundaciones golpean a Concepción y Puerto Rosario: evacuaciones, barrios bajo agua y reclamos por la respuesta ante la emergencia Ñanduti",
+      "etiquetas": [
+        "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima",
+      "fuente": "ABC Color",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQTFdIUkYxSkFIRjRtWDBTcGZDMzFWMmZDNnlxMzhfTzBZeWxucW1ZeG00QUt0cjZ4NUZUUFk2My10Qllkd25PSUJndkpEUDlVU2lDZTQ0ajJxeFV2VHJBZlpXTzNQUFZJUC1kLXNTV2g4VlVuR0pGTlhEcGw0cVVDamZkWEotZjVheTZtSVNzUjBBTV9FZXZEdHM5blJuU2stZGdOQUZDdGRGM0JIZzBXYTRocTZUTVdSd0h4bFQ2SXVMNHVoeV9HeGZISnhrdGNta3ZHSm10M3FtdmJiRlJN?oc=5",
+      "fecha_txt": "23/12/2026 16:44 PY",
+      "resumen": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima ABC Color",
+      "etiquetas": [
+        "Evacuación y albergues",
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "COE pide evacuar tres zonas de Concepción ante crecida récord del río Paraguay a 9,64 m",
+      "fuente": "La Nación",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQc0ZwODlIOUJPRmxPVGVGVUtubzlNNHFoQ2VCbm5zSDBiWjFuZWo0Q0ZVY3EtWWtPeFFTTi16Qi1uN2VyVXNYV2hMX0dYa2gtaE9KeUxYbXp5YVphckE5bG44aUVKV04wd3d1WG1vTEpsRE9ESFExeHYxZ3B5RWd2OVR2d0NPRnprTlB2Z2VrSzN1WW9nb180NW9Mejc3NTY4M3Q4bTVuR0Q2TWNWZm9OTVRHVDR2X19WbGhmeEMwSnUzSnhzc3NMSDlCaw?oc=5",
+      "fecha_txt": "23/12/2026 16:08 PY",
+      "resumen": "COE pide evacuar tres zonas de Concepción ante crecida récord del río Paraguay a 9,64 m La Nación",
+      "etiquetas": [
+        "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Al borde del colapso, Concepción pide ayuda internacional por la crecida del río",
+      "fuente": "Diario HOY – En Paraguay y el Mundo",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZU5SUlE4UHB0ZnduZjk0NldTa2FnY3c2X05XbjVsT2ZzSTFkYllpM3I5YmlYbWx1WEIxRTN0SEZmVVhkSnlQd2tyNmxrbnlzX3NwU1J0YUxBUkZZSkpXeENTMEJOQm54NUpVSVpBQ2VfWWFic05kalh0RGplNEFab3R1Yll1Tkw3RHctVmhkVmdyUkQwS0FyYUd3YU8xamdaWXVtLUd5TGwyR1N6Y0I5amJ1LV81ZjlHdDl2S2xuTnNuQQ?oc=5",
+      "fecha_txt": "23/12/2026 14:29 PY",
+      "resumen": "Al borde del colapso, Concepción pide ayuda internacional por la crecida del río Diario HOY – En Paraguay y el Mundo",
+      "etiquetas": [
+        "Riesgo estructural y muro"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción",
+      "fuente": "La Nación",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcUktZWUwUGtPZG9LZnpNSUFJNzJuNGN1YnJ1UW1kVWJvNERIZFVqRnZXUXFkcW1FVk1uTzBBWTkzMmlUbjM4dGtyOS1CQlZPV2U2eVRIZUVuOVFoanhQZWdCWHJMTjlPOF9WbnhPTmlZQW5sUnFxeS0tRGhTNWo1ZWhobWI3NVE1RFFrZ0pLV01NQ0NJRUpKaFhTc1h2cnkzemJTMFpEem13Sy13WVFDb1VjWnJpVzhUZUdXS0gxNWlNS0F3blZqOGtqWQ?oc=5",
+      "fecha_txt": "23/12/2026 12:26 PY",
+      "resumen": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción La Nación",
+      "etiquetas": [
+        "Evacuación y albergues",
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida",
+      "fuente": "Última Hora",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYlVqS2kzdFNvcWVYdVJLc0NiQlh5MEg4YVNvcFhlblRwMnhkdVZhaVdIMG5Mem5tMUU5THFTdVd1UG1BSnc5LU5zeVlJblRzal9JQW5NWjFwdkJBTFBCOEwzX2hyWkV0UzExMjhLdDZJeWxacl9Qd0JhemlsTno5eVBQVGtrZDFXNldJeXRyeDRNTUZ6S2RRUDdXN0lZd3g1NXJ1TUZkNUM0WVXSAbgBQVVfeXFMTnRwOFpNLUh2VXROZVVxRFRfSkZvQUlGUlpZTEZsLUxJT3ExNmIwT0JrdkRPdkNaUEUtaHMyUFd5TGd0R1psajlYNVUyYThqMEZhYlNSQ2R4UlFqYWlQY0ZPVktmaEdTTHhCSlFNbmFiY3l4M215NHMydDBvczBVeFpNSEs1WGVWcnMwQW1LbnZZYl82SmRpejhHZGFqbVBOal9WOXMtZEplTEpPM2paX3ZvZTRkMjNwaQ?oc=5",
+      "fecha_txt": "23/12/2026 09:56 PY",
+      "resumen": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida Última Hora",
+      "etiquetas": [
+        "Evacuación y albergues",
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Concepción: el río Paraguay supera la altura del muro de contención y comienza a inundar el centro histórico",
+      "fuente": "Ñanduti",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdHI2SGMzSnJYRFpVRUpYWHJQUTR2T1lJamhha3poYThKbHpsRG1aQUNuQmNwQkNORzNUZ2ZxT3RuUEYzSVJnR2RHTXQ4X3NxY25lWTdVSS05Nks2NWFZUWl3V0pRUV9yWGctLUdGWDF0OWJ1Y3g1U1dKcHJuYVBCMWExSGJ5MEFmeGhkOHBjazR4bkFtNzJLTDNCNWFoTEVfbEZGek9XYmgzRlZHYTFuelBEZEhRNnFqRklQOXUyZVdncXh6T2RtSHR3?oc=5",
+      "fecha_txt": "21/12/2026 17:18 PY",
+      "resumen": "Concepción: el río Paraguay supera la altura del muro de contención y comienza a inundar el centro histórico Ñanduti",
+      "etiquetas": [
+        "Riesgo estructural y muro"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Inundaciones en Concepción: estiman que unas 8.000 personas fueron desplazadas de sus viviendas",
+      "fuente": "La Nación",
+      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTHlGVDhvaVlwLXpILXBZdHU1MDU1VkxhcEtuLWJINmp6WjZwNWZCc3FOOEpzcTZja0Nwak9XdzAxcURxclAzU194OERVYlI4bWpaREdmUU44TlVVeHJMemhLd1lDUkFQZnhDTTVpMDFwbjR5amFmQmRoSnNoZldxTmU4d0RpWFRiUUxaZ251c1BUdnBnMk5mdnBPb0VXVHN3T0IzYTE0bnBLQllUX1V6MTNuQnU5YmNjQnZOWWQwMUFqZV9Ka0dwVXdXTXVwMXA3Qk5tZE5ZVm1hZw?oc=5",
+      "fecha_txt": "21/12/2026 16:07 PY",
+      "resumen": "Inundaciones en Concepción: estiman que unas 8.000 personas fueron desplazadas de sus viviendas La Nación",
+      "etiquetas": [
+        "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Concepción suma nuevos barrios a las zonas de evacuación preventiva",
+      "fuente": "La Nación",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNblNmdkdadUVWRmJidjl5Q2pCRFR2LThPbE1pTWJmekwtaXBZaXp5RVpBeW5rMDNfWW5vWjlVU0NYM0U2LWlKSUVtaDZvdjJfeW1TU2IwQjEzek1nQ3N0eFYxN1JXeUY4Q0IyWExoZDVjVlQxR21FVU5mX0hvdUk4SXpiUmZZdmxNUERwZXhTSkhCeDNkY1gxYnVaa3BIc09QUWQ1blljcTBqMUlHbUdjZHlB?oc=5",
+      "fecha_txt": "21/12/2026 14:56 PY",
+      "resumen": "Concepción suma nuevos barrios a las zonas de evacuación preventiva La Nación",
+      "etiquetas": [
+        "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "“Un desastre”: Concepción tiene miles de desplazados y busca más lugares para albergarlos",
+      "fuente": "adndigital.com.py",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcGc2LUhWcHpEcEdyNTdONW5MQjVCUlNUTW1ORlUxRHhXQldtM1Vtcy1zc0xyd2RUZ0N2ZlFabUxtR0t5RFlpZjN5Tko1TWNmR0R6TTBldjRBNnREZndsMHRUS1c5MDVJTjZGUDBVVmlZNTl2ZEFxYTNPOGdFUUtpaTBEVUcwUDZXbm5mdmxfUS1NbHhKaXJzYkdEU3ZPVTFneHI0ajFFeFRMU25KOTM3N1IzQ2tTaV9n?oc=5",
+      "fecha_txt": "21/12/2026 11:26 PY",
+      "resumen": "“Un desastre”: Concepción tiene miles de desplazados y busca más lugares para albergarlos adndigital.com.py",
+      "etiquetas": [
+        "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Video: río Paraguay llega a 9,24 metros y se amplía zonas de evacuación en Concepción",
+      "fuente": "ABC Color",
+      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQR1gwRVpGR2FMV0tKdFJSLTRpNk1QWHNEUWZWYWdLY1lMQlFPZTYzTnlqOFlMV3pjaDkweGhOT3Vnc0ZmOE92MUFCbmFzQng4MW5mOFRZcEhVTnVwYldzMFRBZVdYRThhclVWTEFqenZoQkM5NVItY2todm1ZLWZpQnJyVFNvYjdXWERGZkhpekxCWGc0bEEwRERFWHJhMU9CRHZFVks5SS0yRENhMl83ZVIzdFFsUnlSeTZFNEZjOVlIdDRJc1BHMw?oc=5",
+      "fecha_txt": "21/12/2026 00:18 PY",
+      "resumen": "Video: río Paraguay llega a 9,24 metros y se amplía zonas de evacuación en Concepción ABC Color",
       "etiquetas": [
         "Evacuación y albergues"
       ],
@@ -91,6 +204,72 @@
       "prioridad_max": 2
     },
     {
+      "titulo": "Concepción enfrenta la inundación sin agua potable",
+      "fuente": "https://www.latribuna.com.py/",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVGhfeDgya0o4VUt5WWpGbno0dVB3bEt0Tk5YdDZqNmktTVFWN0FuRFg2N2xxeVg3dGFsRmNPekU0QlI4T0RKRlVtTllGUW9Md0l0UnZaenNROTVPUFlPQU1jRlpsZW4xcTJWYUlCVUV0REx3ZFBrbGtSdkxCeDlTaERRYVBFRlBFLU53SVlwZ3FCcGF1MXA0OUVaUWlxdnhNUnBVcHVNcXhrS1RxeEJZ?oc=5",
+      "fecha_txt": "23/12/2026 10:11 PY",
+      "resumen": "Concepción enfrenta la inundación sin agua potable https://www.latribuna.com.py/",
+      "etiquetas": [
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "ESSAP mantiene operativa Viñas Cué y realiza parada preventiva en Concepción por crecida",
+      "fuente": "La Nación",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYTQyeEF4Z0FRZm51QzVEZ1ZMdzdfSUZQelptT05sSFg3dWFaYlNNX3BZaGNNZGMtSUhfbC13eHlCUGY5a3gtX2tGUzd1V2Ixd3hIal9DVWNfVHplTXVCS1V0ZXpVVnZYUk9XbDFhZTlsWHJ5VTFxT1dGM0VWeFY4RVd1emVqbDZNX3FERjNtQUI2MS1SM0NLQ0xwejNvVzI2WkVqR21TWVVsakx5Ml96TXphOGtqZ2FoeVFLUkZvcVNEQlZzSGRpM19GdlpvUQ?oc=5",
+      "fecha_txt": "22/12/2026 21:00 PY",
+      "resumen": "ESSAP mantiene operativa Viñas Cué y realiza parada preventiva en Concepción por crecida La Nación",
+      "etiquetas": [
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "Concepción: Essap desactiva planta de tratamiento debido a la crecida del río Paraguay - Clima",
+      "fuente": "ABC Color",
+      "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNY01sUElIZFJEbXV3a05penVvUHdnLXd0SW1IbjVnSG9yeWtONS1hRkplNnZicHQwc0QtcUsteE5DZDdKV2twa0JiZ1ZlUll4N25kRnBWR3k0VEFwTzFIWExDTzZGTFA1UFNQdFdJWW5memlMdlBaRmcxdGVXZmVWdG1rUThudlY4R3VVZ1AtUjdBa2ZmQ0VrZFUzem5VTlY4WTBjcGJBTWcyV0R1aTItT2pRUjRCclc2emFWNE1Va3ZGQm9W?oc=5",
+      "fecha_txt": "22/12/2026 16:03 PY",
+      "resumen": "Concepción: Essap desactiva planta de tratamiento debido a la crecida del río Paraguay - Clima ABC Color",
+      "etiquetas": [
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "Inundación histórica en Concepción deja a Essap fuera de servicio y familias se quedan sin agua potable",
+      "fuente": "Última Hora",
+      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZ0ZUTEZtSkVZX3Q3eVJSZjU0NWowUHJEbVBTZEoyMmhybXh3bmFUbFJndTgtQnk3aVEwX3preXFxZDB0djY1Uk9LZDRPaVJzWEE2TWdpS1doOGZzc1Nmdmx1dnVyQjFrNjV2ajFwNWNscFFuUjFvMFI1dG9YRUNJX2RGdHdFSDBCalcxZVR0eURVaDJneWpsSlpuSzlGMjhqMmloWjJGbkdtdFRXa2ZabzR1YnpYcDlfTUZ0MEo4ZGxLUVAwMGVWb3NR0gHXAUFVX3lxTFBOZjI4ZzBSeGt5VnVGZlQ3WDNBV3ZiY3pNZ3F1dFRSalM4VGJRd3RyUnlqdWtZOFZhRmdRbkVQaWswMk5tWmlVb2JQcnNfS3c2WDRHYTRqeWgzVW1UZmo1a18xeldXSUNKUktDVEpIWkJ0Zl8zQ1g5bEl5eWVuZmV6aW1VTDF3T19JU1lyeWF4VTRoRk1uR3FZUWFpdlZkRFpsazJfX1NmVTNTeF8zeGJTMHd5VTQ0SnY3QmM1UngzaWtpandnNGRrTk13d080YWR5bDNJblRZ?oc=5",
+      "fecha_txt": "22/12/2026 12:05 PY",
+      "resumen": "Inundación histórica en Concepción deja a Essap fuera de servicio y familias se quedan sin agua potable Última Hora",
+      "etiquetas": [
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "“Concepción vive la emergencia más grande de su historia”: Nivel del río alcanza los 9,30 metros y avanza a la ciudad",
+      "fuente": "ABC Color",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQSWpYTkpVVEpfQThpRWhYWk0xcXoxRFBuV3pQaGx4X1Zza2ptSzFLRG5kcEFmWUVRVnFLOW1rRjBGc3NqWGpSc0hrcmNyYkNacHNTdV8yY1dCcmlZMVdFUjVIdDA5RURrY21Oa3lDUEhQM1dvX042QjltVWFZUXltVGVOZXlGdWplQnhnSXd0V01NcXpVZC1qSEdyaEZGcnVxNV8wQUFFZVpJWEJlSTdZMDRpTWE1dDl6M25icy1lN2luc1labG1yMFoySVJEUEkwUWtMVDQxbGRFLVRDNE9Kc3AwbEdjTlg5LW1ZbDlrbVE?oc=5",
+      "fecha_txt": "21/12/2026 13:04 PY",
+      "resumen": "“Concepción vive la emergencia más grande de su historia”: Nivel del río alcanza los 9,30 metros y avanza a la ciudad ABC Color",
+      "etiquetas": [
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "Desborde del río Aquidabán clausura el tramo entre Pedro Juan Caballero y Fortín Pilcomayo",
+      "fuente": "La Nación",
+      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNm5RbGl4LUdVUHdBMEZDTE05SGtUTXVEV2VITy1uNHYyQTJvOEJDNlQ4QndYb2tIejEyTGUwejA4Mlpzb0RLQXV4S2d3UVlZVkwxcjhXekw4ZE8zSEtxLWp5cjBheFJBUmwzRHpDZjRTRDU3aDNILWphVFk5OU8wY1FpanF3VThGaHduMHpRdDQ5bUlNWUZiX2JwUjJSb2FFS2VsMW1NOUtRWHh2YVBoc2tlclRHcDJ1cHBpQV9oQkVPZlktUHlKbHBicXJxODVs?oc=5",
+      "fecha_txt": "21/12/2026 00:05 PY",
+      "resumen": "Desborde del río Aquidabán clausura el tramo entre Pedro Juan Caballero y Fortín Pilcomayo La Nación",
+      "etiquetas": [
+        "Rutas, puentes y raudales"
+      ],
+      "prioridad_max": 2
+    },
+    {
       "titulo": "Río Paraguay da primera señal de bajada pero persiste preocupación por lluvias en Concepción",
       "fuente": "Última Hora",
       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNkl5bDV6dTVFd2Rmei1QZ3RxejhGNUl0NkRKMHctS1RrZ3JZMmY3OVNXUUFnM0kzdjhLTlVEdDg0SWg3eThRdWdZVEJfQy1sanFVVWxNNFlCODdwcm5FaS14SHdSemtGQ3dZQm91aG5sNU9kakpFeVVOVjdoQjlWNDBDeHZ5b2FiSllMXzZPa3pfdGE1N3pvdlBBWHJXY1hIS3VLWkdfMlJ2Qmo1d016aEN2Wnl5ZHZodlg40gHIAUFVX3lxTE9pbkRZcnVwYmJDYWlTd1NPbENkV0hLbWxhaWd1RkI0NFBjcm02b3FLLW02dFUwNVB6SGZaSllFX0pfVXk1RC01anBKdGhHWkcxTnJ3TjliaTZjOEduUlBIbHJCWURsNXVQWlVwaTFENXNadnV4eG5oanVjZTlHTjVhTmZDTEFhOVY5MDcxUmx6SHlFSXJWcElVNlpYSlQzQXhkUVVpOEJDc1NwMGd0U1o1Qm9sX2FvMERPejczWkpHTzdQaWQwZzkz?oc=5",
@@ -126,13 +305,129 @@
     {
       "titulo": "Concepción se prepara para una jornada lluvia moderada este jueves",
       "fuente": "el tucumano",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOV0FwbFhNZ2diUHdlNGJ4T1FXckdhakJkNnVmZkQtSXJheXpsN0RhRFlCM254eklnNTNTbVJ3RUJXYWRlWjVvMjd1NC1zYTRTUGpQWnlVT2dWRjhvSG01MjJxZkpYRDVlU1F0LTdfbXFRaHFMNy1qNTNNV0phM2NjcEFyZFU0VVpmaTc2ZktMUVhGSHR0WWRILU5LOC11aFZrcV8zeWZTUTR1MzJPbFUzbURjLUR1UDVhb2VPeTN1RGNlUQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQZDZ6N20tT0k4Y1N2aUhUd19pX1J6U3hrWXdBY2dhbXV2LW5oNXZRbk92WXIwMzR3aFROZXRUcGV4VjgyNm8yMDNqV2NKS19FdjdDY2FSS2h4dTFoSmNaZDdoYnB1U0U2d1BhaHZIZE5Ea2JlRUdqd180Yk9YSWZ5YThaSElRRjhQV2ZaM0lPMkZDRTZOcnAyLUh4OWdaRkRuZWhUbWtYVzk4b29BS0FDSkJGa1hGaVlJYzFfOXBEZ2RPY0ZLZ19N?oc=5",
       "fecha_txt": "24/12/2026 00:02 PY",
       "resumen": "Concepción se prepara para una jornada lluvia moderada este jueves el tucumano",
       "etiquetas": [
         "Lluvias y alertas DMH"
       ],
       "prioridad_max": 3
+    },
+    {
+      "titulo": "Daños por el temporal desatado en Concepción del Uruguay y la región",
+      "fuente": "La Prensa Federal",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQa05fMXh2YkNzZVpNMV96bFg0RTdxRlU3SGRDaE1JbHNxblpQeVNwVTRHZS1GOUNGY016cXdWZ0ZLUEkwbEhyRTZMYjZPSW1ncE1HSDFBUGZnWF91Zk9rczBjUUN5eUIya3RObEpxLUtKNFFtTk56ak51VVlWT0t5ZE9ObmJJVlc0MzVuei1IcXRaNEdlbW1wV0YtNTBjMFlodFMxZHUtQQ?oc=5",
+      "fecha_txt": "22/12/2026 11:08 PY",
+      "resumen": "Daños por el temporal desatado en Concepción del Uruguay y la región La Prensa Federal",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
+    },
+    {
+      "titulo": "El temporal provocó voladuras de techos, caída de árboles y postes en Concepción del Uruguay",
+      "fuente": "La Pirámide",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMDRMSDZubXlSZEZ4S19SMDlLcEdLMWtFaGNITUxxT1NYTE1qLWZSdHlVbnBtRnBLLS04X01hek4xR1VlQTMzcEZMX3VsWlZfNHhIRU9NLW5UNmFwQU8wWXJNLWI5ZVpTOUNTVTVjeTVjaGV5QkdtMElLMzZ5Qnl4TURVYkpsazQxRFNwTGRxVnVsYkQtRGEzUDlHNl81RWcwWnVqd2FPbEtMMkdoczh5SGE4cVViWlk4cXBiZ2N2UEg2SjR3NWNKaW5xVndZU0RZVnVIbUNyUHJPNnRNSkHSAeMBQVVfeXFMTXpOTnlWZUtPbXl3TWFYaEdDa1o4NFh4d3JsNzBITjVsSS1ORVg4dkIwbEQyREpJZ2dwMGowQkF5SEN0b2UxOWpENUtLX2l0ck83Wm95SGdhRVlibHZQX1RyQkdqaTBpSXlINl9LaVQ5Q0JVZmQ5RElXZXRRNlRaZ29fa3E4YlFIbTV3bnF4c1ZrQmF5anI4Z2tLNjdhbmwxbm5mZXZqTDh1S0NSXzc3Y1lSNjhxZkVNVTVDaHZiS08xaVNqMzdfZWFKRkNnYWthQmZTQXFxRmRucE1RejltOXRyaGs?oc=5",
+      "fecha_txt": "22/12/2026 09:38 PY",
+      "resumen": "El temporal provocó voladuras de techos, caída de árboles y postes en Concepción del Uruguay La Pirámide",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
+    },
+    {
+      "titulo": "Temporal: Paraná, Gualeguay y Concepción fueron afectadas",
+      "fuente": "R2820",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQLWJDMWN0SS1rdkRpWExnNGc4XzFkMThSLS1rRG43UnJoOFZNbzN3ZU1ER2VqYTRkQzFxSW1wLWZOYUl3ZHVESnhLR3lrUnYySzNfZkp1VnMxMG5lbnpSWWZidHpEc05wQlY5RGFHZWY2emE1SXlQMHdKdldmTkJqVDNFZUYybTRxVDU4WHRCTW1DaUV6cFR3RlkyOGNTWm1DMmJhM3NNa9IBrAFBVV95cUxPbEo1NHFnRE42TmNtRE95SllOcWx5TlFhWnNCLTJ4amMtSlR4U2JoaVU1YnV6bFN5TlBmYzltVExrZ1dKWFRhUnprYjIxYjRpWHRtSVNwUXlUZmp1SlJxM29UV1gzcWhCMkdZUGRuWFV6dGFLcFVTc1dnVFFjZTlwaXEtdGdKY2xNaER3ZUN2SUNJbkVtSmNNcGZrV1lOM3AzY3ZQNklHRXpQNDNk?oc=5",
+      "fecha_txt": "22/12/2026 01:32 PY",
+      "resumen": "Temporal: Paraná, Gualeguay y Concepción fueron afectadas R2820",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
+    },
+    {
+      "titulo": "Concepción: el clima anticipa lluvia ligera y una máxima de 39°C",
+      "fuente": "el tucumano",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNY2pmTEdWWmpjaUJ4NzZDbDI3Y3JmcWFHOEs3RnoxRnZ2aDV5WU1pQjNVdFV5WWVLTG95d0Y4Q0V3N0NzMm5KMGJMVFdmUXZvbm9iMUl2MzFtdEVoMnFyMnNfOTlpTlVsbGZtd09FM1RvSG1MVjA1S3d6bXhST2stWEhWM1U4dzN1RkpodXRxMXJwNVJiVEZSSVlyYS0tbUM0UlF4MFFHOEF4dDhGNEdsOFNqSlBMTHkxMEpObg?oc=5",
+      "fecha_txt": "22/12/2026 00:02 PY",
+      "resumen": "Concepción: el clima anticipa lluvia ligera y una máxima de 39°C el tucumano",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
+    },
+    {
+      "titulo": "Río Paraguay alcanza una nueva marca histórica y llega a los 9,20 metros en Asunción",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-alcanza-una-nueva-marca-historica-y-llega-a-los-920-metros-en-asuncion/",
+      "fecha_txt": "27/12/2026 19:00 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Concepción sigue bajo agua, pero el río comienza a ceder",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/nacionales/chaco/2026/12/27/concepcion-sigue-bajo-agua-pero-el-rio-comienza-a-ceder/",
+      "fecha_txt": "27/12/2026 16:20 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Concepción sigue bajo agua, pero el río comienza a ceder - Noticias del Chaco",
+      "fuente": "ABC Color",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdHROVmlVU2w3c3BxbF9sVlhUTjZlbUJUc3FORFpLOXVDX3FqLXNHWXM1aHE0UE5mYlBRcEtmeVB1YndfNGU4WnlmYzBRbHZ2SllBa1d0VUZVSDNlQ094cGJkUXMxWGxJaHVNbXBsWmlXUlV0LWRldzVyNWYtcjFjWUo1aTRlSXdtZEVKTlBmRk9Gd3lSVzh3b1ZkM29lMWhTaTNocXR1Vm9ia0U?oc=5",
+      "fecha_txt": "27/12/2026 16:20 PY",
+      "resumen": "Concepción sigue bajo agua, pero el río comienza a ceder - Noticias del Chaco ABC Color",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Alberdi se acerca a la histórica marca de 1983: el río Paraguay ya alcanzó los 10,37 metros",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/27/alberdi-se-acerca-a-la-historica-marca-de-1983-el-rio-paraguay-ya-alcanzo-los-1037-metros/",
+      "fecha_txt": "27/12/2026 15:07 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Río Paraguay llega a 8,94 metros en Puerto Antequera: la peor inundación de su historia obliga a evacuar a cerca del 80% de la población",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-llega-a-894-metros-en-puerto-antequera-la-peor-inundacion-de-su-historia-obliga-a-evacuar-a-cerca-del-80-de-la-poblacion/",
+      "fecha_txt": "27/12/2026 13:58 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Alliana anunció que donación europea se destinará a Villeta y Concepción",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/politica/2026/12/27/alliana-anuncio-que-donacion-europea-se-destinara-a-villeta-y-concepcion/",
+      "fecha_txt": "27/12/2026 13:06 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "El río Paraguay no da tregua y vuelve a romper su récord",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/nacionales/2026/12/27/el-rio-paraguay-no-da-tregua-y-vuelve-a-romper-su-record/",
+      "fecha_txt": "27/12/2026 01:13 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Concepción: después de un mes el río Paraguay experimenta su primer descenso",
+      "fuente": "ABC Color",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUDVIVkJJemtDWlZKTGlheFVOLU1xaTd0Ykl2TEtURDU1ajgtc3lneEJ2RXJLSE5oZWdSTmp2T0hvUzlIY2ozR0NkQUcxbXNOc2pwd3U0NnoxTW5tTXZYYjFCenN0cEFLcFdXanJNY2h4SnV1OXZfcnhSeE1oWF9jQmY2OHdkTTBQOVJZdnZRcWtGRUpHc3Jqc1dEZ1hRYkhRUVo4S1FxU2l5c2kzbWY2M0VYMlg4SFhsLVFsQmpn?oc=5",
+      "fecha_txt": "26/12/2026 17:45 PY",
+      "resumen": "Concepción: después de un mes el río Paraguay experimenta su primer descenso ABC Color",
+      "etiquetas": [],
+      "prioridad_max": 4
     }
   ],
   "acciones": [
@@ -143,6 +438,14 @@
       "accion": "Priorizar el traslado diurno de adultos mayores, niños, embarazadas y personas con movilidad reducida; verificar puntos de refugio vigentes con el COE y resguardar documentos y medicamentos en bolsa impermeable.",
       "disparado_por": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
       "fuente": "EntreMedios"
+    },
+    {
+      "categoria": "Riesgo estructural y muro",
+      "prioridad": "Alta",
+      "orden": 1,
+      "accion": "Evitar acercarse a la ribera socavada, muros de contención con filtraciones o estructuras húmedas antiguas; reportar fisuras nuevas a la Municipalidad o Bomberos Voluntarios (132).",
+      "disparado_por": "Al borde del colapso, Concepción pide ayuda internacional por la crecida del río",
+      "fuente": "Diario HOY – En Paraguay y el Mundo"
     },
     {
       "categoria": "Rutas, puentes y raudales",
@@ -157,7 +460,7 @@
       "prioridad": "Media",
       "orden": 2,
       "accion": "Si ingresa agua a la vivienda bajar la llave térmica general, reportar cables caídos al 160 (ANDE), usar agua hervida o potabilizada (2 gotas de lavandina común por litro y reposo de 30 min) y evitar el agua estancada.",
-      "disparado_por": "Río Paraguay acecha subestación de ANDE y podría dejar sin luz a la planta de agua de Viñas Cué, advierte informe",
+      "disparado_por": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima",
       "fuente": "ABC Color"
     },
     {

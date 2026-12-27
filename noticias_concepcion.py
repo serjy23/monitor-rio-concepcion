@@ -13,6 +13,7 @@ import re
 import unicodedata
 import urllib.parse
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -140,22 +141,21 @@ def _clasificar_item(titulo: str, resumen: str) -> list[dict]:
     return hallazgos
 
 
-def obtener_noticias_y_acciones(dias_max: int = 4, limite: int = 12) -> dict:
+def obtener_noticias_y_acciones(dias_max: int = 7, limite: int = 40) -> dict:
     """Descarga noticias recientes, elimina duplicados y deriva acciones priorizadas."""
-    brutos = []
-
-    for q in CONSULTAS_GOOGLE_NEWS:
-        url_gn = (
-            f"https://news.google.com/rss/search?q={urllib.parse.quote_plus(q)}"
-            "&hl=es-419&gl=PY&ceid=PY:es-419"
-        )
-        brutos.extend(_leer_feed_xml(url_gn, "Google News"))
+    urls = [
+        (f"https://news.google.com/rss/search?q={urllib.parse.quote_plus(q)}&hl=es-419&gl=PY&ceid=PY:es-419", "Google News")
+        for q in CONSULTAS_GOOGLE_NEWS
+    ] + [(URL_ABC_NACIONALES, "ABC Color")]
+    with ThreadPoolExecutor(max_workers=len(urls)) as ex:
+        *de_google, de_abc = ex.map(lambda u: _leer_feed_xml(*u), urls)
+    brutos = [item for feed in de_google for item in feed]
 
     palabras_cuenca = [
         "concepcion", "vallemi", "chaco'i", "calaverita",
         "san jose olero", "nanawa", "aquidaban", "ypane", "rio paraguay",
     ]
-    for item in _leer_feed_xml(URL_ABC_NACIONALES, "ABC Color"):
+    for item in de_abc:
         if any(p in _normalizar(f"{item['titulo']} {item['resumen']}") for p in palabras_cuenca):
             brutos.append(item)
 
@@ -211,8 +211,29 @@ def obtener_noticias_y_acciones(dias_max: int = 4, limite: int = 12) -> dict:
     }
 
 
+def filtrar_por_dias(paquete: dict, dias_max: int, limite: int = 12) -> dict:
+    """Recorta un paquete ya descargado, sin volver a consultar los diarios."""
+    corte = datetime.datetime.now(TZ_PY).replace(tzinfo=None) - datetime.timedelta(days=dias_max)
+    noticias = []
+    for n in paquete.get("noticias", []):
+        try:
+            if datetime.datetime.strptime(n["fecha_txt"], "%d/%m/%Y %H:%M PY") < corte:
+                continue
+        except ValueError:
+            pass  # Sin fecha: se conserva, igual que al descargar
+        noticias.append(n)
+    noticias = noticias[:limite]
+    acciones = []
+    for categoria, prioridad, orden, _, accion in sorted(REGLAS_ACCION, key=lambda r: r[2]):
+        origen = next((n for n in noticias if categoria in n.get("etiquetas", [])), None)
+        if origen:
+            acciones.append({"categoria": categoria, "prioridad": prioridad, "orden": orden, "accion": accion,
+                             "disparado_por": origen["titulo"], "fuente": origen["fuente"]})
+    return {"actualizado_py": paquete.get("actualizado_py", "s/d"), "noticias": noticias, "acciones": acciones}
+
+
 def guardar_cache_noticias(ruta: Path = Path("datos_rio_concepcion/noticias_locales.json")) -> dict:
-    datos = obtener_noticias_y_acciones(dias_max=4, limite=12)
+    datos = obtener_noticias_y_acciones()
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(json.dumps(datos, indent=2, ensure_ascii=False), encoding="utf-8")
     return datos

@@ -25,14 +25,7 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
-from joblib import Parallel, delayed
-from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.impute import SimpleImputer
-from sklearn.linear_model import HuberRegressor
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 from urllib3.util.retry import Retry
-from xgboost import XGBRegressor
 
 try:
     from zoneinfo import ZoneInfo
@@ -689,6 +682,14 @@ class MezclaRio:
     """Promedio simple de un modelo lineal robusto, HistGradientBoosting y XGBoost."""
 
     def __init__(self, hilos: int = 2):
+        # Se importan recién al entrenar: el tablero usa este módulo sin entrenar y así abre más rápido.
+        from sklearn.ensemble import HistGradientBoostingRegressor
+        from sklearn.impute import SimpleImputer
+        from sklearn.linear_model import HuberRegressor
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+        from xgboost import XGBRegressor
+
         self.lineal = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), HuberRegressor(alpha=20.0, epsilon=1.35, max_iter=800))
         self.hgb = HistGradientBoostingRegressor(loss="absolute_error", max_iter=350, learning_rate=0.04, max_leaf_nodes=15,
                                                  min_samples_leaf=40, l2_regularization=2.0, random_state=1)
@@ -757,6 +758,7 @@ def cargar_o_validar(niveles, clima, forzar=False, max_dias: int = 15) -> dict:
         if val.get("esquema") == ESQUEMA_VALIDACION:
             return val
     log.info("Validando el modelo sobre las crecidas históricas (tarda varios minutos)...")
+    from joblib import Parallel, delayed
     partes = Parallel(n_jobs=-1)(delayed(validar_horizonte)(niveles, clima, h) for h in range(1, max_dias + 1))
     val = resumir_validacion(pd.concat(partes))
     ARCHIVO_VALIDACION.write_text(json.dumps(val, indent=1, ensure_ascii=False), encoding="utf-8")

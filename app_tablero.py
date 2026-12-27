@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tablero Web Interactivo — Monitor Hidrológico de Concepción (v7.0)
+Tablero Web Interactivo — Monitor Hidrológico de Concepción (v7.1)
 Orden de lectura: nivel frente al muro, indicadores, proyección, situación y detalle por pestañas.
 """
 
@@ -157,10 +157,9 @@ header[data-testid="stHeader"] button, header[data-testid="stHeader"] [data-test
 .stApp button[kind="primary"] p { color:#fff; }
 .stApp button:focus-visible, .stApp a:focus-visible { outline:3px solid var(--proj); outline-offset:2px; }
 .stApp input { background:var(--card); color:var(--text); }
-.stTabs [role="tablist"] { gap:4px; border-bottom:1px solid var(--line); }
-.stTabs [role="tab"] { padding:10px 14px; }
-.stTabs [role="tab"] p { font-size:16px; font-weight:500; color:var(--muted); }
-.stTabs [role="tab"][aria-selected="true"] p { color:var(--text); font-weight:700; }
+[data-stale="true"] { opacity:1 !important; }
+.st-key-ctrl_seccion { border-bottom:1px solid var(--line); padding-bottom:14px; margin-top:8px; }
+.stApp .st-key-ctrl_seccion button { padding:9px 18px; min-height:44px; } .stApp .st-key-ctrl_seccion button p { font-size:16px; font-weight:600; }
 
 .barra h1 { font:700 24px/1.2 Barlow,'Segoe UI',sans-serif; margin:0; padding:0; color:var(--text); }
 .barra p { margin:3px 0 0; font-size:15px; color:var(--muted); }
@@ -212,7 +211,7 @@ header[data-testid="stHeader"] button, header[data-testid="stHeader"] [data-test
 .rango b { position:absolute; top:3px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--proj); }
 .rango u { position:absolute; top:0; height:16px; width:1px; background:var(--danger); }
 
-.stApp ul.sectores { max-height:620px; overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:0 16px; }
+.stApp ul.sectores { max-height:500px; overflow-y:auto; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:0 16px; }
 .stApp ul.sectores li { display:grid; grid-template-columns:26px minmax(0,1fr); gap:12px; padding:11px 0; }
 .stApp ul.sectores li:first-child { border-top:0; }
 .sectores .nro { width:24px; height:24px; border-radius:50%; color:#fff; font-size:13px; font-weight:700; display:grid; place-items:center; margin-top:1px; }
@@ -275,17 +274,24 @@ def cargar_clima_concepcion_vivo():
 
 
 @st.cache_data(ttl=1800, show_spinner=False)
-def cargar_noticias_locales(dias_max: int = 4) -> dict:
-    ruta_json = getattr(motor, "ARCHIVO_NOTICIAS", Path("datos_rio_concepcion/noticias_locales.json"))
-    if TIENE_NOTICIAS:
-        datos = mod_noticias.obtener_noticias_y_acciones(dias_max=dias_max, limite=12)
-        if datos.get("noticias"):
-            return datos
-    if ruta_json.exists():
+def cargar_paquete_noticias(en_vivo: bool = False) -> dict:
+    """Usa lo que guardó el bot. Consultar los diarios tarda varios segundos: solo se hace si el usuario lo pide."""
+    paq = {}
+    if motor.ARCHIVO_NOTICIAS.exists():
         try:
-            return json.loads(ruta_json.read_text(encoding="utf-8"))
+            paq = json.loads(motor.ARCHIVO_NOTICIAS.read_text(encoding="utf-8"))
         except Exception:
             pass
+    if en_vivo and TIENE_NOTICIAS:
+        nuevo = mod_noticias.obtener_noticias_y_acciones()
+        paq = nuevo if nuevo.get("noticias") else paq
+    return paq
+
+
+def cargar_noticias_locales(dias_max: int = 4) -> dict:
+    paq = cargar_paquete_noticias(st.session_state.get("noticias_en_vivo", False))
+    if TIENE_NOTICIAS and paq.get("noticias"):
+        return mod_noticias.filtrar_por_dias(paq, dias_max)
     return {"actualizado_py": "No disponible", "noticias": [], "acciones": []}
 
 
@@ -316,8 +322,27 @@ def estilo_figura(fig: go.Figure, t: dict, alto: int, **extra) -> go.Figure:
     return fig
 
 
-def mostrar_figura(fig: go.Figure, clave: str, zoom: bool = False):
-    st.plotly_chart(fig, width="stretch", theme=None, key=clave, config={"displayModeBar": False, "scrollZoom": zoom})
+def mostrar_figura(fig: go.Figure, clave: str, mapa: bool = False):
+    config = {"displayModeBar": False, "scrollZoom": False}
+    if mapa:  # Zoom con botones: con la rueda, el mapa atrapaba el desplazamiento de la página.
+        config |= {"displayModeBar": True, "displaylogo": False, "modeBarButtons": [["zoomInMap", "zoomOutMap", "resetViewMap"]]}
+    st.plotly_chart(fig, width="stretch", theme=None, key=clave, config=config)
+
+
+def selector(rotulo: str, opciones: list, inicial, clave: str, **extra):
+    """segmented_control que siempre conserva una opción: tocar la elegida no la desmarca, y se recuerda al cambiar de sección."""
+    previa = f"_{clave}"
+    if st.session_state.get(previa) not in opciones:
+        st.session_state[previa] = inicial
+    if st.session_state.get(clave) not in opciones:
+        st.session_state[clave] = st.session_state[previa]
+
+    def conservar():
+        if st.session_state[clave] is None:
+            st.session_state[clave] = st.session_state[previa]
+
+    st.session_state[previa] = st.segmented_control(rotulo, opciones, key=clave, on_change=conservar, **extra)
+    return st.session_state[previa]
 
 
 def html_con_svg(codigo: str):
@@ -437,8 +462,8 @@ def renderizar_situacion(df_hist, df_proj, nivel_hoy, meta, noticias_pkg):
         f"<b>Incertidumbre.</b> Para el {fecha_corta(ult['fecha_objetivo'])} el rango probable va de {nf(ult['escenario_conservador_p10_m'])} a {nf(ult['escenario_critico_p90_m'])} m. Después de los {motor.DIAS_CONFIABLES} días tomalo solo como tendencia.",
     ]
     acciones = [a for a in (noticias_pkg.get("acciones") or []) if a.get("prioridad") == "Alta"][:2]
-    if not acciones and nivel_hoy >= motor.UMBRAL_DESASTRE and TIENE_NOTICIAS:
-        # Con el río en nivel de desastre las recomendaciones no dependen de que respondan los titulares.
+    if nivel_hoy >= motor.UMBRAL_DESASTRE and TIENE_NOTICIAS:
+        # Con el río en nivel de desastre las recomendaciones no dependen de los titulares.
         acciones = [{"categoria": r[0], "accion": r[4]} for r in mod_noticias.REGLAS_ACCION if r[1] == "Alta"]
     li_acc = "".join(f"<li><b>{esc(a['categoria'])}.</b> {esc(a['accion'])}</li>" for a in acciones) or "<li>Sin alertas nuevas en las noticias locales.</li>"
     st.html(f"""<section class="situacion"><div><h3>Situación</h3><ul class="lista">{''.join(f'<li>{i}</li>' for i in items)}</ul></div>
@@ -525,9 +550,9 @@ def renderizar_mapa_concepcion(df_hist, meta, nivel_evaluado, t):
     with c1:
         if geojson_sat and geojson_sat.get("features"):
             periodo = re.sub(r"\d{4}-(\d\d)-(\d\d)", r"\2/\1", str(geojson_sat.get("metadata", {}).get("periodo_evento", "reciente")))
-            mostrar_sat = st.toggle(f"Agua vista por satélite ({periodo})", value=True)
+            mostrar_sat = st.toggle(f"Agua vista por satélite ({periodo})", value=True, key="ctrl_capa_agua")
     with c2:
-        vista = st.segmented_control("Fondo del mapa", ["Calles", "Satélite"], default="Calles", label_visibility="collapsed", key="ctrl_fondo_mapa") or "Calles"
+        vista = selector("Fondo del mapa", ["Calles", "Satélite"], "Calles", "ctrl_fondo_mapa", label_visibility="collapsed")
 
     estados = {"Bajo la cota del río": "#C81E2E", "Cerca del límite": "#B4540A", "Por encima": "#1B7446"}
     filas = []
@@ -567,7 +592,7 @@ def renderizar_mapa_concepcion(df_hist, meta, nivel_evaluado, t):
             "source": ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"]}])
     else:
         geo = dict(style=t["map_style"], center=centro, zoom=13.2)
-    estilo_figura(fig, t, 620, margin=dict(l=0, r=0, t=0, b=0), showlegend=False, dragmode="pan", **{"map" if nuevo else "mapbox": geo})
+    estilo_figura(fig, t, 500, margin=dict(l=0, r=0, t=0, b=0), showlegend=False, dragmode="pan", **{"map" if nuevo else "mapbox": geo})
 
     cuenta = df_m["est"].value_counts()
     clave = "".join(f'<span><i style="background:{c}"></i>{e} ({int(cuenta.get(e, 0))})</span>' for e, c in estados.items())
@@ -576,7 +601,7 @@ def renderizar_mapa_concepcion(df_hist, meta, nivel_evaluado, t):
     st.html(f'<div class="clave">{clave}</div>')
     cm, cl = st.columns([1.9, 1])
     with cm:
-        mostrar_figura(fig, "fig_mapa", zoom=True)
+        mostrar_figura(fig, "fig_mapa", mapa=True)
     with cl:
         st.html('<ul class="lista sectores">' + "".join(
             f'<li><span class="nro" style="background:{estados[f["est"]]}">{f["n"]}</span><div><b>{esc(f["nom"])}</b><span class="meta">{f["det"]}</span><span class="meta">{esc(f["causa"])}</span></div></li>'
@@ -591,7 +616,7 @@ def renderizar_modulo_clima(clima, t, meta, nivel_hoy):
     with c2:
         if st.button("Actualizar clima", width="stretch"):
             cargar_clima_concepcion_vivo.clear()
-            st.rerun()
+            st.rerun(scope="fragment")
     if "_error" in clima:
         st.warning("No se pudo consultar Open-Meteo. Probá de nuevo en unos minutos.")
         return
@@ -707,13 +732,61 @@ def barras_horizontales(nombres, valores, t, alto) -> go.Figure:
     return fig
 
 
-def renderizar_precision(df_aud, hp_cfg, t):
-    titulo("Pronósticos comparados con la realidad", "Diferencia promedio entre lo pronosticado y lo que midió la DMH. Por debajo de cero, el río subió más de lo previsto.")
+def renderizar_pronosticado_y_real(df_aud, t):
+    titulo("Pronosticado y real", "Lo que se había pronosticado para cada fecha contra lo que midió la DMH. Se actualiza con cada parte nuevo.")
+    if df_aud.empty:
+        st.info("Todavía no hay pronósticos vencidos para comparar.")
+        return
+    df = df_aud.assign(fecha=pd.to_datetime(df_aud["fecha_objetivo"]), emision=pd.to_datetime(df_aud["fecha_emision"]))
+    plazos = [h for h in (1, 3, 5, 7, 10, 15) if (df["horizonte_dias"] == h).any()]
+    sel = selector("Pronóstico hecho", ["ultimo", *plazos], "ultimo", "ctrl_anticipacion",
+                   format_func=lambda h: "El más reciente" if h == "ultimo" else f"{h} día{'s' if h > 1 else ''} antes")
+    if sel != "ultimo":
+        df = df[df["horizonte_dias"] == sel]
+    # Si dos versiones del modelo pronosticaron el mismo día, queda la última en guardarse.
+    df = df.sort_values(["fecha", "emision"], kind="stable").drop_duplicates("fecha", keep="last")
+    dentro = df["nivel_real_m"].between(df["escenario_conservador_p10_m"], df["escenario_critico_p90_m"])
+
+    err, peor = df["error_cm"], df.loc[df["error_cm"].abs().idxmax()]
+    celdas = [
+        ("Fechas comparadas", f"{len(df)}", f"Del {fecha_corta(df['fecha'].iloc[0])} al {fecha_corta(df['fecha'].iloc[-1])}"),
+        ("Diferencia media", f"{nf(err.abs().mean(), 0)} cm", "Sin importar si fue de más o de menos"),
+        ("Mayor diferencia", f"{nf(peor['error_cm'], 0, True)} cm", f"El {fecha_corta(peor['fecha'])}"),
+        ("Dentro del rango probable", f"{int(dentro.sum())} de {len(df)}", "Lo esperable es 8 de cada 10"),
+    ]
+    st.html('<dl class="indicadores">' + "".join(f'<div><dt>{a}</dt><dd class="v" style="margin-left:0">{b}</dd><dd class="n" style="margin-left:0">{c}</dd></div>' for a, b, c in celdas) + "</dl>")
+
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.62, 0.38], vertical_spacing=0.14, subplot_titles=("Nivel (m)", "Diferencia (cm)"))
+    info = [[e.strftime("%d/%m"), h] for e, h in zip(df["emision"], df["horizonte_dias"])]
+    fig.add_trace(go.Scatter(x=df["fecha"], y=df["nivel_real_m"], mode="lines+markers", name="Medido (DMH)", line=dict(color=t["accent"], width=2.5), marker=dict(size=8),
+                             hovertemplate="%{y:.2f} m<extra>Medido</extra>"), row=1, col=1)
+    fig.add_trace(go.Scatter(x=df["fecha"], y=df["nivel_estimado_m"], mode="lines+markers", name="Pronosticado", line=dict(color=t["proj"], width=2.5, dash="6px,4px"), marker=dict(size=8, symbol="diamond"),
+                             customdata=info, hovertemplate="%{y:.2f} m (hecho el %{customdata[0]}, %{customdata[1]} d antes)<extra>Pronosticado</extra>"), row=1, col=1)
+    fig.add_trace(go.Bar(x=df["fecha"], y=err, marker=dict(color=t["proj"], cornerradius=4), showlegend=False, hovertemplate="%{y:+.0f} cm<extra>Diferencia</extra>"), row=2, col=1)
+    estilo_figura(fig, t, 460, hovermode="x unified", bargap=0.45, margin=dict(l=48, r=12, t=72, b=32), legend=dict(orientation="h", yanchor="bottom", y=1.09, xanchor="left", x=0, font=dict(color=t["text"])))
+    fig.update_annotations(x=0, xanchor="left", font=dict(size=15, color=t["text"], family=FUENTE))
+    fig.update_xaxes(tickformat="%d/%m", hoverformat="%d/%m/%Y", nticks=8, tickangle=0)
+    fig.add_hline(y=0, line_width=1, line_color=t["soft"], row=2, col=1)
+    mostrar_figura(fig, "fig_real")
+
+    version = lambda m: "Actual" if m == motor.NOMBRE_MODELO else "Anterior"
+    filas = [[r.fecha.strftime("%d/%m/%Y"), f"{r.emision.strftime('%d/%m')}<small>{r.horizonte_dias} día{'s' if r.horizonte_dias > 1 else ''} antes</small>", f"{nf(r.nivel_estimado_m)} m", f"{nf(r.nivel_real_m)} m",
+              f"<b>{nf(r.error_cm, 0, True)} cm</b>", "Sí" if d else "No", version(r.modelo_usado)] for r, d in zip(df.itertuples(), dentro)][::-1]
+    st.html(tabla_html([("Fecha", ""), ("Hecho el", "opcional"), ("Pronóstico", "num"), ("Real", "num"), ("Diferencia", "num"), ("Dentro del rango", "opcional"), ("Modelo", "opcional")], filas))
+    st.html('<p class="bajada">Con signo menos, el río estuvo más alto de lo pronosticado. Si el bot no emitió un día, se compara el último pronóstico que había.</p>')
+    csv = df_aud[["fecha_objetivo", "fecha_emision", "horizonte_dias", "nivel_estimado_m", "nivel_real_m", "error_cm", "modelo_usado"]]
+    st.download_button("Descargar todas las comparaciones en CSV", csv.to_csv(index=False).encode("utf-8"), "pronosticado_y_real.csv", "text/csv")
+
+
+def renderizar_precision(df_aud, validacion, t):
+    renderizar_pronosticado_y_real(df_aud, t)
+    titulo("Error según los días de anticipación", "Diferencia promedio de todos los pronósticos. Por debajo de cero, el río estuvo más alto de lo previsto.")
     if not df_aud.empty and "modelo_usado" in df_aud.columns:
         vigente = df_aud[df_aud["modelo_usado"] == motor.NOMBRE_MODELO]
         if len(vigente) >= 5:
             df_aud = vigente
         else:
+            df_aud = df_aud[df_aud["modelo_usado"] != motor.NOMBRE_MODELO]
             st.html('<p class="bajada">Estos casos son del modelo anterior. El actual empezó el 27/12/2026 y aparecerá acá cuando venzan sus primeros pronósticos.</p>')
     if not df_aud.empty and "error_cm" in df_aud.columns:
         g = df_aud.groupby("horizonte_dias").agg(n=("error_cm", "count"), sesgo=("error_cm", "mean"), mae=("error_abs_cm", "mean")).reset_index()
@@ -736,7 +809,7 @@ def renderizar_precision(df_aud, hp_cfg, t):
     if ruta_imp.exists():
         imp = json.loads(ruta_imp.read_text(encoding="utf-8"))
         titulo("Qué pesa en el pronóstico")
-        tramo = st.segmented_control("Plazo", list(imp), default=list(imp)[0], format_func=lambda k: TRAMOS.get(k, k), key="ctrl_imp_tramo") or list(imp)[0]
+        tramo = selector("Plazo", list(imp), list(imp)[0], "ctrl_imp_tramo", format_func=lambda k: TRAMOS.get(k, k))
         c1, c2 = st.columns(2)
         with c1:
             st.html('<p class="rotulo">Por factor</p>')
@@ -764,11 +837,13 @@ def renderizar_precision(df_aud, hp_cfg, t):
 def renderizar_tab_noticias():
     c1, c2 = st.columns([4, 1], vertical_alignment="bottom")
     with c1:
-        dias = st.segmented_control("Período", [2, 4, 7], default=4, format_func=lambda d: f"{d} días") or 4
+        dias = selector("Período", [2, 4, 7], 4, "ctrl_noticias", format_func=lambda d: f"{d} días")
     with c2:
-        if st.button("Actualizar noticias", width="stretch"):
-            cargar_noticias_locales.clear()
-            st.rerun()
+        if st.button("Buscar ahora", width="stretch"):
+            st.session_state["noticias_en_vivo"] = True
+            with st.spinner("Consultando los diarios..."):
+                cargar_paquete_noticias.clear()
+                cargar_paquete_noticias(True)
     paq = cargar_noticias_locales(dias_max=dias)
     li_n = "".join(f'<li><a href="{esc(n.get("link", ""))}" target="_blank" rel="noopener noreferrer">{esc(n.get("titulo", "Sin título"))}</a><span class="meta">{esc(n.get("fuente", ""))}, {esc(n.get("fecha_txt", ""))}</span></li>' for n in paq.get("noticias", []))
     li_a = "".join(f'<li><b>{esc(a["categoria"])}</b><span class="pri {esc(a["prioridad"])}">{esc(a["prioridad"])}</span><br>{esc(a["accion"])}<span class="meta">Por: {esc(a["disparado_por"])} ({esc(a["fuente"])})</span></li>' for a in paq.get("acciones", []))
@@ -793,12 +868,11 @@ with st.sidebar:
 
 col_tit, col_tema = st.columns([4, 1], vertical_alignment="center")
 with col_tema:
-    nombre_tema = st.segmented_control("Apariencia", list(TEMAS), default="Claro", label_visibility="collapsed", key="ctrl_tema") or "Claro"
+    nombre_tema = selector("Apariencia", list(TEMAS), "Claro", "ctrl_tema", label_visibility="collapsed")
 tema = TEMAS[nombre_tema]
 aplicar_estilos_tema(tema)
 
 df_hist, df_proj, df_aud, validacion, meta = cargar_datos_tablero()
-clima_vivo = cargar_clima_concepcion_vivo()
 noticias_pkg = cargar_noticias_locales(dias_max=4)
 
 s_conc = df_hist["concepcion"].dropna()
@@ -816,11 +890,7 @@ if atraso >= 2:
 
 hueco_portada = st.container()
 
-c_esc, c_dias = st.columns([2.4, 1.2], vertical_alignment="bottom")
-with c_esc:
-    esc_sel = st.segmented_control("Escenario", ["Probable", "Favorable (P10)", "Crítico (P90)"], default="Probable") or "Probable"
-with c_dias:
-    dias_ver = st.select_slider("Historial visible", [20, 30, 45, 60, 90, 120], value=45, format_func=lambda d: f"{d} días")
+esc_sel = selector("Escenario", ["Probable", "Favorable (P10)", "Crítico (P90)"], "Probable", "ctrl_escenario")
 
 df_pv = df_proj.copy()
 if "P10" in esc_sel:
@@ -835,27 +905,42 @@ with hueco_portada:
     renderizar_indicadores(df_hist, df_pv, df_aud, meta, n_hoy, n_pico, f_pico)
     titulo("Nivel medido y pronóstico a 15 días")
 
-mostrar_figura(construir_grafico_proyeccion(df_hist, df_pv, tema, dias_ver, n_hoy), "fig_principal")
+
+# Los fragmentos evitan que tocar un control vuelva a procesar toda la página.
+@st.fragment
+def bloque_grafico():
+    dias_ver = st.select_slider("Historial visible", [20, 30, 45, 60, 90, 120], value=45, format_func=lambda d: f"{d} días", key="ctrl_dias_ver")
+    mostrar_figura(construir_grafico_proyeccion(df_hist, df_pv, tema, dias_ver, n_hoy), "fig_principal")
+
+
+bloque_grafico()
 renderizar_situacion(df_hist, df_pv, n_hoy, meta, noticias_pkg)
 st.write("")
 
-t_mapa, t_tabla, t_cuenca, t_clima, t_not, t_tec = st.tabs(["Barrios", "Día por día", "Cuenca", "Clima", "Noticias", "Precisión"])
 
-with t_mapa:
-    @st.fragment
-    def fragmento_mapa():
-        ops = [f"Hoy, {nf(n_hoy)} m"] + [f"{fecha_corta(r['fecha_objetivo'])}, {nf(r['nivel_estimado_m'])} m" for _, r in df_pv.iterrows()]
-        sel = st.select_slider("Fecha a simular", ops, value=ops[0])
-        nivel = n_hoy if sel == ops[0] else float(df_pv.iloc[ops.index(sel) - 1]["nivel_estimado_m"])
-        renderizar_mapa_concepcion(df_hist, meta, nivel, tema)
-    fragmento_mapa()
-with t_tabla:
-    renderizar_tabla_proyeccion(df_pv, f_hoy)
-with t_cuenca:
-    renderizar_cuenca(df_hist, meta, tema)
-with t_clima:
-    renderizar_modulo_clima(clima_vivo, tema, meta, n_hoy)
-with t_not:
-    renderizar_tab_noticias()
-with t_tec:
-    renderizar_precision(df_aud, validacion, tema)
+def renderizar_barrios():
+    ops = [f"Hoy, {nf(n_hoy)} m"] + [f"{fecha_corta(r['fecha_objetivo'])}, {nf(r['nivel_estimado_m'])} m" for _, r in df_pv.iterrows()]
+    sel = st.select_slider("Fecha a simular", ops, value=ops[0])
+    nivel = n_hoy if sel == ops[0] else float(df_pv.iloc[ops.index(sel) - 1]["nivel_estimado_m"])
+    renderizar_mapa_concepcion(df_hist, meta, nivel, tema)
+
+
+SECCIONES = {
+    "Barrios": renderizar_barrios,
+    "Día por día": lambda: renderizar_tabla_proyeccion(df_pv, f_hoy),
+    "Cuenca": lambda: renderizar_cuenca(df_hist, meta, tema),
+    "Clima": lambda: renderizar_modulo_clima(cargar_clima_concepcion_vivo(), tema, meta, n_hoy),
+    "Noticias": renderizar_tab_noticias,
+    "Precisión": lambda: renderizar_precision(df_aud, validacion, tema),
+}
+
+
+@st.fragment
+def bloque_secciones():
+    # Solo se dibuja la sección elegida: antes se armaban las seis en cada cambio.
+    seccion = selector("Sección", list(SECCIONES), "Barrios", "ctrl_seccion", label_visibility="collapsed")
+    with st.container(key=f"seccion_{list(SECCIONES).index(seccion)}"):
+        SECCIONES[seccion]()
+
+
+bloque_secciones()
