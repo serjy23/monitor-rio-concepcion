@@ -1032,10 +1032,12 @@ def guardar_importancia_variables(df: pd.DataFrame, df_clima: pd.DataFrame, conf
         w_all = calcular_pesos_muestra(X_tr.index, df["concepcion"])
         _, b_xgb, b_hgb, _, _ = construir_modelos_desde_config(len(X_tr), config_hp.get(grupo, {}))
 
-        imp = None
+        imp, nombres = None, None
         if b_xgb is not None:
             pipe_x = _ajustar_pipeline(b_xgb(), "xgbregressor", X_tr, y_tr, w_all)
             imp = pipe_x.named_steps["xgbregressor"].feature_importances_
+            # SimpleImputer descarta columnas 100% vacías: se usan los nombres que realmente recibió el modelo.
+            nombres = pipe_x.named_steps["simpleimputer"].get_feature_names_out()
         elif b_hgb is not None:
             from sklearn.inspection import permutation_importance
             pipe_g = _ajustar_pipeline(b_hgb(), "histgradientboostingregressor", X_tr, y_tr, w_all)
@@ -1044,12 +1046,13 @@ def guardar_importancia_variables(df: pd.DataFrame, df_clima: pd.DataFrame, conf
                 n_repeats=3, random_state=42, scoring="neg_mean_absolute_error",
             )
             imp = np.maximum(0.0, perm.importances_mean)
+            nombres = X_tr.columns
 
         if imp is None or np.sum(imp) <= 0:
             continue
 
         imp_pct = (imp / np.sum(imp)) * 100.0
-        df_imp = pd.DataFrame({"variable": X_tr.columns, "peso_pct": imp_pct})
+        df_imp = pd.DataFrame({"variable": nombres, "peso_pct": imp_pct})
         df_imp["categoria"] = df_imp["variable"].apply(_agrupar_categoria_variable)
 
         top_vars = (
@@ -1128,7 +1131,11 @@ def main(paginas_iniciales: int = PAGINAS_BACKFILL_INICIAL, forzar_tuning: bool 
     df_hist, df_clima, _ = sincronizar_base_datos(paginas_backfill=args.paginas)
     config_hp = cargar_o_calibrar_hiperparametros(df_hist, df_clima, forzar_tuning=(forzar_tuning or args.tune))
     df_proj = entrenar_y_predecir(df_hist, df_clima, config_hp, max_dias=15)
-    guardar_importancia_variables(df_hist, df_clima, config_hp)
+    try:
+        guardar_importancia_variables(df_hist, df_clima, config_hp)
+    except Exception:
+        # Es informativo: un fallo aquí no debe impedir publicar datos y proyecciones.
+        log.exception("No se pudo calcular la importancia de variables; se continúa sin ella.")
     ejecutar_auditoria(df_hist)
     actualizar_cache_noticias_seguro()
     enviar_alerta_telegram(df_hist, df_proj)

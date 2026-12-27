@@ -1,0 +1,188 @@
+{
+  "corto_1_3d": {
+    "horizonte_rep": 2,
+    "top_variables": [
+      {
+        "variable": "vallemi_diff_3d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 10.199999809265137
+      },
+      {
+        "variable": "conc_diff_1d",
+        "categoria": "Dinámica Local y Muro",
+        "peso_pct": 7.199999809265137
+      },
+      {
+        "variable": "isla_margarita_diff_3d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 6.300000190734863
+      },
+      {
+        "variable": "puerto_murtinho_lag_0",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 6.300000190734863
+      },
+      {
+        "variable": "fuerte_olimpo_diff_3d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 6.199999809265137
+      },
+      {
+        "variable": "conc_diff_2d",
+        "categoria": "Dinámica Local y Muro",
+        "peso_pct": 4.800000190734863
+      },
+      {
+        "variable": "puerto_murtinho_diff_3d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 4.5
+      },
+      {
+        "variable": "conc_diff_3d",
+        "categoria": "Dinámica Local y Muro",
+        "peso_pct": 3.4000000953674316
+      },
+      {
+        "variable": "api_saturacion_suelo",
+        "categoria": "Lluvia Local y Saturación",
+        "peso_pct": 2.799999952316284
+      },
+      {
+        "variable": "vallemi_diff_1d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 2.5999999046325684
+      }
+    ],
+    "por_categoria": {
+      "Onda del Norte (Cuenca Alta)": 47.20000076293945,
+      "Dinámica Local y Muro": 25.299999237060547,
+      "Lluvia Local y Saturación": 19.700000762939453,
+      "Remanso / Aguas Abajo": 5.400000095367432,
+      "Estacionalidad / ENSO": 2.5
+    }
+  },
+  "medio_4_8d": {
+    "horizonte_rep": 6,
+    "top_variables": [
+      {
+        "variable": "vallemi_diff_3d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 14.199999809265137
+      },
+      {
+        "variable": "puerto_murtinho_diff_3d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 11.5
+      },
+      {
+        "variable": "vallemi_diff_1d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 7.5
+      },
+      {
+        "variable": "interaccion_lluvia_saturacion",
+        "categoria": "Lluvia Local y Saturación",
+        "peso_pct": 6.5
+      },
+      {
+        "variable": "conc_diff_1d",
+        "categoria": "Dinámica Local y Muro",
+        "peso_pct": 5.400000095367432
+      },
+      {
+        "variable": "vallemi_lag_3",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 3.5999999046325684
+      },
+      {
+        "variable": "api_saturacion_suelo",
+        "categoria": "Lluvia Local y Saturación",
+        "peso_pct": 2.9000000953674316
+      },
+      {
+        "variable": "vallemi_lag_0",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 2.299999952316284
+      },
+      {
+        "variable": "rosario_lag_0",
+        "categoria": "Remanso / Aguas Abajo",
+        "peso_pct": 2.200000047683716
+      },
+      {
+        "variable": "conc_lag_3",
+        "categoria": "Dinámica Local y Muro",
+        "peso_pct": 2.0999999046325684
+      }
+    ],
+    "por_categoria": {
+      "Onda del Norte (Cuenca Alta)": 49.79999923706055,
+      "Lluvia Local y Saturación": 22.700000762939453,
+      "Dinámica Local y Muro": 19.899999618530273,
+      "Remanso / Aguas Abajo": 6.400000095367432,
+      "Estacionalidad / ENSO": 1.2999999523162842
+    }
+  },
+  "largo_9_15d": {
+    "horizonte_rep": 12,
+    "top_variables": [
+      {
+        "variable": "interaccion_elnino_lluvia",
+        "categoria": "Lluvia Local y Saturación",
+        "peso_pct": 11.199999809265137
+      },
+      {
+        "variable": "vallemi_lag_0",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 5.5
+      },
+      {
+        "variable": "vallemi_diff_3d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 5.099999904632568
+      },
+      {
+        "variable": "interaccion_lluvia_saturacion",
+        "categoria": "Lluvia Local y Saturación",
+        "peso_pct": 4.699999809265137
+      },
+      {
+        "variable": "lluvia_afluentes_futura_h",
+        "categoria": "Lluvia Local y Saturación",
+        "peso_pct": 4.0
+      },
+      {
+        "variable": "vallemi_lag_2",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 3.700000047683716
+      },
+      {
+        "variable": "vallemi_lag_3",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 3.5
+      },
+      {
+        "variable": "vallemi_diff_1d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 3.200000047683716
+      },
+      {
+        "variable": "puerto_murtinho_diff_3d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 3.0
+      },
+      {
+        "variable": "conc_lag_14",
+        "categoria": "Dinámica Local y Muro",
+        "peso_pct": 2.799999952316284
+      }
+    ],
+    "por_categoria": {
+      "Onda del Norte (Cuenca Alta)": 41.20000076293945,
+      "Lluvia Local y Saturación": 32.0,
+      "Dinámica Local y Muro": 17.299999237060547,
+      "Remanso / Aguas Abajo": 6.199999809265137,
+      "Estacionalidad / ENSO": 3.4000000953674316
+    }
+  }
+}
