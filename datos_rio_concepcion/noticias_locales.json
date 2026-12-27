@@ -1,5 +1,5 @@
 {
-  "actualizado_py": "27/12/2026 15:25 PY",
+  "actualizado_py": "27/12/2026 15:37 PY",
   "noticias": [
     {
       "titulo": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
@@ -9,30 +9,6 @@
       "resumen": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos EntreMedios",
       "etiquetas": [
         "Evacuación y albergues"
-      ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Alberdi inicia evacuación preventiva ante el riesgo de quedar aislada por la crecida del río Paraguay",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/nacionales/2026/12/26/alberdi-inicia-evacuacion-preventiva-ante-el-riesgo-de-quedar-aislada-por-la-crecida-del-rio-paraguay/",
-      "fecha_txt": "26/12/2026 11:33 PY",
-      "resumen": "",
-      "etiquetas": [
-        "Evacuación y albergues",
-        "Rutas, puentes y raudales"
-      ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Alberdi en máxima alerta: temen que el río Paraguay desborde el muro construido tras la tragedia de 1983",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/clima/2026/12/25/alberdi-en-maxima-alerta-temen-que-el-rio-paraguay-desborde-el-muro-construido-tras-la-tragedia-de-1983/",
-      "fecha_txt": "25/12/2026 20:42 PY",
-      "resumen": "",
-      "etiquetas": [
-        "Riesgo estructural y muro",
-        "Lluvias y alertas DMH"
       ],
       "prioridad_max": 1
     },
@@ -69,17 +45,6 @@
         "Evacuación y albergues"
       ],
       "prioridad_max": 1
-    },
-    {
-      "titulo": "Río Paraguay acecha subestación de ANDE y podría dejar sin luz a la planta de agua de Viñas Cué, advierte informe",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/economia/2026/12/27/rio-paraguay-acecha-subestacion-de-ande-y-podria-dejar-sin-luz-a-la-planta-de-agua-de-vinas-cue-advierte-informe/",
-      "fecha_txt": "27/12/2026 13:54 PY",
-      "resumen": "",
-      "etiquetas": [
-        "Energía, agua y salud"
-      ],
-      "prioridad_max": 2
     },
     {
       "titulo": "Paraguay — Paraguay: la crecida del río Paraguay inunda el casco histórico de Concepción y amenaza la ruta PY05",
@@ -135,6 +100,39 @@
         "Lluvias y alertas DMH"
       ],
       "prioridad_max": 3
+    },
+    {
+      "titulo": "Lluvia navideña causa afectaciones en distintos puntos de Concepción",
+      "fuente": "SoyChile.cl",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUTdiLVRMN0s2bkxEYnlNUkdOV3BGeVNhbmsteGUwUzRobTV1WDZmWWZyX3V2b0hnRy1CWHluQzhvcW13bjFEcHVxd1NzYk1fN0JXaF9PSHpyb0wzQmRCS2hPY04tVGdSZHFWbk1IYjJsNEZ3blQ5TE9tWTFEcVZJWmFnRmlFbVBlTi1ISmFIQ0Z5YW9YRlFZd19jOXItN3g3a0E?oc=5",
+      "fecha_txt": "26/12/2026 01:07 PY",
+      "resumen": "Lluvia navideña causa afectaciones en distintos puntos de Concepción SoyChile.cl",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
+    },
+    {
+      "titulo": "Fuerte temporal en Concepción del Uruguay: lluvias intensas, vientos y granizo provocaron anegamientos",
+      "fuente": "La Pirámide",
+      "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOelpmSXJUcXplX1VRbW85NFBaMEVlTXZHblY2WDNVbVg0TnRfTWUteVF1QmpBX1NzSTBCaFFrcnNzc2stb2ZPWi1LbXN1NHZqM1ZwVnlvMy1lV2w5Vm9OaHRKd0NLQ2dEX0dTaERXMWprbG1CdXluQUFTU21abU5jeXBFT25zOW5mVmxsWnR3cGNlbjNKWFdRQW1mOU45eDdiX3poMkZYZ29BSnljenhQbUw0cmM1RFBmMFI0UDhFdk5vcnZua0gwODhnTVBDVmpZX0twTkVjSll1N3FsZlMwQzhreEJKR3RQN0HSAe8BQVVfeXFMTklyMFYySVZXeUw2ZHA3YUpJQklRaEhHVnZwaGppMmxmdWxCYndId2hTTGFoNXp6Q2puYkRTMHBkYmxaTVFTcVJmTnhoTlJOQ2hzYTZzM1ZhTjhMcmFxMVZzTDNUc3kzSWdWUW0ydUV2bzYtbGhYbWpwdldDS1g5b3EzSEdMbUpLazROMTQzRV9sSmVfSHRZZXdRRGxfWldTbEJjT2dhWUl2UzlNVVpsT2VKZmNsakNtTWNWWnFnS1RKQmU0U1ZvbXNvUmJIWnh2cHVwNHBJaHhIdXVpUFJsRVRzczdyRzctMmEwYjVoQVE?oc=5",
+      "fecha_txt": "24/12/2026 09:28 PY",
+      "resumen": "Fuerte temporal en Concepción del Uruguay: lluvias intensas, vientos y granizo provocaron anegamientos La Pirámide",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
+    },
+    {
+      "titulo": "Concepción se prepara para una jornada lluvia moderada este jueves",
+      "fuente": "el tucumano",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOV0FwbFhNZ2diUHdlNGJ4T1FXckdhakJkNnVmZkQtSXJheXpsN0RhRFlCM254eklnNTNTbVJ3RUJXYWRlWjVvMjd1NC1zYTRTUGpQWnlVT2dWRjhvSG01MjJxZkpYRDVlU1F0LTdfbXFRaHFMNy1qNTNNV0phM2NjcEFyZFU0VVpmaTc2ZktMUVhGSHR0WWRILU5LOC11aFZrcV8zeWZTUTR1MzJPbFUzbURjLUR1UDVhb2VPeTN1RGNlUQ?oc=5",
+      "fecha_txt": "24/12/2026 00:02 PY",
+      "resumen": "Concepción se prepara para una jornada lluvia moderada este jueves el tucumano",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
     }
   ],
   "acciones": [
@@ -147,22 +145,6 @@
       "fuente": "EntreMedios"
     },
     {
-      "categoria": "Riesgo estructural y muro",
-      "prioridad": "Alta",
-      "orden": 1,
-      "accion": "Evitar acercarse a la ribera socavada, muros de contención con filtraciones o estructuras húmedas antiguas; reportar fisuras nuevas a la Municipalidad o Bomberos Voluntarios (132).",
-      "disparado_por": "Alberdi en máxima alerta: temen que el río Paraguay desborde el muro construido tras la tragedia de 1983",
-      "fuente": "ABC Color"
-    },
-    {
-      "categoria": "Rutas, puentes y raudales",
-      "prioridad": "Media",
-      "orden": 2,
-      "accion": "Confirmar el estado de puentes y accesos (como Puente Nanawa / PY05 y ruta PY22) antes de viajar; no cruzar calles anegadas donde no se vea el cordón.",
-      "disparado_por": "Alberdi inicia evacuación preventiva ante el riesgo de quedar aislada por la crecida del río Paraguay",
-      "fuente": "ABC Color"
-    },
-    {
       "categoria": "Energía, agua y salud",
       "prioridad": "Media",
       "orden": 2,
@@ -171,12 +153,20 @@
       "fuente": "ABC Color"
     },
     {
+      "categoria": "Rutas, puentes y raudales",
+      "prioridad": "Media",
+      "orden": 2,
+      "accion": "Confirmar el estado de puentes y accesos (como Puente Nanawa / PY05 y ruta PY22) antes de viajar; no cruzar calles anegadas donde no se vea el cordón.",
+      "disparado_por": "Paraguay — Paraguay: la crecida del río Paraguay inunda el casco histórico de Concepción y amenaza la ruta PY05",
+      "fuente": "Prensa Mercosur"
+    },
+    {
       "categoria": "Lluvias y alertas DMH",
       "prioridad": "Seguimiento",
       "orden": 3,
       "accion": "Vigilar la crecida rápida de arroyos internos (Calaverita, Guasu y Zanja León), porque el río Paraguay alto frena el escurrimiento pluvial y acelera anegamientos urbanos.",
-      "disparado_por": "Alberdi en máxima alerta: temen que el río Paraguay desborde el muro construido tras la tragedia de 1983",
-      "fuente": "ABC Color"
+      "disparado_por": "Río Paraguay da primera señal de bajada pero persiste preocupación por lluvias en Concepción",
+      "fuente": "Última Hora"
     }
   ]
 }
