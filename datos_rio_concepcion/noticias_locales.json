@@ -1,5 +1,5 @@
 {
-  "actualizado_py": "27/12/2026 15:37 PY",
+  "actualizado_py": "27/12/2026 18:48 PY",
   "noticias": [
     {
       "titulo": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
@@ -9,6 +9,18 @@
       "resumen": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos EntreMedios",
       "etiquetas": [
         "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Alberdi inicia evacuación preventiva ante el riesgo de quedar aislada por la crecida del río Paraguay",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/nacionales/2026/12/26/alberdi-inicia-evacuacion-preventiva-ante-el-riesgo-de-quedar-aislada-por-la-crecida-del-rio-paraguay/",
+      "fecha_txt": "26/12/2026 11:33 PY",
+      "resumen": "",
+      "etiquetas": [
+        "Evacuación y albergues",
+        "Rutas, puentes y raudales"
       ],
       "prioridad_max": 1
     },
@@ -24,27 +36,15 @@
       "prioridad_max": 1
     },
     {
-      "titulo": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima",
+      "titulo": "Río Paraguay acecha subestación de ANDE y podría dejar sin luz a la planta de agua de Viñas Cué, advierte informe",
       "fuente": "ABC Color",
-      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQTFdIUkYxSkFIRjRtWDBTcGZDMzFWMmZDNnlxMzhfTzBZeWxucW1ZeG00QUt0cjZ4NUZUUFk2My10Qllkd25PSUJndkpEUDlVU2lDZTQ0ajJxeFV2VHJBZlpXTzNQUFZJUC1kLXNTV2g4VlVuR0pGTlhEcGw0cVVDamZkWEotZjVheTZtSVNzUjBBTV9FZXZEdHM5blJuU2stZGdOQUZDdGRGM0JIZzBXYTRocTZUTVdSd0h4bFQ2SXVMNHVoeV9HeGZISnhrdGNta3ZHSm10M3FtdmJiRlJN?oc=5",
-      "fecha_txt": "23/12/2026 16:44 PY",
-      "resumen": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima ABC Color",
+      "link": "https://www.abc.com.py/economia/2026/12/27/rio-paraguay-acecha-subestacion-de-ande-y-podria-dejar-sin-luz-a-la-planta-de-agua-de-vinas-cue-advierte-informe/",
+      "fecha_txt": "27/12/2026 13:54 PY",
+      "resumen": "",
       "etiquetas": [
-        "Evacuación y albergues",
         "Energía, agua y salud"
       ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "COE pide evacuar tres zonas de Concepción ante crecida récord del río Paraguay a 9,64 m",
-      "fuente": "La Nación",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQc0ZwODlIOUJPRmxPVGVGVUtubzlNNHFoQ2VCbm5zSDBiWjFuZWo0Q0ZVY3EtWWtPeFFTTi16Qi1uN2VyVXNYV2hMX0dYa2gtaE9KeUxYbXp5YVphckE5bG44aUVKV04wd3d1WG1vTEpsRE9ESFExeHYxZ3B5RWd2OVR2d0NPRnprTlB2Z2VrSzN1WW9nb180NW9Mejc3NTY4M3Q4bTVuR0Q2TWNWZm9OTVRHVDR2X19WbGhmeEMwSnUzSnhzc3NMSDlCaw?oc=5",
-      "fecha_txt": "23/12/2026 16:08 PY",
-      "resumen": "COE pide evacuar tres zonas de Concepción ante crecida récord del río Paraguay a 9,64 m La Nación",
-      "etiquetas": [
-        "Evacuación y albergues"
-      ],
-      "prioridad_max": 1
+      "prioridad_max": 2
     },
     {
       "titulo": "Paraguay — Paraguay: la crecida del río Paraguay inunda el casco histórico de Concepción y amenaza la ruta PY05",
@@ -145,20 +145,20 @@
       "fuente": "EntreMedios"
     },
     {
-      "categoria": "Energía, agua y salud",
-      "prioridad": "Media",
-      "orden": 2,
-      "accion": "Si ingresa agua a la vivienda bajar la llave térmica general, reportar cables caídos al 160 (ANDE), usar agua hervida o potabilizada (2 gotas de lavandina común por litro y reposo de 30 min) y evitar el agua estancada.",
-      "disparado_por": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima",
-      "fuente": "ABC Color"
-    },
-    {
       "categoria": "Rutas, puentes y raudales",
       "prioridad": "Media",
       "orden": 2,
       "accion": "Confirmar el estado de puentes y accesos (como Puente Nanawa / PY05 y ruta PY22) antes de viajar; no cruzar calles anegadas donde no se vea el cordón.",
-      "disparado_por": "Paraguay — Paraguay: la crecida del río Paraguay inunda el casco histórico de Concepción y amenaza la ruta PY05",
-      "fuente": "Prensa Mercosur"
+      "disparado_por": "Alberdi inicia evacuación preventiva ante el riesgo de quedar aislada por la crecida del río Paraguay",
+      "fuente": "ABC Color"
+    },
+    {
+      "categoria": "Energía, agua y salud",
+      "prioridad": "Media",
+      "orden": 2,
+      "accion": "Si ingresa agua a la vivienda bajar la llave térmica general, reportar cables caídos al 160 (ANDE), usar agua hervida o potabilizada (2 gotas de lavandina común por litro y reposo de 30 min) y evitar el agua estancada.",
+      "disparado_por": "Río Paraguay acecha subestación de ANDE y podría dejar sin luz a la planta de agua de Viñas Cué, advierte informe",
+      "fuente": "ABC Color"
     },
     {
       "categoria": "Lluvias y alertas DMH",
