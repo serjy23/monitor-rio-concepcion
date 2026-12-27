@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tablero Web Interactivo — Monitor Hidrológico de Concepción (v6.0)
+Tablero Web Interactivo — Monitor Hidrológico de Concepción (v7.0)
 Orden de lectura: nivel frente al muro, indicadores, proyección, situación y detalle por pestañas.
 """
 
@@ -248,10 +248,10 @@ def cargar_datos_tablero():
     df_hist = pd.read_csv(motor.ARCHIVO_HISTORICO, parse_dates=["fecha"]).set_index("fecha").sort_index()
     df_proj = pd.read_csv(motor.ARCHIVO_PROYECCION)
     df_aud = pd.read_csv(motor.ARCHIVO_AUDITORIA) if motor.ARCHIVO_AUDITORIA.exists() else pd.DataFrame()
-    hp_cfg = json.loads(motor.ARCHIVO_HIPERPARAMS.read_text(encoding="utf-8")) if motor.ARCHIVO_HIPERPARAMS.exists() else {}
+    validacion = json.loads(motor.ARCHIVO_VALIDACION.read_text(encoding="utf-8")) if motor.ARCHIVO_VALIDACION.exists() else {}
     ruta_meta = getattr(motor, "ARCHIVO_METADATOS", motor.BASE_DIR / "metadatos_fuentes.json")
     meta = json.loads(ruta_meta.read_text(encoding="utf-8")) if ruta_meta.exists() else {}
-    return df_hist, df_proj, df_aud, hp_cfg, meta
+    return df_hist, df_proj, df_aud, validacion, meta
 
 
 @st.cache_data(ttl=900)
@@ -400,16 +400,16 @@ def renderizar_indicadores(df_hist, df_proj, df_aud, meta, nivel, n_pico, f_pico
     dr = (nivel - motor.RECORD_HISTORICO_1992) * 100
     sem = df_proj["horizonte_dias"] <= 7
     mae_cv = float(df_proj.loc[sem, "mae_cm"].mean())
-    aud7 = df_aud[df_aud["horizonte_dias"] <= 7] if not df_aud.empty else df_aud
+    aud7 = df_aud[(df_aud["horizonte_dias"] <= 7) & (df_aud["modelo_usado"] == motor.NOMBRE_MODELO)] if not df_aud.empty else df_aud
     if len(aud7) >= 5:
         err, nota = float(aud7["error_abs_cm"].mean()), f"Medido en {len(aud7)} pronósticos recientes. En la validación histórica: ±{nf(mae_cv, 0)} cm"
     else:
-        err, nota = mae_cv, "Según la validación histórica del modelo"
+        err, nota = mae_cv, "Medido en crecidas pasadas, con el río en esta misma situación"
     celdas = [
         ("Máximo previsto en 15 días", f"{nf(n_pico)} m", f"Hacia el {fecha_corta(f_pico)}"),
         ("Frente al récord de 1992", f"{nf(dr, 0, True)} cm", f"El récord era {nf(motor.RECORD_HISTORICO_1992)} m"),
         ("Riesgo por lluvia en la ciudad", rp["nivel"], f"{rp['score']} de 100. Cayeron {nf(l48, 0)} mm en 48 h"),
-        ("Error del pronóstico a 7 días", f"±{nf(err, 0)} cm", nota),
+        ("Error medio, 1 a 7 días", f"±{nf(err, 0)} cm", nota),
     ]
     st.html('<dl class="indicadores">' + "".join(f'<div><dt>{a}</dt><dd class="v" style="margin-left:0">{b}</dd><dd class="n" style="margin-left:0">{c}</dd></div>' for a, b, c in celdas) + "</dl>")
 
@@ -434,7 +434,7 @@ def renderizar_situacion(df_hist, df_proj, nivel_hoy, meta, noticias_pkg):
     items += [
         f"<b>Lluvia.</b> {nf(l24, 1)} mm en el último día, con un máximo de {nf(m1, 1)} mm en una hora. {lluvia}",
         f"<b>Cuenca.</b> {'; '.join(partes) or 'Sin datos recientes'}.",
-        f"<b>Incertidumbre.</b> Para el {fecha_corta(ult['fecha_objetivo'])} el rango probable va de {nf(ult['escenario_conservador_p10_m'])} a {nf(ult['escenario_critico_p90_m'])} m.",
+        f"<b>Incertidumbre.</b> Para el {fecha_corta(ult['fecha_objetivo'])} el rango probable va de {nf(ult['escenario_conservador_p10_m'])} a {nf(ult['escenario_critico_p90_m'])} m. Después de los {motor.DIAS_CONFIABLES} días tomalo solo como tendencia.",
     ]
     acciones = [a for a in (noticias_pkg.get("acciones") or []) if a.get("prioridad") == "Alta"][:2]
     if not acciones and nivel_hoy >= motor.UMBRAL_DESASTRE and TIENE_NOTICIAS:
@@ -468,12 +468,16 @@ def construir_grafico_proyeccion(df_hist, df_proj, t, dias_historia, nivel_hoy) 
         x=s.index, y=s.values, mode="lines", name="Medido (DMH)", line=dict(color=t["accent"], width=2.5),
         hovertemplate="%{y:.2f} m<extra>Medido</extra>",
     ))
-    fig.add_trace(go.Scatter(
-        x=[f_hoy, *f_proj], y=[nivel_hoy, *df_proj["nivel_estimado_m"]], mode="lines", name="Pronóstico",
-        line=dict(color=t["proj"], width=2.5, dash="6px,4px"),
-        customdata=[[nivel_hoy, nivel_hoy], *df_proj[["escenario_conservador_p10_m", "escenario_critico_p90_m"]].values.tolist()],
-        hovertemplate="%{y:.2f} m (rango %{customdata[0]:.2f} a %{customdata[1]:.2f})<extra>Pronóstico</extra>",
-    ))
+    corte = motor.DIAS_CONFIABLES
+    x, y = [f_hoy, *f_proj], [nivel_hoy, *df_proj["nivel_estimado_m"]]
+    rango = [[nivel_hoy, nivel_hoy], *df_proj[["escenario_conservador_p10_m", "escenario_critico_p90_m"]].values.tolist()]
+    for nom, a, b, trazo in (("Pronóstico", 0, corte + 1, "6px,4px"), ("Tendencia incierta", corte, len(x), "2px,5px")):
+        fig.add_trace(go.Scatter(
+            x=x[a:b], y=y[a:b], mode="lines", name=nom, line=dict(color=t["proj"], width=2.5, dash=trazo), customdata=rango[a:b],
+            hovertemplate="%{y:.2f} m (rango %{customdata[0]:.2f} a %{customdata[1]:.2f})<extra>" + nom + "</extra>",
+        ))
+    if len(x) > corte + 1:
+        fig.add_vline(x=x[corte], line_width=1, line_color=t["soft"], line_dash="2px,3px", opacity=0.7)
     fig.add_trace(go.Scatter(x=[f_hoy], y=[nivel_hoy], mode="markers", showlegend=False, hoverinfo="skip",
                              marker=dict(size=11, color=t["accent"], line=dict(width=2, color=t["bg"]))))
     for val, txt, color in (
@@ -668,7 +672,8 @@ def renderizar_tabla_proyeccion(df_proj, f_hoy):
     for _, r in df_proj.iterrows():
         a, b, m = r["escenario_conservador_p10_m"], r["escenario_critico_p90_m"], r["nivel_estimado_m"]
         barra = f'<div class="rango"><i style="left:{pos(a):.1f}%;width:{pos(b) - pos(a):.1f}%"></i><u style="left:{pos(COTA_CORONAMIENTO_MURO):.1f}%"></u><b style="left:{pos(m):.1f}%"></b></div>'
-        filas.append([pd.to_datetime(r["fecha_objetivo"]).strftime("%d/%m/%Y"), f"+{r['horizonte_dias']}", f"<b>{nf(m)} m</b>", barra, nf(a), nf(b), f"±{nf(r['mae_cm'], 0)} cm"])
+        incierto = "<small>Tendencia incierta</small>" if r["horizonte_dias"] > motor.DIAS_CONFIABLES else ""
+        filas.append([pd.to_datetime(r["fecha_objetivo"]).strftime("%d/%m/%Y") + incierto, f"+{r['horizonte_dias']}", f"<b>{nf(m)} m</b>", barra, nf(a), nf(b), f"±{nf(r['mae_cm'], 0)} cm"])
     st.html(tabla_html([("Fecha", ""), ("Días", "num opcional"), ("Nivel", "num"), ("Rango probable", "opcional"), ("P10", "num"), ("P90", "num"), ("Error histórico", "num opcional")], filas))
     tv = df_proj[["fecha_objetivo", "horizonte_dias", "nivel_estimado_m", "escenario_conservador_p10_m", "escenario_critico_p90_m", "mae_cm", "skill_score_pct"]].copy()
     tv.columns = ["Fecha", "Días", "Estimado (m)", "Conservador P10 (m)", "Crítico P90 (m)", "Margen MAE (cm)", "Mejora vs Base (%)"]
@@ -684,16 +689,12 @@ def nombre_variable(v: str) -> str:
     for clave in sorted(est, key=len, reverse=True):
         if m := re.fullmatch(rf"{clave}_diff_(\d+)d", v):
             return f"{est[clave]}: cambio en {m[1]} d"
-        if m := re.fullmatch(rf"{clave}_lag_(\d+)", v):
-            return f"{est[clave]}: nivel " + ("actual" if m[1] == "0" else f"hace {m[1]} d")
+        if v == f"gradiente_{clave}_conc":
+            return f"Desnivel {est[clave]}-Concepción"
     return {
-        "api_saturacion_suelo": "Saturación del suelo", "lluvia_cuenca_futura_h": "Lluvia prevista en la cuenca",
-        "lluvia_cuenca_pasada_7d": "Lluvia en la cuenca, 7 d", "interaccion_elnino_lluvia": "El Niño × lluvia prevista",
-        "interaccion_lluvia_saturacion": "Lluvia × suelo saturado", "lluvia_afluentes_futura_h": "Lluvia prevista en afluentes",
-        "lluvia_afluentes_pasada_5d": "Lluvia en afluentes, 5 d", "conc_media_7d": "Concepción: media 7 d",
-        "conc_aceleracion": "Concepción: aceleración", "balance_hidrico_7d": "Balance hídrico, 7 d", "oni": "Índice El Niño (ONI)",
-        "gradiente_vallemi_conc": "Desnivel Vallemí-Concepción", "sin_anio": "Época del año", "cos_anio": "Época del año (2)",
-        "humedad_suelo_sup": "Humedad del suelo, superficie", "humedad_suelo_prof": "Humedad del suelo, 7 a 28 cm",
+        "api_saturacion_suelo": "Saturación del suelo", "lluvia_cuenca_futura_h": "Lluvia prevista, hasta 5 d",
+        "lluvia_cuenca_pasada_7d": "Lluvia en la cuenca, 7 d", "lluvia_cuenca_pasada_30d": "Lluvia en la cuenca, 30 d",
+        "nivel_conc": "Concepción: nivel actual", "sin_anio": "Época del año", "cos_anio": "Época del año (2)",
     }.get(v, v.replace("_", " ").capitalize())
 
 
@@ -708,6 +709,12 @@ def barras_horizontales(nombres, valores, t, alto) -> go.Figure:
 
 def renderizar_precision(df_aud, hp_cfg, t):
     titulo("Pronósticos comparados con la realidad", "Diferencia promedio entre lo pronosticado y lo que midió la DMH. Por debajo de cero, el río subió más de lo previsto.")
+    if not df_aud.empty and "modelo_usado" in df_aud.columns:
+        vigente = df_aud[df_aud["modelo_usado"] == motor.NOMBRE_MODELO]
+        if len(vigente) >= 5:
+            df_aud = vigente
+        else:
+            st.html('<p class="bajada">Estos casos son del modelo anterior. El actual empezó el 27/12/2026 y aparecerá acá cuando venzan sus primeros pronósticos.</p>')
     if not df_aud.empty and "error_cm" in df_aud.columns:
         g = df_aud.groupby("horizonte_dias").agg(n=("error_cm", "count"), sesgo=("error_cm", "mean"), mae=("error_abs_cm", "mean")).reset_index()
         c1, c2 = st.columns([1.5, 1])
@@ -740,13 +747,18 @@ def renderizar_precision(df_aud, hp_cfg, t):
             top = imp[tramo]["top_variables"]
             mostrar_figura(barras_horizontales([nombre_variable(v["variable"]) for v in top], [v["peso_pct"] for v in top], t, 380), "fig_top")
 
-    titulo("Calibración del modelo", "Error medio en la validación histórica, en centímetros.")
-    filas = [[TRAMOS.get(g, g), nf(d.get("cv_mae_huber_cm"), 1), nf(d.get("cv_mae_xgb_cm"), 1), nf(d.get("cv_mae_hgb_cm"), 1), f"<b>{nf(d.get('cv_mae_ensamble_cm'), 1)}</b>", nf(d.get("cv_mae_crecida_cm"), 1),
-              f"{d.get('peso_huber', 0):.0%} / {d.get('peso_xgb', 0):.0%} / {d.get('peso_hgb', 0):.0%}"] for g, d in hp_cfg.items() if d.get("esquema") == "v5_l1_tri"]
-    if filas:
-        st.html(tabla_html([("Plazo", ""), ("Huber", "num"), ("XGBoost", "num"), ("HistGB", "num"), ("Combinado", "num"), ("En crecida", "num"), ("Peso de cada modelo", "num")], filas))
-    else:
-        st.info("Usá «Recalibrar el modelo» en el menú lateral para generar esta tabla.")
+    plazos = validacion.get("plazos", {})
+    if plazos:
+        titulo("Prueba con crecidas pasadas", f"Error medio en centímetros con el río a {nf(motor.UMBRAL_ALERTA)} m o más. Cada una de las {len(validacion['crecidas'])} crecidas se pronosticó sin que el modelo la hubiera visto.")
+        val = lambda d, k: nf(d[k], 0) if k in d else "s/d"
+        filas = []
+        for h in (1, 3, 5, 7, 10, 13, 15):
+            p = plazos.get(str(h))
+            if p:
+                baja, sube = p.get("alto_baja", {}), p.get("alto_sube", {})
+                filas.append([f"{h} día{'s' if h > 1 else ''}", f"<b>{val(baja, 'mae')}</b>", val(baja, "mae_sin_cambio"), f"<b>{val(sube, 'mae')}</b>", val(sube, "mae_sin_cambio")])
+        st.html(tabla_html([("Plazo", ""), ("Río bajando", "num"), ("Si se repitiera el nivel de hoy", "num opcional"), ("Río subiendo", "num"), ("Si se repitiera el nivel de hoy", "num opcional")], filas))
+        st.html('<p class="bajada">En esta prueba se usó la lluvia que realmente cayó, no la prevista: el error real puede ser algo mayor.</p>')
 
 
 def renderizar_tab_noticias():
@@ -772,12 +784,7 @@ with st.sidebar:
     st.subheader("Administración")
     if st.button("Actualizar datos ahora", width="stretch", type="primary"):
         with st.spinner("Actualizando DMH, clima y modelo. Puede tardar varios minutos."):
-            motor.main(forzar_tuning=False)
-            st.cache_data.clear()
-            st.rerun()
-    if st.button("Recalibrar el modelo", width="stretch"):
-        with st.spinner("Recalibrando. Puede tardar más de 10 minutos."):
-            motor.main(forzar_tuning=True)
+            motor.main()
             st.cache_data.clear()
             st.rerun()
     st.divider()
@@ -790,7 +797,7 @@ with col_tema:
 tema = TEMAS[nombre_tema]
 aplicar_estilos_tema(tema)
 
-df_hist, df_proj, df_aud, hp_cfg, meta = cargar_datos_tablero()
+df_hist, df_proj, df_aud, validacion, meta = cargar_datos_tablero()
 clima_vivo = cargar_clima_concepcion_vivo()
 noticias_pkg = cargar_noticias_locales(dias_max=4)
 
@@ -851,4 +858,4 @@ with t_clima:
 with t_not:
     renderizar_tab_noticias()
 with t_tec:
-    renderizar_precision(df_aud, hp_cfg, tema)
+    renderizar_precision(df_aud, validacion, tema)

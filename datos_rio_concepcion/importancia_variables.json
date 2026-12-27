@@ -3,186 +3,186 @@
     "horizonte_rep": 2,
     "top_variables": [
       {
-        "variable": "vallemi_diff_3d",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 10.199999809265137
-      },
-      {
         "variable": "conc_diff_1d",
-        "categoria": "Dinámica Local y Muro",
-        "peso_pct": 7.199999809265137
-      },
-      {
-        "variable": "isla_margarita_diff_3d",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 6.300000190734863
-      },
-      {
-        "variable": "puerto_murtinho_lag_0",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 6.300000190734863
-      },
-      {
-        "variable": "fuerte_olimpo_diff_3d",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 6.199999809265137
+        "categoria": "Río en Concepción",
+        "peso_pct": 14.3
       },
       {
         "variable": "conc_diff_2d",
-        "categoria": "Dinámica Local y Muro",
-        "peso_pct": 4.800000190734863
-      },
-      {
-        "variable": "puerto_murtinho_diff_3d",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 4.5
+        "categoria": "Río en Concepción",
+        "peso_pct": 11.7
       },
       {
         "variable": "conc_diff_3d",
-        "categoria": "Dinámica Local y Muro",
-        "peso_pct": 3.4000000953674316
+        "categoria": "Río en Concepción",
+        "peso_pct": 7.7
       },
       {
-        "variable": "api_saturacion_suelo",
-        "categoria": "Lluvia Local y Saturación",
-        "peso_pct": 2.799999952316284
+        "variable": "conc_diff_7d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 6.1
+      },
+      {
+        "variable": "lluvia_cuenca_pasada_7d",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 5.6
+      },
+      {
+        "variable": "lluvia_cuenca_futura_h",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 5.1
       },
       {
         "variable": "vallemi_diff_1d",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 2.5999999046325684
+        "peso_pct": 3.6
+      },
+      {
+        "variable": "vallemi_diff_2d",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 3.5
+      },
+      {
+        "variable": "api_saturacion_suelo",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 3.4
+      },
+      {
+        "variable": "asuncion_diff_7d",
+        "categoria": "Remanso / Aguas Abajo",
+        "peso_pct": 3.2
       }
     ],
     "por_categoria": {
-      "Onda del Norte (Cuenca Alta)": 47.20000076293945,
-      "Dinámica Local y Muro": 25.299999237060547,
-      "Lluvia Local y Saturación": 19.700000762939453,
-      "Remanso / Aguas Abajo": 5.400000095367432,
-      "Estacionalidad / ENSO": 2.5
+      "Río en Concepción": 42.2,
+      "Onda del Norte (Cuenca Alta)": 27.6,
+      "Lluvia y saturación": 16.1,
+      "Remanso / Aguas Abajo": 13.1,
+      "Época del año": 1.0
     }
   },
   "medio_4_8d": {
     "horizonte_rep": 6,
     "top_variables": [
       {
-        "variable": "vallemi_diff_3d",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 14.199999809265137
+        "variable": "conc_diff_1d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 9.4
       },
       {
-        "variable": "puerto_murtinho_diff_3d",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 11.5
+        "variable": "lluvia_cuenca_futura_h",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 9.0
+      },
+      {
+        "variable": "api_saturacion_suelo",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 7.6
+      },
+      {
+        "variable": "conc_diff_2d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 6.8
+      },
+      {
+        "variable": "conc_diff_7d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 4.6
       },
       {
         "variable": "vallemi_diff_1d",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 7.5
+        "peso_pct": 4.5
       },
       {
-        "variable": "interaccion_lluvia_saturacion",
-        "categoria": "Lluvia Local y Saturación",
-        "peso_pct": 6.5
+        "variable": "lluvia_cuenca_pasada_30d",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 4.4
       },
       {
-        "variable": "conc_diff_1d",
-        "categoria": "Dinámica Local y Muro",
-        "peso_pct": 5.400000095367432
-      },
-      {
-        "variable": "vallemi_lag_3",
+        "variable": "gradiente_fuerte_olimpo_conc",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.5999999046325684
+        "peso_pct": 4.0
       },
       {
-        "variable": "api_saturacion_suelo",
-        "categoria": "Lluvia Local y Saturación",
-        "peso_pct": 2.9000000953674316
+        "variable": "lluvia_cuenca_pasada_7d",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 3.6
       },
       {
-        "variable": "vallemi_lag_0",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 2.299999952316284
-      },
-      {
-        "variable": "rosario_lag_0",
-        "categoria": "Remanso / Aguas Abajo",
-        "peso_pct": 2.200000047683716
-      },
-      {
-        "variable": "conc_lag_3",
-        "categoria": "Dinámica Local y Muro",
-        "peso_pct": 2.0999999046325684
+        "variable": "conc_diff_3d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 3.3
       }
     ],
     "por_categoria": {
-      "Onda del Norte (Cuenca Alta)": 49.79999923706055,
-      "Lluvia Local y Saturación": 22.700000762939453,
-      "Dinámica Local y Muro": 19.899999618530273,
-      "Remanso / Aguas Abajo": 6.400000095367432,
-      "Estacionalidad / ENSO": 1.2999999523162842
+      "Onda del Norte (Cuenca Alta)": 36.4,
+      "Río en Concepción": 28.6,
+      "Lluvia y saturación": 24.6,
+      "Remanso / Aguas Abajo": 8.4,
+      "Época del año": 2.0
     }
   },
   "largo_9_15d": {
     "horizonte_rep": 12,
     "top_variables": [
       {
-        "variable": "interaccion_elnino_lluvia",
-        "categoria": "Lluvia Local y Saturación",
-        "peso_pct": 11.199999809265137
+        "variable": "lluvia_cuenca_futura_h",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 15.9
       },
       {
-        "variable": "vallemi_lag_0",
+        "variable": "api_saturacion_suelo",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 6.6
+      },
+      {
+        "variable": "gradiente_bahia_negra_conc",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 5.5
+        "peso_pct": 6.0
       },
       {
-        "variable": "vallemi_diff_3d",
+        "variable": "gradiente_fuerte_olimpo_conc",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 5.099999904632568
+        "peso_pct": 5.4
       },
       {
-        "variable": "interaccion_lluvia_saturacion",
-        "categoria": "Lluvia Local y Saturación",
-        "peso_pct": 4.699999809265137
+        "variable": "conc_diff_1d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 4.8
       },
       {
-        "variable": "lluvia_afluentes_futura_h",
-        "categoria": "Lluvia Local y Saturación",
+        "variable": "lluvia_cuenca_pasada_30d",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 4.7
+      },
+      {
+        "variable": "conc_diff_2d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 4.3
+      },
+      {
+        "variable": "gradiente_vallemi_conc",
+        "categoria": "Onda del Norte (Cuenca Alta)",
         "peso_pct": 4.0
       },
       {
-        "variable": "vallemi_lag_2",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.700000047683716
+        "variable": "lluvia_cuenca_pasada_7d",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 3.1
       },
       {
-        "variable": "vallemi_lag_3",
+        "variable": "fuerte_olimpo_diff_14d",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.5
-      },
-      {
-        "variable": "vallemi_diff_1d",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.200000047683716
-      },
-      {
-        "variable": "puerto_murtinho_diff_3d",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.0
-      },
-      {
-        "variable": "conc_lag_14",
-        "categoria": "Dinámica Local y Muro",
-        "peso_pct": 2.799999952316284
+        "peso_pct": 3.1
       }
     ],
     "por_categoria": {
-      "Onda del Norte (Cuenca Alta)": 41.20000076293945,
-      "Lluvia Local y Saturación": 32.0,
-      "Dinámica Local y Muro": 17.299999237060547,
-      "Remanso / Aguas Abajo": 6.199999809265137,
-      "Estacionalidad / ENSO": 3.4000000953674316
+      "Onda del Norte (Cuenca Alta)": 42.4,
+      "Lluvia y saturación": 30.3,
+      "Río en Concepción": 16.5,
+      "Remanso / Aguas Abajo": 7.9,
+      "Época del año": 2.8
     }
   }
 }

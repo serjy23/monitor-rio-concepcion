@@ -1,6 +1,41 @@
 {
-  "actualizado_py": "27/12/2026 09:37 PY",
+  "actualizado_py": "27/12/2026 15:25 PY",
   "noticias": [
+    {
+      "titulo": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
+      "fuente": "EntreMedios",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPVThqTVNmeEQwMENCRmg3NTI0ZERPN281aHptbDBnRFBlMmxUN0xhdGlCZE5MM1NQVWJRbThVSDQ2ZjVncF9oUVFLdWxNV1lPMUpiQUlfbkdTZjhCUGN2UjVpSnIzb2U5b0MxRTFFYVVucm9sRDQwWFdzZlkwMHMxUnpJbWtwVEEtd3h1OE1Ec2M1SVZYRE8wa2V2MkJfRGpIVUZocVBNV09XMV9hdTRNVk84R0xYOE5SZ05hSkR4Q2Nka3g0Wmh2ZEh1R1J1SFZQRlQxSGJQLW1IQUxy?oc=5",
+      "fecha_txt": "27/12/2026 13:24 PY",
+      "resumen": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos EntreMedios",
+      "etiquetas": [
+        "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Alberdi inicia evacuación preventiva ante el riesgo de quedar aislada por la crecida del río Paraguay",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/nacionales/2026/12/26/alberdi-inicia-evacuacion-preventiva-ante-el-riesgo-de-quedar-aislada-por-la-crecida-del-rio-paraguay/",
+      "fecha_txt": "26/12/2026 11:33 PY",
+      "resumen": "",
+      "etiquetas": [
+        "Evacuación y albergues",
+        "Rutas, puentes y raudales"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Alberdi en máxima alerta: temen que el río Paraguay desborde el muro construido tras la tragedia de 1983",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/25/alberdi-en-maxima-alerta-temen-que-el-rio-paraguay-desborde-el-muro-construido-tras-la-tragedia-de-1983/",
+      "fecha_txt": "25/12/2026 20:42 PY",
+      "resumen": "",
+      "etiquetas": [
+        "Riesgo estructural y muro",
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 1
+    },
     {
       "titulo": "Inundaciones golpean a Concepción y Puerto Rosario: evacuaciones, barrios bajo agua y reclamos por la respuesta ante la emergencia",
       "fuente": "Ñanduti",
@@ -9,6 +44,18 @@
       "resumen": "Inundaciones golpean a Concepción y Puerto Rosario: evacuaciones, barrios bajo agua y reclamos por la respuesta ante la emergencia Ñanduti",
       "etiquetas": [
         "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
+      "titulo": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima",
+      "fuente": "ABC Color",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQTFdIUkYxSkFIRjRtWDBTcGZDMzFWMmZDNnlxMzhfTzBZeWxucW1ZeG00QUt0cjZ4NUZUUFk2My10Qllkd25PSUJndkpEUDlVU2lDZTQ0ajJxeFV2VHJBZlpXTzNQUFZJUC1kLXNTV2g4VlVuR0pGTlhEcGw0cVVDamZkWEotZjVheTZtSVNzUjBBTV9FZXZEdHM5blJuU2stZGdOQUZDdGRGM0JIZzBXYTRocTZUTVdSd0h4bFQ2SXVMNHVoeV9HeGZISnhrdGNta3ZHSm10M3FtdmJiRlJN?oc=5",
+      "fecha_txt": "23/12/2026 16:44 PY",
+      "resumen": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima ABC Color",
+      "etiquetas": [
+        "Evacuación y albergues",
+        "Energía, agua y salud"
       ],
       "prioridad_max": 1
     },
@@ -24,39 +71,15 @@
       "prioridad_max": 1
     },
     {
-      "titulo": "Al borde del colapso, Concepción pide ayuda internacional por la crecida del río",
-      "fuente": "Diario HOY – En Paraguay y el Mundo",
-      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZU5SUlE4UHB0ZnduZjk0NldTa2FnY3c2X05XbjVsT2ZzSTFkYllpM3I5YmlYbWx1WEIxRTN0SEZmVVhkSnlQd2tyNmxrbnlzX3NwU1J0YUxBUkZZSkpXeENTMEJOQm54NUpVSVpBQ2VfWWFic05kalh0RGplNEFab3R1Yll1Tkw3RHctVmhkVmdyUkQwS0FyYUd3YU8xamdaWXVtLUd5TGwyR1N6Y0I5amJ1LV81ZjlHdDl2S2xuTnNuQQ?oc=5",
-      "fecha_txt": "23/12/2026 14:29 PY",
-      "resumen": "Al borde del colapso, Concepción pide ayuda internacional por la crecida del río Diario HOY – En Paraguay y el Mundo",
+      "titulo": "Río Paraguay acecha subestación de ANDE y podría dejar sin luz a la planta de agua de Viñas Cué, advierte informe",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/economia/2026/12/27/rio-paraguay-acecha-subestacion-de-ande-y-podria-dejar-sin-luz-a-la-planta-de-agua-de-vinas-cue-advierte-informe/",
+      "fecha_txt": "27/12/2026 13:54 PY",
+      "resumen": "",
       "etiquetas": [
-        "Riesgo estructural y muro"
-      ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción",
-      "fuente": "La Nación",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcUktZWUwUGtPZG9LZnpNSUFJNzJuNGN1YnJ1UW1kVWJvNERIZFVqRnZXUXFkcW1FVk1uTzBBWTkzMmlUbjM4dGtyOS1CQlZPV2U2eVRIZUVuOVFoanhQZWdCWHJMTjlPOF9WbnhPTmlZQW5sUnFxeS0tRGhTNWo1ZWhobWI3NVE1RFFrZ0pLV01NQ0NJRUpKaFhTc1h2cnkzemJTMFpEem13Sy13WVFDb1VjWnJpVzhUZUdXS0gxNWlNS0F3blZqOGtqWQ?oc=5",
-      "fecha_txt": "23/12/2026 12:26 PY",
-      "resumen": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción La Nación",
-      "etiquetas": [
-        "Evacuación y albergues",
         "Energía, agua y salud"
       ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida",
-      "fuente": "Última Hora",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYlVqS2kzdFNvcWVYdVJLc0NiQlh5MEg4YVNvcFhlblRwMnhkdVZhaVdIMG5Mem5tMUU5THFTdVd1UG1BSnc5LU5zeVlJblRzal9JQW5NWjFwdkJBTFBCOEwzX2hyWkV0UzExMjhLdDZJeWxacl9Qd0JhemlsTno5eVBQVGtrZDFXNldJeXRyeDRNTUZ6S2RRUDdXN0lZd3g1NXJ1TUZkNUM0WVXSAbgBQVVfeXFMTnRwOFpNLUh2VXROZVVxRFRfSkZvQUlGUlpZTEZsLUxJT3ExNmIwT0JrdkRPdkNaUEUtaHMyUFd5TGd0R1psajlYNVUyYThqMEZhYlNSQ2R4UlFqYWlQY0ZPVktmaEdTTHhCSlFNbmFiY3l4M215NHMydDBvczBVeFpNSEs1WGVWcnMwQW1LbnZZYl82SmRpejhHZGFqbVBOal9WOXMtZEplTEpPM2paX3ZvZTRkMjNwaQ?oc=5",
-      "fecha_txt": "23/12/2026 09:56 PY",
-      "resumen": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida Última Hora",
-      "etiquetas": [
-        "Evacuación y albergues",
-        "Energía, agua y salud"
-      ],
-      "prioridad_max": 1
+      "prioridad_max": 2
     },
     {
       "titulo": "Paraguay — Paraguay: la crecida del río Paraguay inunda el casco histórico de Concepción y amenaza la ruta PY05",
@@ -103,33 +126,11 @@
       "prioridad_max": 2
     },
     {
-      "titulo": "Concepción enfrenta la inundación sin agua potable",
-      "fuente": "https://www.latribuna.com.py/",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVGhfeDgya0o4VUt5WWpGbno0dVB3bEt0Tk5YdDZqNmktTVFWN0FuRFg2N2xxeVg3dGFsRmNPekU0QlI4T0RKRlVtTllGUW9Md0l0UnZaenNROTVPUFlPQU1jRlpsZW4xcTJWYUlCVUV0REx3ZFBrbGtSdkxCeDlTaERRYVBFRlBFLU53SVlwZ3FCcGF1MXA0OUVaUWlxdnhNUnBVcHVNcXhrS1RxeEJZ?oc=5",
-      "fecha_txt": "23/12/2026 10:11 PY",
-      "resumen": "Concepción enfrenta la inundación sin agua potable https://www.latribuna.com.py/",
-      "etiquetas": [
-        "Energía, agua y salud"
-      ],
-      "prioridad_max": 2
-    },
-    {
       "titulo": "Río Paraguay da primera señal de bajada pero persiste preocupación por lluvias en Concepción",
       "fuente": "Última Hora",
       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNkl5bDV6dTVFd2Rmei1QZ3RxejhGNUl0NkRKMHctS1RrZ3JZMmY3OVNXUUFnM0kzdjhLTlVEdDg0SWg3eThRdWdZVEJfQy1sanFVVWxNNFlCODdwcm5FaS14SHdSemtGQ3dZQm91aG5sNU9kakpFeVVOVjdoQjlWNDBDeHZ5b2FiSllMXzZPa3pfdGE1N3pvdlBBWHJXY1hIS3VLWkdfMlJ2Qmo1d016aEN2Wnl5ZHZodlg40gHIAUFVX3lxTE9pbkRZcnVwYmJDYWlTd1NPbENkV0hLbWxhaWd1RkI0NFBjcm02b3FLLW02dFUwNVB6SGZaSllFX0pfVXk1RC01anBKdGhHWkcxTnJ3TjliaTZjOEduUlBIbHJCWURsNXVQWlVwaTFENXNadnV4eG5oanVjZTlHTjVhTmZDTEFhOVY5MDcxUmx6SHlFSXJWcElVNlpYSlQzQXhkUVVpOEJDc1NwMGd0U1o1Qm9sX2FvMERPejczWkpHTzdQaWQwZzkz?oc=5",
       "fecha_txt": "26/12/2026 10:40 PY",
       "resumen": "Río Paraguay da primera señal de bajada pero persiste preocupación por lluvias en Concepción Última Hora",
-      "etiquetas": [
-        "Lluvias y alertas DMH"
-      ],
-      "prioridad_max": 3
-    },
-    {
-      "titulo": "Lluvia navideña causa afectaciones en distintos puntos de Concepción",
-      "fuente": "SoyChile.cl",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUTdiLVRMN0s2bkxEYnlNUkdOV3BGeVNhbmsteGUwUzRobTV1WDZmWWZyX3V2b0hnRy1CWHluQzhvcW13bjFEcHVxd1NzYk1fN0JXaF9PSHpyb0wzQmRCS2hPY04tVGdSZHFWbk1IYjJsNEZ3blQ5TE9tWTFEcVZJWmFnRmlFbVBlTi1ISmFIQ0Z5YW9YRlFZd19jOXItN3g3a0E?oc=5",
-      "fecha_txt": "26/12/2026 01:07 PY",
-      "resumen": "Lluvia navideña causa afectaciones en distintos puntos de Concepción SoyChile.cl",
       "etiquetas": [
         "Lluvias y alertas DMH"
       ],
@@ -142,40 +143,40 @@
       "prioridad": "Alta",
       "orden": 1,
       "accion": "Priorizar el traslado diurno de adultos mayores, niños, embarazadas y personas con movilidad reducida; verificar puntos de refugio vigentes con el COE y resguardar documentos y medicamentos en bolsa impermeable.",
-      "disparado_por": "Inundaciones golpean a Concepción y Puerto Rosario: evacuaciones, barrios bajo agua y reclamos por la respuesta ante la emergencia",
-      "fuente": "Ñanduti"
+      "disparado_por": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
+      "fuente": "EntreMedios"
     },
     {
       "categoria": "Riesgo estructural y muro",
       "prioridad": "Alta",
       "orden": 1,
       "accion": "Evitar acercarse a la ribera socavada, muros de contención con filtraciones o estructuras húmedas antiguas; reportar fisuras nuevas a la Municipalidad o Bomberos Voluntarios (132).",
-      "disparado_por": "Al borde del colapso, Concepción pide ayuda internacional por la crecida del río",
-      "fuente": "Diario HOY – En Paraguay y el Mundo"
-    },
-    {
-      "categoria": "Energía, agua y salud",
-      "prioridad": "Media",
-      "orden": 2,
-      "accion": "Si ingresa agua a la vivienda bajar la llave térmica general, reportar cables caídos al 160 (ANDE), usar agua hervida o potabilizada (2 gotas de lavandina común por litro y reposo de 30 min) y evitar el agua estancada.",
-      "disparado_por": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción",
-      "fuente": "La Nación"
+      "disparado_por": "Alberdi en máxima alerta: temen que el río Paraguay desborde el muro construido tras la tragedia de 1983",
+      "fuente": "ABC Color"
     },
     {
       "categoria": "Rutas, puentes y raudales",
       "prioridad": "Media",
       "orden": 2,
       "accion": "Confirmar el estado de puentes y accesos (como Puente Nanawa / PY05 y ruta PY22) antes de viajar; no cruzar calles anegadas donde no se vea el cordón.",
-      "disparado_por": "Paraguay — Paraguay: la crecida del río Paraguay inunda el casco histórico de Concepción y amenaza la ruta PY05",
-      "fuente": "Prensa Mercosur"
+      "disparado_por": "Alberdi inicia evacuación preventiva ante el riesgo de quedar aislada por la crecida del río Paraguay",
+      "fuente": "ABC Color"
+    },
+    {
+      "categoria": "Energía, agua y salud",
+      "prioridad": "Media",
+      "orden": 2,
+      "accion": "Si ingresa agua a la vivienda bajar la llave térmica general, reportar cables caídos al 160 (ANDE), usar agua hervida o potabilizada (2 gotas de lavandina común por litro y reposo de 30 min) y evitar el agua estancada.",
+      "disparado_por": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima",
+      "fuente": "ABC Color"
     },
     {
       "categoria": "Lluvias y alertas DMH",
       "prioridad": "Seguimiento",
       "orden": 3,
       "accion": "Vigilar la crecida rápida de arroyos internos (Calaverita, Guasu y Zanja León), porque el río Paraguay alto frena el escurrimiento pluvial y acelera anegamientos urbanos.",
-      "disparado_por": "Río Paraguay da primera señal de bajada pero persiste preocupación por lluvias en Concepción",
-      "fuente": "Última Hora"
+      "disparado_por": "Alberdi en máxima alerta: temen que el río Paraguay desborde el muro construido tras la tragedia de 1983",
+      "fuente": "ABC Color"
     }
   ]
 }

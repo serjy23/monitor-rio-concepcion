@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Motor Predictivo Integral del Nivel del Río Paraguay en Concepción (v5.3)
+Motor Predictivo Integral del Nivel del Río Paraguay en Concepción (v7.0)
 Fuentes oficiales:
   - DMH Paraguay: 10 estaciones convencionales + automática Río Ypané + pluviómetros
   - Open-Meteo: precipitación diaria (5 puntos), intensidad horaria (1h/3h/6h), ET0 y humedad del suelo (0-28 cm)
@@ -25,25 +25,19 @@ import pandas as pd
 import requests
 from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
-from sklearn.ensemble import GradientBoostingRegressor, HistGradientBoostingRegressor
+from joblib import Parallel, delayed
+from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import HuberRegressor, QuantileRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error
-from sklearn.model_selection import ParameterSampler, TimeSeriesSplit
+from sklearn.linear_model import HuberRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from urllib3.util.retry import Retry
+from xgboost import XGBRegressor
 
 try:
     from zoneinfo import ZoneInfo
 except ImportError:
     ZoneInfo = None
-
-try:
-    from xgboost import XGBRegressor
-    TIENE_XGBOOST = True
-except ImportError:
-    TIENE_XGBOOST = False
 
 # ==============================================================================
 # CONFIGURACIÓN GLOBAL Y RUTAS
@@ -53,7 +47,8 @@ ARCHIVO_HISTORICO = BASE_DIR / "historico_diario.csv"
 ARCHIVO_PROYECCION = BASE_DIR / "proyeccion_actual.csv"
 ARCHIVO_HIST_PROJ = BASE_DIR / "historial_proyecciones.csv"
 ARCHIVO_AUDITORIA = BASE_DIR / "auditoria_precision.csv"
-ARCHIVO_HIPERPARAMS = BASE_DIR / "mejores_hiperparametros.json"
+ARCHIVO_VALIDACION = BASE_DIR / "validacion_modelo.json"
+ARCHIVO_BASE_LARGA = BASE_DIR / "historico_largo.csv.gz"  # Base fija 1954-2025: no se vuelve a descargar
 ARCHIVO_METADATOS = BASE_DIR / "metadatos_fuentes.json"
 ARCHIVO_NOTICIAS = BASE_DIR / "noticias_locales.json"
 ARCHIVO_IMPORTANCIA = BASE_DIR / "importancia_variables.json"
@@ -125,6 +120,21 @@ UMBRAL_DESASTRE = 7.13
 UMBRAL_BARRERA_8M = 8.00
 RECORD_HISTORICO_1992 = 8.66
 COTA_CORONAMIENTO_MURO = 9.00
+
+# Modelo
+NOMBRE_MODELO = "Mezcla v7 (lineal + HistGB + XGB, historial largo)"
+ESQUEMA_VALIDACION = "v7_mezcla"
+ESTACIONES_MODELO = ["concepcion", "vallemi", "fuerte_olimpo", "bahia_negra", "rosario", "asuncion", "isla_margarita"]
+PESOS_LLUVIA_CUENCA = {"lluvia_conc": 0.50, "lluvia_vallemi": 0.35, "lluvia_fuerte_olimpo": 0.15}
+DIAS_LLUVIA_PREVISTA = 5  # Más allá, la lluvia prevista agrega más ruido que información
+DIAS_CONFIABLES = 7       # Desde aquí el pronóstico se muestra como tendencia incierta
+INICIO_ENTRENAMIENTO = pd.Timestamp("1966-01-01")
+HORIZONTES_IMPORTANCIA = {2: "corto_1_3d", 6: "medio_4_8d", 12: "largo_9_15d"}
+CRECIDAS_VALIDACION = [
+    ("1979-01-01", "1980-12-31"), ("1982-01-01", "1983-12-31"), ("1988-01-01", "1988-12-31"), ("1992-01-01", "1992-12-31"),
+    ("1995-01-01", "1995-12-31"), ("2014-01-01", "2014-12-31"), ("2018-01-01", "2019-12-31"), ("2023-01-01", "2023-12-31"),
+    ("2026-11-01", "2027-12-31"),
+]
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
@@ -597,6 +607,8 @@ def sincronizar_base_datos(paginas_backfill: int = PAGINAS_BACKFILL_INICIAL):
     cols_est = [c for c in LIMITES_FISICOS.keys() if c in df_rio.columns]
     df_rio[cols_est] = df_rio[cols_est].ffill(limit=2)
     df_clima = obtener_clima_open_meteo(df_rio.index.min())
+    # Si el archivo climático falla, se conserva lo ya guardado en vez de reemplazarlo por ceros.
+    df_clima = df_clima.combine_first(df_previo[[c for c in df_clima.columns if c in df_previo.columns]])
     serie_oni, nino34_semanal = obtener_indices_noaa()
     for col in df_clima.columns:
         df_rio[col] = df_clima[col].reindex(df_rio.index).fillna(0.0) if col.startswith("lluvia_") else df_clima[col].reindex(df_rio.index).ffill().bfill()
@@ -614,7 +626,7 @@ def sincronizar_base_datos(paginas_backfill: int = PAGINAS_BACKFILL_INICIAL):
 
 
 # ==============================================================================
-# 3. INGENIERÍA DE VARIABLES FÍSICAS (MURO 9m + DELTAS PUROS)
+# 3. MODELO: MEZCLA ENTRENADA CON EL HISTORIAL LARGO (DESDE 1966)
 # ==============================================================================
 def calcular_api_saturacion(serie_lluvia: pd.Series, k: float = 0.90) -> pd.Series:
     valores = serie_lluvia.fillna(0.0).values
@@ -624,378 +636,208 @@ def calcular_api_saturacion(serie_lluvia: pd.Series, k: float = 0.90) -> pd.Seri
     return pd.Series(api, index=serie_lluvia.index)
 
 
-def construir_matriz_features(df: pd.DataFrame, df_clima: pd.DataFrame, horizonte: int, solo_deltas: bool = False):
-    X = pd.DataFrame(index=df.index)
-    modo_largo = len(df) >= 220
+def unir_historial_largo(df: pd.DataFrame, df_clima: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Suma la base histórica fija a los datos diarios. Donde se superponen, manda el dato diario."""
+    niveles = df[[c for c in ESTACIONES_MODELO if c in df.columns]]
+    lluvia_guardada = df[[c for c in PESOS_LLUVIA_CUENCA if c in df.columns]]
+    clima = df_clima[[c for c in PESOS_LLUVIA_CUENCA if c in df_clima.columns]].combine_first(lluvia_guardada)
+    if ARCHIVO_BASE_LARGA.exists():
+        base = pd.read_csv(ARCHIVO_BASE_LARGA, parse_dates=["fecha"]).set_index("fecha")
+        niveles = niveles.combine_first(base[[c for c in ESTACIONES_MODELO if c in base.columns]])
+        clima = clima.combine_first(base[list(PESOS_LLUVIA_CUENCA)])
+    else:
+        log.warning("Falta %s: el modelo se entrena solo con los datos recientes.", ARCHIVO_BASE_LARGA.name)
+    return niveles.sort_index().asfreq("D"), clima.sort_index().asfreq("D")
 
-    if not solo_deltas:
-        lags_conc = [0, 1, 2, 3, 5, 7, 14] if modo_largo else [0, 1, 2, 3]
-        for lag in lags_conc:
-            X[f"conc_lag_{lag}"] = df["concepcion"].shift(lag)
-        X["conc_media_7d"] = df["concepcion"].rolling(7, min_periods=1).mean()
-        X["cota_desborde_680"] = np.maximum(0.0, df["concepcion"] - 6.80)
-        X["rebaso_muro"] = np.maximum(0.0, df["concepcion"] - COTA_CORONAMIENTO_MURO)
-        X["muro_sobrepasado"] = (df["concepcion"] >= COTA_CORONAMIENTO_MURO).astype(float)
-        X["concepcion_cuadrado"] = df["concepcion"] ** 2
 
-    diff_1d = df["concepcion"].diff(1)
-    X["conc_diff_1d"] = diff_1d
-    X["conc_diff_2d"] = df["concepcion"].diff(2)
-    X["conc_diff_3d"] = df["concepcion"].diff(3)
-    X["conc_diff_7d"] = df["concepcion"].diff(7)
-    X["conc_aceleracion"] = diff_1d - diff_1d.shift(1)
+def construir_variables(niveles: pd.DataFrame, clima: pd.DataFrame, h: int) -> tuple[pd.DataFrame, pd.Series]:
+    """Variables conocidas al emitir (más la lluvia prevista) y cambio de nivel a h días."""
+    conc = niveles["concepcion"]
+    corto = lambda e: "conc" if e == "concepcion" else e
+    X = {f"{corto(e)}_diff_{k}d": niveles[e].diff(k) for e in ESTACIONES_MODELO for k in (1, 2, 3, 5, 7, 14)}
+    for e in ESTACIONES_MODELO[1:]:
+        X[f"gradiente_{e}_conc"] = niveles[e] - conc
+    X["nivel_conc"] = conc
 
-    if "vallemi" in df.columns:
-        X["gradiente_vallemi_conc"] = df["vallemi"] - df["concepcion"]
-        X["vallemi_diff_1d"] = df["vallemi"].diff(1)
-        X["vallemi_diff_3d"] = df["vallemi"].diff(3)
-        if not solo_deltas:
-            X["vallemi_lag_0"] = df["vallemi"]
-            X["vallemi_lag_2"] = df["vallemi"].shift(2)
-            X["vallemi_lag_3"] = df["vallemi"].shift(3)
+    # El índice se extiende hasta el último día previsto: si no, el día de emisión se queda sin lluvia futura.
+    dias = pd.date_range(min(niveles.index[0], clima.index[0]), max(niveles.index[-1], clima.index[-1]))
+    lluvia = sum(peso * clima[col] for col, peso in PESOS_LLUVIA_CUENCA.items()).reindex(dias)
+    tope = min(h, DIAS_LLUVIA_PREVISTA)
+    X["lluvia_cuenca_futura_h"] = lluvia.rolling(tope, min_periods=1).sum().shift(-tope)
+    X["lluvia_cuenca_pasada_7d"] = lluvia.rolling(7, min_periods=1).sum()
+    X["lluvia_cuenca_pasada_30d"] = lluvia.rolling(30, min_periods=1).sum()
+    X["api_saturacion_suelo"] = calcular_api_saturacion(lluvia)
+    angulo = 2 * np.pi * niveles.index.day_of_year / 365.25
+    X["sin_anio"], X["cos_anio"] = pd.Series(np.sin(angulo), niveles.index), pd.Series(np.cos(angulo), niveles.index)
+    X = pd.DataFrame({k: v.reindex(niveles.index) for k, v in X.items()})
+    return X, conc.shift(-h) - conc
 
-    if "isla_margarita" in df.columns and df["isla_margarita"].notna().sum() > 10:
-        X["isla_margarita_diff_3d"] = df["isla_margarita"].diff(3)
-        X["gradiente_margarita_conc"] = df["isla_margarita"] - df["concepcion"]
-        if not solo_deltas:
-            X["isla_margarita_lag_0"] = df["isla_margarita"]
-            X["isla_margarita_lag_5"] = df["isla_margarita"].shift(5)
 
-    if "puerto_murtinho" in df.columns and df["puerto_murtinho"].notna().sum() > 10:
-        X["puerto_murtinho_diff_3d"] = df["puerto_murtinho"].diff(3)
-        if not solo_deltas:
-            X["puerto_murtinho_lag_0"] = df["puerto_murtinho"]
-            X["puerto_murtinho_lag_5"] = df["puerto_murtinho"].shift(5)
+def filas_entrenables(X: pd.DataFrame, y: pd.Series) -> pd.DatetimeIndex:
+    return X.index[y.notna() & (X.index >= INICIO_ENTRENAMIENTO)]
 
-    if "fuerte_olimpo" in df.columns:
-        X["fuerte_olimpo_diff_3d"] = df["fuerte_olimpo"].diff(3)
-        if not solo_deltas:
-            X["fuerte_olimpo_lag_0"] = df["fuerte_olimpo"]
-            X["fuerte_olimpo_lag_7"] = df["fuerte_olimpo"].shift(7)
-            X["fuerte_olimpo_lag_9"] = df["fuerte_olimpo"].shift(9)
 
-    if "bahia_negra" in df.columns and not solo_deltas:
-        X["bahia_negra_lag_0"] = df["bahia_negra"]
-        X["bahia_negra_lag_13"] = df["bahia_negra"].shift(13)
+def calcular_pesos_muestra(fechas: pd.DatetimeIndex, conc: pd.Series) -> np.ndarray:
+    """Pesan más los años recientes y los días con el río alto."""
+    antiguedad = np.asarray((fechas.max() - fechas).days, dtype=float) / 365.25
+    n = conc.reindex(fechas).values
+    w = np.exp(-antiguedad / 25.0) * (1.0 + 0.65 * (n >= UMBRAL_ALERTA) + 0.60 * (n >= 7.00))
+    return w / w.mean()
 
-    if "rosario" in df.columns and df["rosario"].notna().sum() > 10:
-        X["rosario_diff_2d"] = df["rosario"].diff(2)
-        X["gradiente_conc_rosario"] = df["concepcion"] - df["rosario"]
-        if not solo_deltas:
-            X["rosario_lag_0"] = df["rosario"]
 
-    if "asuncion" in df.columns and df["asuncion"].notna().sum() > 10:
-        X["asuncion_diff_3d"] = df["asuncion"].diff(3)
-        X["gradiente_conc_asuncion"] = df["concepcion"] - df["asuncion"]
-        if not solo_deltas:
-            X["asuncion_lag_0"] = df["asuncion"]
+class MezclaRio:
+    """Promedio simple de un modelo lineal robusto, HistGradientBoosting y XGBoost."""
 
-    if "paso_de_patria" in df.columns:
-        X["paso_de_patria_diff_3d"] = df["paso_de_patria"].diff(3)
-        X["gradiente_conc_parana"] = df["concepcion"] - df["paso_de_patria"]
-        if not solo_deltas:
-            X["paso_de_patria_lag_0"] = df["paso_de_patria"]
+    def __init__(self, hilos: int = 2):
+        self.lineal = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), HuberRegressor(alpha=20.0, epsilon=1.35, max_iter=800))
+        self.hgb = HistGradientBoostingRegressor(loss="absolute_error", max_iter=350, learning_rate=0.04, max_leaf_nodes=15,
+                                                 min_samples_leaf=40, l2_regularization=2.0, random_state=1)
+        self.xgb = XGBRegressor(objective="reg:absoluteerror", n_estimators=400, learning_rate=0.04, max_depth=5, min_child_weight=20,
+                                subsample=0.8, colsample_bytree=0.6, reg_lambda=3, n_jobs=hilos, random_state=1)
 
-    if "rio_ypane" in df.columns and df["rio_ypane"].notna().sum() > 5:
-        X["rio_ypane_diff_1d"] = df["rio_ypane"].diff(1)
-        if not solo_deltas:
-            X["rio_ypane_lag_0"] = df["rio_ypane"]
+    def ajustar(self, X: pd.DataFrame, y: pd.Series, w: np.ndarray) -> "MezclaRio":
+        # El lineal no usa nivel, época ni Isla Margarita (solo tiene datos desde 2015).
+        self.cols_lineal = [c for c in X if c not in ("nivel_conc", "sin_anio", "cos_anio") and "isla_margarita" not in c and X[c].notna().any()]
+        self.lineal.fit(X[self.cols_lineal], y, huberregressor__sample_weight=w)
+        self.hgb.fit(X, y, sample_weight=w)
+        self.xgb.fit(X, y, sample_weight=w)
+        return self
 
-    if modo_largo and "ladario" in df.columns and df["ladario"].notna().sum() > 60:
-        X["ladario_diff_15d"] = df["ladario"].diff(15)
-        if not solo_deltas:
-            X["ladario_lag_0"] = df["ladario"]
-            X["ladario_lag_30"] = df["ladario"].shift(30)
-            X["ladario_lag_45"] = df["ladario"].shift(45)
-
-    if {"lluvia_conc", "lluvia_vallemi", "lluvia_fuerte_olimpo"}.issubset(df_clima.columns):
-        s_eje = (0.50 * df_clima["lluvia_conc"] + 0.35 * df_clima["lluvia_vallemi"] + 0.15 * df_clima["lluvia_fuerte_olimpo"]).sort_index()
-        X["api_saturacion_suelo"] = calcular_api_saturacion(s_eje, k=0.90).reindex(df.index)
-        X["lluvia_cuenca_pasada_7d"] = s_eje.rolling(7, min_periods=1).sum().reindex(df.index)
-        X["lluvia_cuenca_futura_h"] = s_eje.rolling(horizonte, min_periods=1).sum().shift(-horizonte).reindex(df.index)
-        X["interaccion_lluvia_saturacion"] = X["lluvia_cuenca_futura_h"] * X["api_saturacion_suelo"] / 100.0
-
-        if {"lluvia_paso_barreto", "lluvia_san_carlos_apa"}.issubset(df_clima.columns):
-            s_afluentes = (0.60 * df_clima["lluvia_paso_barreto"] + 0.40 * df_clima["lluvia_san_carlos_apa"]).sort_index()
-            X["lluvia_afluentes_pasada_5d"] = s_afluentes.rolling(5, min_periods=1).sum().reindex(df.index)
-            X["lluvia_afluentes_futura_h"] = s_afluentes.rolling(horizonte, min_periods=1).sum().shift(-horizonte).reindex(df.index)
-
-        if "et0_conc" in df_clima.columns:
-            X["balance_hidrico_7d"] = (s_eje - df_clima["et0_conc"].sort_index()).rolling(7, min_periods=1).sum().reindex(df.index)
-
-    for col_int in ("lluvia_max_1h", "lluvia_max_3h", "lluvia_max_6h", "lluvia_max_6h_afluentes"):
-        if col_int in df_clima.columns:
-            s_int = df_clima[col_int].sort_index()
-            X[col_int] = s_int.reindex(df.index)
-            X[f"{col_int}_futura_h"] = s_int.rolling(horizonte, min_periods=1).max().shift(-horizonte).reindex(df.index)
-
-    if "humedad_suelo_0_7cm" in df_clima.columns:
-        X["humedad_suelo_sup"] = df_clima["humedad_suelo_0_7cm"].reindex(df.index)
-    if "humedad_suelo_7_28cm" in df_clima.columns:
-        X["humedad_suelo_prof"] = df_clima["humedad_suelo_7_28cm"].reindex(df.index)
-
-    if modo_largo:
-        dia_anio = df.index.dayofyear
-        X["sin_anio"] = np.sin(2 * np.pi * dia_anio / 365.25)
-        X["cos_anio"] = np.cos(2 * np.pi * dia_anio / 365.25)
-        if "oni" in df.columns:
-            X["oni"] = df["oni"]
-            if "lluvia_cuenca_futura_h" in X.columns:
-                X["interaccion_elnino_lluvia"] = X["oni"] * X["lluvia_cuenca_futura_h"]
-
-    y_delta = df["concepcion"].shift(-horizonte) - df["concepcion"]
-    return X, y_delta
+    def predecir(self, X: pd.DataFrame) -> pd.DataFrame:
+        P = pd.DataFrame({"lineal": self.lineal.predict(X[self.cols_lineal]), "hgb": self.hgb.predict(X), "xgb": self.xgb.predict(X)}, index=X.index)
+        return P.assign(mezcla=P.mean(axis=1))
 
 
 # ==============================================================================
-# 4. ENSAMBLE ROBUSTO L1 (HUBER + XGBOOST + HISTGB) + AUDITORÍA Y TELEGRAM
+# 4. VALIDACIÓN: CADA CRECIDA SE PRONOSTICA SIN HABERLA VISTO
 # ==============================================================================
-def grupo_horizonte(h: int) -> str:
-    return "corto_1_3d" if h <= 3 else ("medio_4_8d" if h <= 8 else "largo_9_15d")
+def clasificar_regimen(nivel, cambio_3d):
+    """Situación del río al emitir: el error típico es muy distinto si sube, baja o está en niveles normales."""
+    return np.select(
+        [np.asarray(nivel) < UMBRAL_ALERTA, np.asarray(cambio_3d) < -0.03, np.asarray(cambio_3d) > 0.03],
+        ["normal", "alto_baja", "alto_sube"], default="alto_estable",
+    )
 
 
-def calcular_pesos_muestra(idx_fechas: pd.DatetimeIndex, serie_conc: pd.Series) -> np.ndarray:
-    n = len(idx_fechas)
-    pesos_tiempo = np.exp(np.linspace(-0.85, 0.0, n))
-    niveles = serie_conc.reindex(idx_fechas).fillna(0.0).values
-    pesos_nivel = 1.0 + 0.65 * (niveles >= UMBRAL_ALERTA) + 0.60 * (niveles >= 7.00)
-    w = pesos_tiempo * pesos_nivel
-    return w / np.mean(w)
+def validar_horizonte(niveles: pd.DataFrame, clima: pd.DataFrame, h: int) -> pd.DataFrame:
+    X, y = construir_variables(niveles, clima, h)
+    conc, idx, partes = niveles["concepcion"], filas_entrenables(X, y), []
+    margen = pd.Timedelta(days=h + 15)
+    for desde, hasta in CRECIDAS_VALIDACION:
+        prueba = idx[(idx >= desde) & (idx <= hasta)]
+        if len(prueba) < 20:
+            continue
+        entrena = idx[(idx < prueba[0] - margen) | (idx > prueba[-1] + margen)]
+        P = MezclaRio(hilos=1).ajustar(X.loc[entrena], y[entrena], calcular_pesos_muestra(entrena, conc)).predecir(X.loc[prueba])
+        partes.append(P.assign(real=y[prueba], nivel=conc[prueba], cambio_3d=conc.diff(3)[prueba], crecida=desde[:4]))
+    V = pd.concat(partes)
+    return V.assign(h=h, regimen=clasificar_regimen(V["nivel"], V["cambio_3d"]))
 
 
-def _ajustar_pipeline(pipe, step_name: str, X_tr, y_tr, w_tr=None):
-    pipe.fit(X_tr, y_tr, **{f"{step_name}__sample_weight": w_tr}) if w_tr is not None else pipe.fit(X_tr, y_tr)
-    return pipe
-
-
-def _evaluar_cv_modelo(builder_fn, step_name: str, X_tr, y_tr, w_all, tscv):
-    preds, trues = [], []
-    for idx_t, idx_v in tscv.split(X_tr):
-        pipe = builder_fn()
-        _ajustar_pipeline(pipe, step_name, X_tr.iloc[idx_t], y_tr.iloc[idx_t], w_all[idx_t])
-        preds.append(pipe.predict(X_tr.iloc[idx_v]))
-        trues.append(y_tr.iloc[idx_v].values)
-    oof_p, oof_y = np.concatenate(preds), np.concatenate(trues)
-    return float(mean_absolute_error(oof_y, oof_p)), oof_p, oof_y
-
-
-def _calcular_mae_crecida(oof_y: np.ndarray, oof_p: np.ndarray, oof_niveles: np.ndarray):
-    for umbral in (UMBRAL_CRITICO, UMBRAL_ALERTA):
-        mask = oof_niveles >= umbral
-        if int(mask.sum()) >= 10:
-            return round(float(mean_absolute_error(oof_y[mask], oof_p[mask]) * 100), 1)
-    return None
-
-
-def optimizar_hiperparametros_mae(df: pd.DataFrame, df_clima: pd.DataFrame) -> dict:
-    log.info("Calibrando ensamble L1 (Huber + XGBoost L1 + HistGB L1)...")
-    horizontes_rep = {"corto_1_3d": 2, "medio_4_8d": 6, "largo_9_15d": 12}
-    config_optima = {}
-
-    for grupo, h_rep in horizontes_rep.items():
-        X, y_delta = construir_matriz_features(df, df_clima, horizonte=h_rep, solo_deltas=False)
-        validos = y_delta.notna()
-        X_tr, y_tr = X.loc[validos], y_delta.loc[validos]
-        w_all = calcular_pesos_muestra(X_tr.index, df["concepcion"])
-        tscv = TimeSeriesSplit(n_splits=min(4, max(2, len(X_tr) // 60)))
-        oof_niveles = np.concatenate([df["concepcion"].reindex(X_tr.iloc[idx_v].index).values for _, idx_v in tscv.split(X_tr)])
-
-        espacio_huber = list(ParameterSampler({"alpha": [1.0, 5.0, 15.0, 40.0, 100.0], "epsilon": [1.15, 1.35, 1.50]}, n_iter=8, random_state=42))
-        mejor_huber, mae_huber, oof_huber, oof_y = espacio_huber[0], 999.0, None, None
-        for p in espacio_huber:
-            mae_c, op, oy = _evaluar_cv_modelo(
-                lambda params=p: make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), HuberRegressor(max_iter=600, **params)),
-                "huberregressor", X_tr, y_tr, w_all, tscv,
-            )
-            if mae_c < mae_huber:
-                mae_huber, mejor_huber, oof_huber, oof_y = mae_c, p, op, oy
-
-        espacio_hgb = list(ParameterSampler({
-            "max_iter": [180, 260, 380], "learning_rate": [0.02, 0.03, 0.05],
-            "max_depth": [2, 3, 4], "min_samples_leaf": [12, 20, 35], "l2_regularization": [0.5, 2.0, 6.0],
-        }, n_iter=8, random_state=42))
-        mejor_hgb, mae_hgb, oof_hgb = espacio_hgb[0], 999.0, None
-        for p in espacio_hgb:
-            mae_c, op, _ = _evaluar_cv_modelo(
-                lambda params=p: make_pipeline(SimpleImputer(strategy="median"), HistGradientBoostingRegressor(loss="absolute_error", random_state=42, **params)),
-                "histgradientboostingregressor", X_tr, y_tr, w_all, tscv,
-            )
-            if mae_c < mae_hgb:
-                mae_hgb, mejor_hgb, oof_hgb = mae_c, p, op
-
-        mejor_xgb, mae_xgb, oof_xgb = {}, None, None
-        if TIENE_XGBOOST:
-            espacio_xgb = list(ParameterSampler({
-                "n_estimators": [180, 280, 420], "learning_rate": [0.018, 0.028, 0.045],
-                "max_depth": [2, 3, 4, 5], "min_child_weight": [3, 6, 12, 20],
-                "subsample": [0.75, 0.85, 1.0], "colsample_bytree": [0.6, 0.8, 1.0],
-                "reg_alpha": [0.0, 0.5, 2.0, 5.0], "reg_lambda": [1.0, 3.0, 8.0],
-            }, n_iter=14, random_state=42))
-            mae_xgb = 999.0
-            for p in espacio_xgb:
-                mae_c, op, _ = _evaluar_cv_modelo(
-                    lambda params=p: make_pipeline(SimpleImputer(strategy="median"), XGBRegressor(objective="reg:absoluteerror", eval_metric="mae", tree_method="hist", random_state=42, n_jobs=1, **params)),
-                    "xgbregressor", X_tr, y_tr, w_all, tscv,
-                )
-                if mae_c < mae_xgb:
-                    mae_xgb, mejor_xgb, oof_xgb = mae_c, p, op
-
-        mejor_pesos = (0.2, 0.5, 0.3) if TIENE_XGBOOST else (0.3, 0.0, 0.7)
-        mejor_mae_ens, mejor_oof_ens = 999.0, oof_hgb
-        if TIENE_XGBOOST and oof_xgb is not None:
-            for a in range(0, 21):
-                for b in range(0, 21 - a):
-                    wh, wx, wg = a / 20.0, b / 20.0, (20 - a - b) / 20.0
-                    ens = wh * oof_huber + wx * oof_xgb + wg * oof_hgb
-                    mae_cand = float(mean_absolute_error(oof_y, ens))
-                    if mae_cand < mejor_mae_ens:
-                        mejor_mae_ens, mejor_pesos, mejor_oof_ens = mae_cand, (round(wh, 2), round(wx, 2), round(wg, 2)), ens
-        else:
-            for a in range(0, 21):
-                wh, wg = a / 20.0, (20 - a) / 20.0
-                ens = wh * oof_huber + wg * oof_hgb
-                mae_cand = float(mean_absolute_error(oof_y, ens))
-                if mae_cand < mejor_mae_ens:
-                    mejor_mae_ens, mejor_pesos, mejor_oof_ens = mae_cand, (round(wh, 2), 0.0, round(wg, 2)), ens
-
-        config_optima[grupo] = {
-            "esquema": "v5_l1_tri",
-            "huber_alpha": float(mejor_huber["alpha"]),
-            "huber_epsilon": float(mejor_huber["epsilon"]),
-            "gb_params": {k: (int(v) if isinstance(v, (int, np.integer)) else float(v)) for k, v in mejor_xgb.items()},
-            "hgb_params": {k: (int(v) if isinstance(v, (int, np.integer)) else float(v)) for k, v in mejor_hgb.items()},
-            "peso_huber": mejor_pesos[0], "peso_xgb": mejor_pesos[1], "peso_hgb": mejor_pesos[2],
-            "cv_mae_huber_cm": round(mae_huber * 100, 2),
-            "cv_mae_xgb_cm": round(mae_xgb * 100, 2) if mae_xgb is not None else None,
-            "cv_mae_hgb_cm": round(mae_hgb * 100, 2),
-            "cv_mae_ensamble_cm": round(mejor_mae_ens * 100, 2),
-            "cv_mae_crecida_cm": _calcular_mae_crecida(oof_y, mejor_oof_ens, oof_niveles),
+def resumir_validacion(V: pd.DataFrame) -> dict:
+    """Errores en cm por plazo y régimen. p10/p90 son los desvíos reales (medido - pronosticado) que arman el rango probable."""
+    def medir(g):
+        e = (g["real"] - g["mezcla"]) * 100
+        cm = lambda v: round(float(v), 1)
+        return {
+            "casos": int(len(g)), "mae": cm(e.abs().mean()), "rmse": cm(np.sqrt((e ** 2).mean())), "sesgo": cm(-e.mean()),
+            "p10": cm(e.quantile(0.10)), "p90": cm(e.quantile(0.90)), "mae_sin_cambio": cm(g["real"].abs().mean() * 100),
+            **{f"mae_{m}": cm((g["real"] - g[m]).abs().mean() * 100) for m in ("lineal", "hgb", "xgb")},
         }
-        xgb_log = f"{mae_xgb * 100:.2f}" if mae_xgb is not None else "N/D"
-        log.info(f"  [{grupo}] MAE CV -> Huber: {mae_huber*100:.2f} | XGB: {xgb_log} | HistGB: {mae_hgb*100:.2f} | Ensamble {mejor_pesos}: {mejor_mae_ens*100:.2f} cm")
-
-    ARCHIVO_HIPERPARAMS.write_text(json.dumps(config_optima, indent=2, ensure_ascii=False), encoding="utf-8")
-    return config_optima
-
-
-def cargar_o_calibrar_hiperparametros(df, df_clima, forzar_tuning=False) -> dict:
-    if ARCHIVO_HIPERPARAMS.exists() and not forzar_tuning:
-        cfg = json.loads(ARCHIVO_HIPERPARAMS.read_text(encoding="utf-8"))
-        if cfg and all(v.get("esquema") == "v5_l1_tri" for v in cfg.values()):
-            return cfg
-    return optimizar_hiperparametros_mae(df, df_clima)
+    plazos = {}
+    for h, g in V.groupby("h"):
+        plazos[str(h)] = {"todos": medir(g), "alto": medir(g[g["regimen"] != "normal"]), **{r: medir(x) for r, x in g.groupby("regimen")}}
+    return {"esquema": ESQUEMA_VALIDACION, "generado": obtener_hora_paraguay().strftime("%d/%m/%Y"),
+            "crecidas": sorted(V["crecida"].unique().tolist()), "plazos": plazos}
 
 
-def construir_modelos_desde_config(n_muestras: int, cfg_grupo: dict):
-    h_alpha = float(cfg_grupo.get("huber_alpha", cfg_grupo.get("ridge_alpha", 15.0)))
-    h_eps = float(cfg_grupo.get("huber_epsilon", 1.35))
-    build_huber = lambda: make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), HuberRegressor(alpha=h_alpha, epsilon=h_eps, max_iter=600))
-    if n_muestras < 220:
-        return build_huber, None, None, (1.0, 0.0, 0.0), "Huber Robusto (Deltas)"
-    hgb_params = cfg_grupo.get("hgb_params", {"max_iter": 250, "learning_rate": 0.03, "max_depth": 3})
-    build_hgb = lambda: make_pipeline(SimpleImputer(strategy="median"), HistGradientBoostingRegressor(loss="absolute_error", random_state=42, **hgb_params))
-    if TIENE_XGBOOST:
-        xgb_params = cfg_grupo.get("gb_params", {})
-        build_xgb = lambda: make_pipeline(SimpleImputer(strategy="median"), XGBRegressor(objective="reg:absoluteerror", eval_metric="mae", tree_method="hist", random_state=42, n_jobs=1, **xgb_params))
-        wh, wx, wg = float(cfg_grupo.get("peso_huber", 0.20)), float(cfg_grupo.get("peso_xgb", 0.50)), float(cfg_grupo.get("peso_hgb", 0.30))
-        s = max(1e-9, wh + wx + wg)
-        return build_huber, build_xgb, build_hgb, (wh / s, wx / s, wg / s), f"Ensamble L1 ({wh/s:.0%} Huber + {wx/s:.0%} XGB + {wg/s:.0%} HistGB)"
-    wh, wg = float(cfg_grupo.get("peso_huber", 0.30)), float(cfg_grupo.get("peso_hgb", 0.70))
-    s = max(1e-9, wh + wg)
-    return build_huber, None, build_hgb, (wh / s, 0.0, wg / s), f"Ensamble L1 ({wh/s:.0%} Huber + {wg/s:.0%} HistGB)"
+def cargar_o_validar(niveles, clima, forzar=False, max_dias: int = 15) -> dict:
+    if ARCHIVO_VALIDACION.exists() and not forzar:
+        val = json.loads(ARCHIVO_VALIDACION.read_text(encoding="utf-8"))
+        if val.get("esquema") == ESQUEMA_VALIDACION:
+            return val
+    log.info("Validando el modelo sobre las crecidas históricas (tarda varios minutos)...")
+    partes = Parallel(n_jobs=-1)(delayed(validar_horizonte)(niveles, clima, h) for h in range(1, max_dias + 1))
+    val = resumir_validacion(pd.concat(partes))
+    ARCHIVO_VALIDACION.write_text(json.dumps(val, indent=1, ensure_ascii=False), encoding="utf-8")
+    return val
 
 
-def estimar_bandas_cuantilicas(X_train, y_train, x_hoy, delta_central, rmse, regimen_extremo=False):
-    factor_ext = 1.20 if regimen_extremo else 1.0
-    try:
-        if len(X_train) >= 90:
-            q_low = make_pipeline(SimpleImputer(strategy="median"), GradientBoostingRegressor(loss="quantile", alpha=0.10, n_estimators=120, max_depth=2, learning_rate=0.04, random_state=42))
-            q_high = make_pipeline(SimpleImputer(strategy="median"), GradientBoostingRegressor(loss="quantile", alpha=0.90, n_estimators=120, max_depth=2, learning_rate=0.04, random_state=42))
-        else:
-            q_low = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), QuantileRegressor(quantile=0.10, alpha=0.05))
-            q_high = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), QuantileRegressor(quantile=0.90, alpha=0.05))
-        q_low.fit(X_train, y_train)
-        q_high.fit(X_train, y_train)
-        return min(float(q_low.predict(x_hoy)[0]), delta_central - 0.65 * rmse), max(float(q_high.predict(x_hoy)[0]), delta_central + 0.65 * rmse * factor_ext)
-    except Exception:
-        return delta_central - 1.15 * rmse, delta_central + 1.15 * rmse * factor_ext
-
-
-def _predecir_submodelo_deltas_puros(df, df_clima, h, ultima_fecha):
-    Xd, yd = construir_matriz_features(df, df_clima, horizonte=h, solo_deltas=True)
-    validos = yd.notna()
-    Xd_tr, yd_tr = Xd.loc[validos], yd.loc[validos]
-    if len(Xd_tr) < 80:
-        return None
-    w_tr = calcular_pesos_muestra(Xd_tr.index, df["concepcion"])
-    xd_hoy = Xd.loc[[ultima_fecha]]
-    m_h = _ajustar_pipeline(make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), HuberRegressor(alpha=15.0, epsilon=1.30, max_iter=600)), "huberregressor", Xd_tr, yd_tr, w_tr)
-    m_g = _ajustar_pipeline(make_pipeline(SimpleImputer(strategy="median"), HistGradientBoostingRegressor(loss="absolute_error", max_depth=3, learning_rate=0.03, max_iter=200, random_state=42)), "histgradientboostingregressor", Xd_tr, yd_tr, w_tr)
-    return float(0.55 * m_h.predict(xd_hoy)[0] + 0.45 * m_g.predict(xd_hoy)[0])
-
-
-def entrenar_y_predecir(df: pd.DataFrame, df_clima: pd.DataFrame, config_hp: dict, max_dias: int = 15) -> pd.DataFrame:
-    if len(df) < 25:
-        raise RuntimeError(f"Solo hay {len(df)} días; se requieren al menos 25 días.")
-    ultima_fecha = df.index.max()
-    nivel_actual = float(df.loc[ultima_fecha, "concepcion"])
-    regimen_extremo = bool(nivel_actual >= max(8.30, float(df["concepcion"].dropna().quantile(0.98))))
-    filas_proj = []
+# ==============================================================================
+# 5. PRONÓSTICO
+# ==============================================================================
+def entrenar_y_predecir(niveles: pd.DataFrame, clima: pd.DataFrame, validacion: dict, max_dias: int = 15) -> pd.DataFrame:
+    conc = niveles["concepcion"]
+    hoy = conc.last_valid_index()
+    nivel_actual = float(conc[hoy])
+    regimen = str(clasificar_regimen(nivel_actual, nivel_actual - conc.get(hoy - pd.Timedelta(days=3), np.nan)))
+    filas, importancia = [], {}
 
     for h in range(1, max_dias + 1):
-        X, y_delta = construir_matriz_features(df, df_clima, horizonte=h, solo_deltas=False)
-        validos = y_delta.notna()
-        X_train, y_train = X.loc[validos], y_delta.loc[validos]
-        w_all = calcular_pesos_muestra(X_train.index, df["concepcion"])
-        b_huber, b_xgb, b_hgb, (wh, wx, wg), nombre_modelo = construir_modelos_desde_config(len(X_train), config_hp.get(grupo_horizonte(h), {}))
-        tscv = TimeSeriesSplit(n_splits=min(5, max(2, len(X_train) // 40)))
-        oof_preds, oof_trues, oof_niveles, errores_persist = [], [], [], []
-        for idx_tr, idx_va in tscv.split(X_train):
-            X_tr, y_tr, w_tr, X_va, y_va = X_train.iloc[idx_tr], y_train.iloc[idx_tr], w_all[idx_tr], X_train.iloc[idx_va], y_train.iloc[idx_va]
-            pred_va = wh * _ajustar_pipeline(b_huber(), "huberregressor", X_tr, y_tr, w_tr).predict(X_va)
-            if b_xgb is not None and wx > 0:
-                pred_va = pred_va + wx * _ajustar_pipeline(b_xgb(), "xgbregressor", X_tr, y_tr, w_tr).predict(X_va)
-            if b_hgb is not None and wg > 0:
-                pred_va = pred_va + wg * _ajustar_pipeline(b_hgb(), "histgradientboostingregressor", X_tr, y_tr, w_tr).predict(X_va)
-            oof_preds.append(pred_va)
-            oof_trues.append(y_va.values)
-            oof_niveles.append(df["concepcion"].reindex(X_va.index).values)
-            errores_persist.append(mean_absolute_error(y_va, np.zeros_like(y_va)))
-
-        oof_p, oof_y, oof_niv = np.concatenate(oof_preds), np.concatenate(oof_trues), np.concatenate(oof_niveles)
-        rmse, mae = float(np.sqrt(mean_squared_error(oof_y, oof_p))), float(mean_absolute_error(oof_y, oof_p))
-        mae_persist = float(np.mean(errores_persist))
-        skill_pct = max(-100.0, (1.0 - (mae / mae_persist)) * 100.0) if mae_persist > 0 else 0.0
-
-        x_hoy = X.loc[[ultima_fecha]]
-        delta_pred = wh * float(_ajustar_pipeline(b_huber(), "huberregressor", X_train, y_train, w_all).predict(x_hoy)[0])
-        if b_xgb is not None and wx > 0:
-            delta_pred += wx * float(_ajustar_pipeline(b_xgb(), "xgbregressor", X_train, y_train, w_all).predict(x_hoy)[0])
-        if b_hgb is not None and wg > 0:
-            delta_pred += wg * float(_ajustar_pipeline(b_hgb(), "histgradientboostingregressor", X_train, y_train, w_all).predict(x_hoy)[0])
-
-        etiqueta_final = nombre_modelo
-        if regimen_extremo:
-            delta_ext = _predecir_submodelo_deltas_puros(df, df_clima, h, ultima_fecha)
-            if delta_ext is not None:
-                delta_pred = 0.65 * delta_pred + 0.35 * delta_ext
-                etiqueta_final = f"{nombre_modelo} + Deltas Puros"
-
-        delta_p10, delta_p90 = estimar_bandas_cuantilicas(X_train, y_train, x_hoy, delta_pred, rmse, regimen_extremo)
-        filas_proj.append({
-            "fecha_emision": ultima_fecha.date(), "fecha_objetivo": (ultima_fecha + pd.Timedelta(days=h)).date(), "horizonte_dias": h,
-            "nivel_actual_m": round(nivel_actual, 2), "delta_estimado_m": round(delta_pred, 3), "nivel_estimado_m": round(nivel_actual + delta_pred, 2),
-            "escenario_conservador_p10_m": round(nivel_actual + delta_p10, 2), "escenario_critico_p90_m": round(nivel_actual + delta_p90, 2),
-            "rmse_cm": round(rmse * 100, 1), "mae_cm": round(mae * 100, 1), "mae_crecida_cm": _calcular_mae_crecida(oof_y, oof_p, oof_niv),
-            "sesgo_cm": round(float(np.mean(oof_p - oof_y)) * 100, 1), "mae_persistencia_cm": round(mae_persist * 100, 1),
-            "skill_score_pct": round(skill_pct, 1), "regimen_extremo": regimen_extremo, "modelo_usado": etiqueta_final, "dias_entrenamiento": len(df),
+        X, y = construir_variables(niveles, clima, h)
+        idx = filas_entrenables(X, y)
+        if len(idx) < 220:
+            raise RuntimeError(f"Solo hay {len(idx)} días para entrenar; se requieren al menos 220.")
+        modelo = MezclaRio().ajustar(X.loc[idx], y[idx], calcular_pesos_muestra(idx, conc))
+        p = modelo.predecir(X.loc[[hoy]]).iloc[0]
+        delta = float(p["mezcla"])
+        v = validacion["plazos"][str(h)]
+        e = v.get(regimen, v["alto"])
+        # Rango probable: error histórico en esta misma situación, ampliado si los tres modelos no coinciden.
+        bajo = min(delta + e["p10"] / 100, p.min())
+        alto = max(delta + e["p90"] / 100, p.max())
+        filas.append({
+            "fecha_emision": hoy.date(), "fecha_objetivo": (hoy + pd.Timedelta(days=h)).date(), "horizonte_dias": h,
+            "nivel_actual_m": round(nivel_actual, 2), "delta_estimado_m": round(delta, 3), "nivel_estimado_m": round(nivel_actual + delta, 2),
+            "escenario_conservador_p10_m": round(nivel_actual + bajo, 2), "escenario_critico_p90_m": round(nivel_actual + alto, 2),
+            "rmse_cm": e["rmse"], "mae_cm": e["mae"], "mae_crecida_cm": v["alto"]["mae"], "sesgo_cm": e["sesgo"],
+            "mae_persistencia_cm": e["mae_sin_cambio"], "skill_score_pct": round((1 - e["mae"] / max(e["mae_sin_cambio"], 0.1)) * 100, 1),
+            "regimen_extremo": nivel_actual >= 8.30, "modelo_usado": NOMBRE_MODELO, "dias_entrenamiento": len(idx),
         })
+        if h in HORIZONTES_IMPORTANCIA:
+            try:
+                importancia[HORIZONTES_IMPORTANCIA[h]] = medir_importancia(modelo, X.loc[idx], conc, h)
+            except Exception:
+                # Es informativo: un fallo aquí no debe impedir publicar datos y proyecciones.
+                log.exception("No se pudo calcular la importancia de variables a %d días.", h)
 
-    df_proj = pd.DataFrame(filas_proj)
+    df_proj = pd.DataFrame(filas)
     df_proj.to_csv(ARCHIVO_PROYECCION, index=False)
-    hist_p = pd.concat([pd.read_csv(ARCHIVO_HIST_PROJ), df_proj], ignore_index=True).drop_duplicates(subset=["fecha_emision", "fecha_objetivo"], keep="last") if ARCHIVO_HIST_PROJ.exists() else df_proj.copy()
-    hist_p.to_csv(ARCHIVO_HIST_PROJ, index=False)
+    previo = [pd.read_csv(ARCHIVO_HIST_PROJ)] if ARCHIVO_HIST_PROJ.exists() else []
+    hist_p = pd.concat([*previo, df_proj.astype({"fecha_emision": str, "fecha_objetivo": str})], ignore_index=True)
+    # Se incluye el modelo en la clave para conservar lo que pronosticó cada versión el mismo día.
+    hist_p.drop_duplicates(subset=["fecha_emision", "fecha_objetivo", "modelo_usado"], keep="last").to_csv(ARCHIVO_HIST_PROJ, index=False)
+    if importancia:
+        ARCHIVO_IMPORTANCIA.write_text(json.dumps(importancia, indent=2, ensure_ascii=False), encoding="utf-8")
     return df_proj
+
+
+def _agrupar_categoria_variable(nombre: str) -> str:
+    n = nombre.lower()
+    if any(k in n for k in ("vallemi", "isla_margarita", "fuerte_olimpo", "bahia_negra")):
+        return "Onda del Norte (Cuenca Alta)"
+    if any(k in n for k in ("lluvia", "api_saturacion")):
+        return "Lluvia y saturación"
+    if any(k in n for k in ("rosario", "asuncion")):
+        return "Remanso / Aguas Abajo"
+    if n in ("sin_anio", "cos_anio"):
+        return "Época del año"
+    return "Río en Concepción"
+
+
+def medir_importancia(modelo: MezclaRio, X: pd.DataFrame, conc: pd.Series, h: int) -> dict:
+    """Cuánto cambia el pronóstico de la mezcla al desordenar cada variable, en días con el río alto."""
+    M = X[conc.reindex(X.index) >= UMBRAL_ALERTA]
+    M = M.sample(min(600, len(M)), random_state=1)
+    base, orden = modelo.predecir(M)["mezcla"], np.random.default_rng(1).permutation(len(M))
+    efecto = pd.Series({c: (modelo.predecir(M.assign(**{c: M[c].values[orden]}))["mezcla"] - base).abs().mean() for c in M})
+    pct = efecto / efecto.sum() * 100
+    top = pct.sort_values(ascending=False).head(10)
+    return {
+        "horizonte_rep": h,
+        "top_variables": [{"variable": c, "categoria": _agrupar_categoria_variable(c), "peso_pct": round(float(v), 1)} for c, v in top.items()],
+        "por_categoria": {k: round(float(v), 1) for k, v in pct.groupby(pct.index.map(_agrupar_categoria_variable)).sum().sort_values(ascending=False).items()},
+    }
 
 
 def clasificar_estado_visual(nivel: float):
@@ -1007,75 +849,6 @@ def clasificar_estado_visual(nivel: float):
         return "NIVEL DE ALERTA", "#ca8a04", "#fefce8", "#fef08a"
     return "NIVEL NORMAL", "#059669", "#ecfdf5", "#a7f3d0"
 
-def _agrupar_categoria_variable(nombre: str) -> str:
-    n = nombre.lower()
-    if any(k in n for k in ("vallemi", "isla_margarita", "puerto_murtinho", "fuerte_olimpo", "bahia_negra", "ladario")):
-        return "Onda del Norte (Cuenca Alta)"
-    if any(k in n for k in ("lluvia", "api_saturacion", "humedad_suelo", "et0", "balance_hidrico")):
-        return "Lluvia Local y Saturación"
-    if any(k in n for k in ("rosario", "asuncion", "paso_de_patria")):
-        return "Remanso / Aguas Abajo"
-    if any(k in n for k in ("oni", "sin_anio", "cos_anio")):
-        return "Estacionalidad / ENSO"
-    return "Dinámica Local y Muro"
-
-
-def guardar_importancia_variables(df: pd.DataFrame, df_clima: pd.DataFrame, config_hp: dict):
-    """Calcula la importancia relativa de variables para h=2, h=6 y h=12 sin requerir SHAP."""
-    resumen = {}
-    for grupo, h_rep in {"corto_1_3d": 2, "medio_4_8d": 6, "largo_9_15d": 12}.items():
-        X, y_delta = construir_matriz_features(df, df_clima, horizonte=h_rep, solo_deltas=False)
-        validos = y_delta.notna()
-        X_tr, y_tr = X.loc[validos], y_delta.loc[validos]
-        if len(X_tr) < 40:
-            continue
-        w_all = calcular_pesos_muestra(X_tr.index, df["concepcion"])
-        _, b_xgb, b_hgb, _, _ = construir_modelos_desde_config(len(X_tr), config_hp.get(grupo, {}))
-
-        imp, nombres = None, None
-        if b_xgb is not None:
-            pipe_x = _ajustar_pipeline(b_xgb(), "xgbregressor", X_tr, y_tr, w_all)
-            imp = pipe_x.named_steps["xgbregressor"].feature_importances_
-            # SimpleImputer descarta columnas 100% vacías: se usan los nombres que realmente recibió el modelo.
-            nombres = pipe_x.named_steps["simpleimputer"].get_feature_names_out()
-        elif b_hgb is not None:
-            from sklearn.inspection import permutation_importance
-            pipe_g = _ajustar_pipeline(b_hgb(), "histgradientboostingregressor", X_tr, y_tr, w_all)
-            perm = permutation_importance(
-                pipe_g, X_tr.tail(180), y_tr.tail(180),
-                n_repeats=3, random_state=42, scoring="neg_mean_absolute_error",
-            )
-            imp = np.maximum(0.0, perm.importances_mean)
-            nombres = X_tr.columns
-
-        if imp is None or np.sum(imp) <= 0:
-            continue
-
-        imp_pct = (imp / np.sum(imp)) * 100.0
-        df_imp = pd.DataFrame({"variable": nombres, "peso_pct": imp_pct})
-        df_imp["categoria"] = df_imp["variable"].apply(_agrupar_categoria_variable)
-
-        top_vars = (
-            df_imp.sort_values("peso_pct", ascending=False)
-            .head(10)[["variable", "categoria", "peso_pct"]]
-            .assign(peso_pct=lambda d: d["peso_pct"].round(1))
-            .to_dict(orient="records")
-        )
-        por_cat = (
-            df_imp.groupby("categoria")["peso_pct"].sum()
-            .sort_values(ascending=False)
-            .round(1)
-            .to_dict()
-        )
-        resumen[grupo] = {
-            "horizonte_rep": h_rep,
-            "top_variables": top_vars,
-            "por_categoria": por_cat,
-        }
-
-    if resumen:
-        ARCHIVO_IMPORTANCIA.write_text(json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
-        log.info("Importancia de variables guardada en importancia_variables.json.")
 
 def ejecutar_auditoria(df_hist: pd.DataFrame):
     if not ARCHIVO_HIST_PROJ.exists():
@@ -1101,7 +874,7 @@ def enviar_alerta_telegram(df_hist: pd.DataFrame, df_proj: pd.DataFrame):
     msg = (
         f"🌊 *Río Paraguay — Concepción ({s.index[-1].strftime('%d/%m/%Y')})*\n"
         f"• *Nivel hoy:* {n_hoy:.2f} m ({v_hoy:+.0f} cm)\n"
-        f"• *En 3 días:* {p3:.2f} m | *7 días:* {p7:.2f} m | *15 días:* {p15:.2f} m"
+        f"• *En 3 días:* {p3:.2f} m | *7 días:* {p7:.2f} m | *15 días:* {p15:.2f} m (tendencia incierta)"
     )
     try:
         requests.post(
@@ -1122,20 +895,17 @@ def actualizar_cache_noticias_seguro():
         log.info(f"Caché de noticias omitido ({e}).")
 
 
-def main(paginas_iniciales: int = PAGINAS_BACKFILL_INICIAL, forzar_tuning: bool = False):
+def main(paginas_iniciales: int = PAGINAS_BACKFILL_INICIAL, revalidar: bool = False):
     parser = argparse.ArgumentParser(description="Motor Predictivo Río Concepción")
     parser.add_argument("--paginas", type=int, default=paginas_iniciales)
-    parser.add_argument("--tune", action="store_true", help="Recalibra hiperparámetros para minimizar MAE")
+    parser.add_argument("--validar", action="store_true", help="Vuelve a medir el error del modelo sobre las crecidas históricas (varios minutos)")
     args, _ = parser.parse_known_args()
 
     df_hist, df_clima, _ = sincronizar_base_datos(paginas_backfill=args.paginas)
-    config_hp = cargar_o_calibrar_hiperparametros(df_hist, df_clima, forzar_tuning=(forzar_tuning or args.tune))
-    df_proj = entrenar_y_predecir(df_hist, df_clima, config_hp, max_dias=15)
-    try:
-        guardar_importancia_variables(df_hist, df_clima, config_hp)
-    except Exception:
-        # Es informativo: un fallo aquí no debe impedir publicar datos y proyecciones.
-        log.exception("No se pudo calcular la importancia de variables; se continúa sin ella.")
+    niveles, clima = unir_historial_largo(df_hist, df_clima)
+    validacion = cargar_o_validar(niveles, clima, forzar=(revalidar or args.validar))
+    df_proj = entrenar_y_predecir(niveles, clima, validacion, max_dias=15)
+    log.info(f"Pronóstico emitido con {df_proj['dias_entrenamiento'].iloc[0]} días de entrenamiento.")
     ejecutar_auditoria(df_hist)
     actualizar_cache_noticias_seguro()
     enviar_alerta_telegram(df_hist, df_proj)
