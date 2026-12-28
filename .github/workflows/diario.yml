@@ -2,9 +2,24 @@ name: Actualización Diaria Río Concepción
 
 on:
   schedule:
-    - cron: "30 13 * * *"  # 10:30 AM hora de Paraguay (luego del parte DMH)
-    - cron: "0 18 * * *"   # 15:00 PM respaldo
-  workflow_dispatch:       # Permite ejecutarlo manualmente desde GitHub
+    # GitHub suele arrancar con varias horas de atraso, por eso hay varios intentos.
+    # Si no hay parte nuevo y el pronóstico es reciente, la corrida termina enseguida.
+    # Horas en UTC (Paraguay = UTC-3).
+    - cron: "17 9 * * *"
+    - cron: "47 11 * * *"
+    - cron: "23 13 * * *"
+    - cron: "41 15 * * *"
+    - cron: "13 18 * * *"
+    - cron: "23 21 * * *"
+  workflow_dispatch:       # Permite ejecutarlo manualmente desde GitHub (corre siempre completo)
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: actualizacion-diaria
+  cancel-in-progress: false
 
 jobs:
   actualizar:
@@ -12,25 +27,56 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
       - name: Ejecutar modelo y actualizar proyecciones
+        timeout-minutes: 45
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python rio_concepcion_ml.py
+          MODO: ${{ github.event_name == 'schedule' && '--si-hay-novedades' || '' }}
+        run: python rio_concepcion_ml.py $MODO
 
       - name: Guardar datos actualizados en GitHub
         run: |
           git config user.name "HydroBot"
           git config user.email "bot@users.noreply.github.com"
           git add datos_rio_concepcion/
-          git diff --staged --quiet || git commit -m "Actualización diaria $(date +%F)"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "Actualización diaria $(TZ=America/Asuncion date +%F)"
+            git pull --rebase -X theirs origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Avisar por Telegram si algo falló
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          ENLACE: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::warning::Telegram no está configurado: no se pudo avisar de la falla."
+            exit 0
+          fi
+          # Un solo aviso por día: se omite si hoy ya falló otra corrida.
+          previas=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow diario.yml --status failure --created ">=$(date -u +%F)" --json databaseId --jq length || echo 0)
+          if [ "${previas:-0}" -gt 0 ]; then
+            echo "Hoy ya se avisó."
+            exit 0
+          fi
+          curl -sS -o /dev/null --fail --max-time 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Monitor Río Concepción: falló la actualización automática y los datos pueden estar viejos. Detalle: ${ENLACE}" \
+            || echo "::warning::Telegram rechazó el aviso de falla."

@@ -1,13 +1,13 @@
 {
- "fecha": "2026-12-27",
- "nivel_m": 9.62,
+ "fecha": "2026-12-28",
+ "nivel_m": 9.54,
  "aplica": true,
  "escenarios": 31,
  "riesgos": {
   "20cm_7d": {
    "cm": 20,
    "dias": 7,
-   "probabilidad": 0.006,
+   "probabilidad": 0.007,
    "nivel": "Bajo",
    "repuntes": 33,
    "detectados": 23,
@@ -17,7 +17,7 @@
   "20cm_15d": {
    "cm": 20,
    "dias": 15,
-   "probabilidad": 0.013,
+   "probabilidad": 0.016,
    "nivel": "Bajo",
    "repuntes": 74,
    "detectados": 61,
@@ -38,24 +38,24 @@
  "segun_lluvia": [
   {
    "dias": 3,
-   "poca_m": 9.3,
-   "mucha_m": 9.32
+   "poca_m": 9.21,
+   "mucha_m": 9.23
   },
   {
    "dias": 7,
-   "poca_m": 8.82,
-   "mucha_m": 9.02
+   "poca_m": 8.76,
+   "mucha_m": 8.98
   },
   {
    "dias": 15,
-   "poca_m": 8.22,
-   "mucha_m": 8.61
+   "poca_m": 8.17,
+   "mucha_m": 8.45
   }
  ],
  "lluvia_10d_mm": {
-  "p10": 11.0,
-  "p50": 28.0,
-  "p90": 71.0,
+  "p10": 10.0,
+  "p50": 34.0,
+  "p90": 67.0,
   "prob_100": 0.0
  },
  "senales": [
@@ -67,12 +67,12 @@
   {
    "nombre": "Vallemí vuelve a subir",
    "activa": false,
-   "detalle": "Cambió -5 y -24 cm en los últimos dos días"
+   "detalle": "Cambió -24 y -10 cm en los últimos dos días"
   },
   {
    "nombre": "Concepción deja de bajar sin lluvia",
    "activa": false,
-   "detalle": "Cambió -7 cm desde el parte anterior, con 15 mm en 3 días"
+   "detalle": "Cambió -8 cm desde el parte anterior, con 19 mm en 3 días"
   }
  ]
 }

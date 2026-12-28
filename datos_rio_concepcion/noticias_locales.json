@@ -1,11 +1,22 @@
 {
-  "actualizado_py": "27/12/2026 22:19 PY",
+  "actualizado_py": "28/12/2026 16:16 PY",
   "noticias": [
+    {
+      "titulo": "¿Qué tan cerca está el río Paraguay de superar el muro de contención de Alberdi?",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/nacionales/2026/12/28/que-tan-cerca-esta-el-rio-paraguay-de-superar-el-muro-de-contencion-de-alberdi/",
+      "fecha_txt": "28/12/2026 06:43 PY",
+      "resumen": "",
+      "etiquetas": [
+        "Riesgo estructural y muro"
+      ],
+      "prioridad_max": 1
+    },
     {
       "titulo": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón",
       "fuente": "La Pirámide",
       "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdzdNR25EZUlHTFFvd0Z1Y2g3U3N5X0ptU0NEYWlJbk1sMUEyaHQ0N2Z1OEYwRlF6RVRvNlFMZ2E0M0tFamdqVEZGbkJOMm5aZHl2NUNCMWZHU3k2SkF4azR1UUJLcDJweS15VnNmX3ZqbXVIb3ZPQWNGSDU5Q2xMaWQ0cHFwS3VsV3JOaDhOQ0g2M240N1Mzd1JsZVZvSmVKLVFudXQzVWEtelFwcE9ZaG0tdTRQejN2ZDVLTl9aQ0dYUWNVaFZoU3lFOEg5dUZKU2pxLUVKQ09rYUXSAeABQVVfeXFMTVc2ckQ5d2xCbGxyVXhWSGVlZmYxenBOUU5lcmtMWnptdWF6TFE4Y21RdWdzNkVFTEU2NHNVTkJaaTl2M2dnQnZneF9zN01NbGhyeTJlcjRQemlYdXRCZUhISVdaZFY5QWdDa0VoX3M5WmVWcC1SZW9sclVMMkdXRHZqSU13SllqZnMxdy1fbUlpN2VWSEo5Zm9ZOTFFZWZWdnh6M3VzLUJYdFRyWDFmQzZRcTVldXFtWjMtM2FfZ0lmaEZTaXo5Wk9RNXd0TlhYcWYxV2M1TW9CcGhkYXVNRXY?oc=5",
-      "fecha_txt": "27/12/2026 21:51 PY",
+      "fecha_txt": "27/12/2026 23:59 PY",
       "resumen": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón La Pirámide",
       "etiquetas": [
         "Evacuación y albergues"
@@ -20,18 +31,6 @@
       "resumen": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos EntreMedios",
       "etiquetas": [
         "Evacuación y albergues"
-      ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Alberdi inicia evacuación preventiva ante el riesgo de quedar aislada por la crecida del río Paraguay",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/nacionales/2026/12/26/alberdi-inicia-evacuacion-preventiva-ante-el-riesgo-de-quedar-aislada-por-la-crecida-del-rio-paraguay/",
-      "fecha_txt": "26/12/2026 11:33 PY",
-      "resumen": "",
-      "etiquetas": [
-        "Evacuación y albergues",
-        "Rutas, puentes y raudales"
       ],
       "prioridad_max": 1
     },
@@ -81,11 +80,11 @@
       "prioridad_max": 1
     },
     {
-      "titulo": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción",
-      "fuente": "La Nación",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcUktZWUwUGtPZG9LZnpNSUFJNzJuNGN1YnJ1UW1kVWJvNERIZFVqRnZXUXFkcW1FVk1uTzBBWTkzMmlUbjM4dGtyOS1CQlZPV2U2eVRIZUVuOVFoanhQZWdCWHJMTjlPOF9WbnhPTmlZQW5sUnFxeS0tRGhTNWo1ZWhobWI3NVE1RFFrZ0pLV01NQ0NJRUpKaFhTc1h2cnkzemJTMFpEem13Sy13WVFDb1VjWnJpVzhUZUdXS0gxNWlNS0F3blZqOGtqWQ?oc=5",
-      "fecha_txt": "23/12/2026 12:26 PY",
-      "resumen": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción La Nación",
+      "titulo": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida",
+      "fuente": "Última Hora",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYlVqS2kzdFNvcWVYdVJLc0NiQlh5MEg4YVNvcFhlblRwMnhkdVZhaVdIMG5Mem5tMUU5THFTdVd1UG1BSnc5LU5zeVlJblRzal9JQW5NWjFwdkJBTFBCOEwzX2hyWkV0UzExMjhLdDZJeWxacl9Qd0JhemlsTno5eVBQVGtrZDFXNldJeXRyeDRNTUZ6S2RRUDdXN0lZd3g1NXJ1TUZkNUM0WVXSAbgBQVVfeXFMTnRwOFpNLUh2VXROZVVxRFRfSkZvQUlGUlpZTEZsLUxJT3ExNmIwT0JrdkRPdkNaUEUtaHMyUFd5TGd0R1psajlYNVUyYThqMEZhYlNSQ2R4UlFqYWlQY0ZPVktmaEdTTHhCSlFNbmFiY3l4M215NHMydDBvczBVeFpNSEs1WGVWcnMwQW1LbnZZYl82SmRpejhHZGFqbVBOal9WOXMtZEplTEpPM2paX3ZvZTRkMjNwaQ?oc=5",
+      "fecha_txt": "23/12/2026 09:56 PY",
+      "resumen": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida Última Hora",
       "etiquetas": [
         "Evacuación y albergues",
         "Energía, agua y salud"
@@ -93,11 +92,11 @@
       "prioridad_max": 1
     },
     {
-      "titulo": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida",
-      "fuente": "Última Hora",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYlVqS2kzdFNvcWVYdVJLc0NiQlh5MEg4YVNvcFhlblRwMnhkdVZhaVdIMG5Mem5tMUU5THFTdVd1UG1BSnc5LU5zeVlJblRzal9JQW5NWjFwdkJBTFBCOEwzX2hyWkV0UzExMjhLdDZJeWxacl9Qd0JhemlsTno5eVBQVGtrZDFXNldJeXRyeDRNTUZ6S2RRUDdXN0lZd3g1NXJ1TUZkNUM0WVXSAbgBQVVfeXFMTnRwOFpNLUh2VXROZVVxRFRfSkZvQUlGUlpZTEZsLUxJT3ExNmIwT0JrdkRPdkNaUEUtaHMyUFd5TGd0R1psajlYNVUyYThqMEZhYlNSQ2R4UlFqYWlQY0ZPVktmaEdTTHhCSlFNbmFiY3l4M215NHMydDBvczBVeFpNSEs1WGVWcnMwQW1LbnZZYl82SmRpejhHZGFqbVBOal9WOXMtZEplTEpPM2paX3ZvZTRkMjNwaQ?oc=5",
-      "fecha_txt": "23/12/2026 09:56 PY",
-      "resumen": "Concepción: IPS ordena evacuación preventiva de su Hospital Regional ante crecida Última Hora",
+      "titulo": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción",
+      "fuente": "La Nación",
+      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcUktZWUwUGtPZG9LZnpNSUFJNzJuNGN1YnJ1UW1kVWJvNERIZFVqRnZXUXFkcW1FVk1uTzBBWTkzMmlUbjM4dGtyOS1CQlZPV2U2eVRIZUVuOVFoanhQZWdCWHJMTjlPOF9WbnhPTmlZQW5sUnFxeS0tRGhTNWo1ZWhobWI3NVE1RFFrZ0pLV01NQ0NJRUpKaFhTc1h2cnkzemJTMFpEem13Sy13WVFDb1VjWnJpVzhUZUdXS0gxNWlNS0F3blZqOGtqWQ?oc=5",
+      "fecha_txt": "22/12/2026 05:00 PY",
+      "resumen": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción La Nación",
       "etiquetas": [
         "Evacuación y albergues",
         "Energía, agua y salud"
@@ -116,48 +115,104 @@
       "prioridad_max": 1
     },
     {
-      "titulo": "Inundaciones en Concepción: estiman que unas 8.000 personas fueron desplazadas de sus viviendas",
+      "titulo": "Tránsito caótico: Comuna cambia circulación y moviliza a PMT ante crecida del río Paraguay",
+      "fuente": "Última Hora",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNN2pfMDV0UWtNWWJGMTg0UVRRdGRkZU5mbDd6cGdDd1FPZDdFQnVObS1vQVpBTmprTDhaM2ZTa01WTmtVc1FGZWNPSXlfR1VwTkpRcUQtS3hhYUphRmdJVFhONi10NjJaQ1JuYWpJVEhOc3FWWWJFbGYwV041REZzRWstc1VzWWpQSjRxbFotY1FkMWRuem85el9KeGVNQUVuZ2hTYlJOV3dLeGs1dFhPcUE5X2dJdXPSAcQBQVVfeXFMUEgwU1BXTE91NTRDTDROb3ZZWTVLelo0Z3M5dXE5QXhvZEhGcElSeFJ4NEI4NnZnYXd3UzBrbl92eFZMWk44X2syRk1zMkRMVnIwNWh4bjhNejJ4Vm0tM0pPeDdmbUE0TGhzZkM1VzQ2UGdYRGdlcmJxV1pwUHIxNEE5TFRHOHc0LWNUYkEyRlo1R0U2RmcwVy1jU0pIdFlFczF6MjIwYUNNZEZ1bkpOUnFGblFKdmZJaVR5WkZJd2tQdkxGUQ?oc=5",
+      "fecha_txt": "28/12/2026 12:44 PY",
+      "resumen": "Tránsito caótico: Comuna cambia circulación y moviliza a PMT ante crecida del río Paraguay Última Hora",
+      "etiquetas": [
+        "Rutas, puentes y raudales"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "Ruta que une Ypané con Villeta se clausura por el desborde del arroyo Avay",
+      "fuente": "Última Hora",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPV2NmMHczQUJzaDRLVFpGS3UwaUNwTVM5VUhkMzlLSzZQVHlfNFg3TFE3ajg3NEdsdmNBVmNCM1VPOWF6WFhKOGR3ejZkQjZmcDRJMVh6dXZ5dXExb3VWR2pyZV9DMS1GNmVOYUp3ZWVxU2VQaUlUbUcyZ005bXNWSHVMNHRtVVhpdTFhb1liMzkzdENzRjdOSmJxeTBCSHVOSnBF0gGwAUFVX3lxTE51cWFwZDBvaG8wcF9jOHhsd2ptYXRYeUdnRTlLUlZicFRGbGc0RW9vOVE2clBxbTcyQ1Jld09BbGdJamNYV2tYVWtIMjV4UUs1aXlsNzFPSlVnMGFZZ2dIVXVYcmY1LWE4VDZPV3BWcWtPNXBPTVBOYm1HVkF2LWFVMURZckt5SmVKTktSSUJYLTVKSk1fb3c2UTVXcnBFSzFyVE85S3Rlajd2MUV5WlVM?oc=5",
+      "fecha_txt": "28/12/2026 12:38 PY",
+      "resumen": "Ruta que une Ypané con Villeta se clausura por el desborde del arroyo Avay Última Hora",
+      "etiquetas": [
+        "Rutas, puentes y raudales"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "Cierran tramo de la ruta Villeta-Ypané por inundación de la calzada",
+      "fuente": "El Nacional - El diario de los lectores influyentes",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZG9RS1Z3WVNmUWxRUXpLekc0MUl3ZENjYXN0a2ZyTFFmQzh4RG9rZjEzWDJhRHdUY0ZiWTlTNFBvMUx5b0VWSzItNVpMaVZZMkFnNFhLaGJEOE0xa2swaE1sbHd0ckpMYlRYaG8wNkhKNDNIZktfMzRKYy1PZ1JucDdIcTRYRW9VQ3Z4V29BSTJ5eHRqYXdTc3phY2bSAaIBQVVfeXFMUHdMek91RDNGS0FLb0dKdzhLbE5MZ0dKYnJzbzJPNmthTXpFemFxWUg4OFI4T3NDTGJSRmgtcDBveTZxX181a2N2RWx1czNrTHlRWUtBOVJqZ1J2dllIMHRXbHNGQ0k5ZVRFSFFtWVdJdDBuTVFCSlNubENidWhLZklTcFpyLUlPMG8ybFd0Y2JzcHJWZzlfSUxFOGpLcVoyc0tB?oc=5",
+      "fecha_txt": "28/12/2026 09:40 PY",
+      "resumen": "Cierran tramo de la ruta Villeta-Ypané por inundación de la calzada El Nacional - El diario de los lectores influyentes",
+      "etiquetas": [
+        "Rutas, puentes y raudales"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "Cierran ruta que une Ypané y Villeta por desborde del arroyo Avay",
       "fuente": "La Nación",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTHlGVDhvaVlwLXpILXBZdHU1MDU1VkxhcEtuLWJINmp6WjZwNWZCc3FOOEpzcTZja0Nwak9XdzAxcURxclAzU194OERVYlI4bWpaREdmUU44TlVVeHJMemhLd1lDUkFQZnhDTTVpMDFwbjR5amFmQmRoSnNoZldxTmU4d0RpWFRiUUxaZ251c1BUdnBnMk5mdnBPb0VXVHN3T0IzYTE0bnBLQllUX1V6MTNuQnU5YmNjQnZOWWQwMUFqZV9Ka0dwVXdXTXVwMXA3Qk5tZE5ZVm1hZw?oc=5",
-      "fecha_txt": "21/12/2026 16:07 PY",
-      "resumen": "Inundaciones en Concepción: estiman que unas 8.000 personas fueron desplazadas de sus viviendas La Nación",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYVRSOWJnX1pqUE9rcTQtSS03a0NYV2c4SC14VkZBc1pLcDE0b3AtUWpxZGw0Ym01bUsxU1JHOWNhUVVFZEhSTW1vOTVfZnNCNjJha1k4Y2E1YzV5T3JacTU2V1B4VnlWeExBSlNGR2hyR1FDaktheDhxTEZPc081d2pwRDJ4TXFNeTFQd1NLUVNEY0RNQXpSUWNWcGZMVi1QWDNYczUwR3QyeEJfZGFB?oc=5",
+      "fecha_txt": "28/12/2026 09:15 PY",
+      "resumen": "Cierran ruta que une Ypané y Villeta por desborde del arroyo Avay La Nación",
       "etiquetas": [
-        "Evacuación y albergues"
+        "Rutas, puentes y raudales"
       ],
-      "prioridad_max": 1
+      "prioridad_max": 2
     },
     {
-      "titulo": "Concepción suma nuevos barrios a las zonas de evacuación preventiva",
-      "fuente": "La Nación",
-      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNblNmdkdadUVWRmJidjl5Q2pCRFR2LThPbE1pTWJmekwtaXBZaXp5RVpBeW5rMDNfWW5vWjlVU0NYM0U2LWlKSUVtaDZvdjJfeW1TU2IwQjEzek1nQ3N0eFYxN1JXeUY4Q0IyWExoZDVjVlQxR21FVU5mX0hvdUk4SXpiUmZZdmxNUERwZXhTSkhCeDNkY1gxYnVaa3BIc09QUWQ1blljcTBqMUlHbUdjZHlB?oc=5",
-      "fecha_txt": "21/12/2026 14:56 PY",
-      "resumen": "Concepción suma nuevos barrios a las zonas de evacuación preventiva La Nación",
+      "titulo": "Desborde del arroyo Avay obliga a cerrar la ruta Villeta-Ypané",
+      "fuente": "ADN Paraguayo",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQa0dUUzB1dWgxd1EwMlljcGlQbWpGMHlUb084dXNwWnpMaTZMd2FERlVvcnR2XzBrenlfZVItQkZ1eVlnUmVza2k5X1ljdUpPaWpzY2pPSjlxOXgzbmdyTDVxQlFYdW1VMlpwWVp5NVVjaGpWX1ZVdjh2WjlJZkxHeURGUXBHVllDQ2xxNEhuelZBQXh4SWVtTA?oc=5",
+      "fecha_txt": "28/12/2026 07:21 PY",
+      "resumen": "Desborde del arroyo Avay obliga a cerrar la ruta Villeta-Ypané ADN Paraguayo",
       "etiquetas": [
-        "Evacuación y albergues"
+        "Rutas, puentes y raudales"
       ],
-      "prioridad_max": 1
+      "prioridad_max": 2
     },
     {
-      "titulo": "“Un desastre”: Concepción tiene miles de desplazados y busca más lugares para albergarlos",
-      "fuente": "adndigital.com.py",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcGc2LUhWcHpEcEdyNTdONW5MQjVCUlNUTW1ORlUxRHhXQldtM1Vtcy1zc0xyd2RUZ0N2ZlFabUxtR0t5RFlpZjN5Tko1TWNmR0R6TTBldjRBNnREZndsMHRUS1c5MDVJTjZGUDBVVmlZNTl2ZEFxYTNPOGdFUUtpaTBEVUcwUDZXbm5mdmxfUS1NbHhKaXJzYkdEU3ZPVTFneHI0ajFFeFRMU25KOTM3N1IzQ2tTaV9n?oc=5",
-      "fecha_txt": "21/12/2026 11:26 PY",
-      "resumen": "“Un desastre”: Concepción tiene miles de desplazados y busca más lugares para albergarlos adndigital.com.py",
+      "titulo": "Cierran preventivamente la ruta D012 entre Villeta e Ypané por desborde del arroyo Avay - Amambay News",
+      "fuente": "Howl.Link",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE96S3Nod2J0elBMYjFwOGNxLVVoVjJxNEhLcEtsTEs1MVVaU0dHa1V2T1lRWE9zdWgzWXVN?oc=5",
+      "fecha_txt": "28/12/2026 06:47 PY",
+      "resumen": "Cierran preventivamente la ruta D012 entre Villeta e Ypané por desborde del arroyo Avay - Amambay News Howl.Link",
       "etiquetas": [
-        "Evacuación y albergues"
+        "Rutas, puentes y raudales"
       ],
-      "prioridad_max": 1
+      "prioridad_max": 2
     },
     {
-      "titulo": "Video: río Paraguay llega a 9,24 metros y se amplía zonas de evacuación en Concepción",
-      "fuente": "ABC Color",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQR1gwRVpGR2FMV0tKdFJSLTRpNk1QWHNEUWZWYWdLY1lMQlFPZTYzTnlqOFlMV3pjaDkweGhOT3Vnc0ZmOE92MUFCbmFzQng4MW5mOFRZcEhVTnVwYldzMFRBZVdYRThhclVWTEFqenZoQkM5NVItY2todm1ZLWZpQnJyVFNvYjdXWERGZkhpekxCWGc0bEEwRERFWHJhMU9CRHZFVks5SS0yRENhMl83ZVIzdFFsUnlSeTZFNEZjOVlIdDRJc1BHMw?oc=5",
-      "fecha_txt": "21/12/2026 00:18 PY",
-      "resumen": "Video: río Paraguay llega a 9,24 metros y se amplía zonas de evacuación en Concepción ABC Color",
+      "titulo": "Cierran la ruta Villeta–Ypané ante el avance de las inundaciones",
+      "fuente": "El Independiente -Py",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ05zTkFMeVlzbUNKczMtcXFZNVNoOUlURGdWNjl3V0FmaC1Ycno2dDkxMHFnalNVc1FzeGE3cnlyckxVOHpVaXktQk9kUllNNUp5eDFDSjZOYndvVnpNZnh0ZGlhOExiQWh6NmE3dnRmWlQ3azY5dnR3clllSWh5b1NOUUdOUlk2dEtTRDctOFlXSkVWcG81dGJn?oc=5",
+      "fecha_txt": "28/12/2026 06:31 PY",
+      "resumen": "Cierran la ruta Villeta–Ypané ante el avance de las inundaciones El Independiente -Py",
       "etiquetas": [
-        "Evacuación y albergues"
+        "Rutas, puentes y raudales"
       ],
-      "prioridad_max": 1
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "Clausuran tramo Villeta-Ypané por desborde de arroyo Avay",
+      "fuente": "Diario HOY – En Paraguay y el Mundo",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcU85OXZTVUdSQlN3Rk85QjJMTWZ4SnVBR1JHZEY3R0pMUEFmU2hDU3c5eUZyZjdqUnp6bXl4c1lNQjJ0VUxNN3hYU1RrNDVETkVwaVZaUWNENU9kUThLRTViWUdLNmpkM0ZKRmROSGk1NXBPaW5VOVJFMV85LU9vT285S0VLVmhlYmxVWlR5TWo3Vm9ZbVpzeW1DMVp6aEExVl9SUQ?oc=5",
+      "fecha_txt": "28/12/2026 05:06 PY",
+      "resumen": "Clausuran tramo Villeta-Ypané por desborde de arroyo Avay Diario HOY – En Paraguay y el Mundo",
+      "etiquetas": [
+        "Rutas, puentes y raudales"
+      ],
+      "prioridad_max": 2
+    },
+    {
+      "titulo": "Enersa normalizó el servicio eléctrico en Concepción del Uruguay tras el temporal | ConcepcionHoy",
+      "fuente": "www.examedia.com.ar",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9qM2N1MUhNcV9WTThYOHh6dU4zc2R3ZXhJRmxtbm1KRmR6a045cGh3bkdGV1JlelVvQmo3TmZac1hyUVRCR3ZTZXlNYWFDeVR4bWxkd2RJVnRGWDNlWHc?oc=5",
+      "fecha_txt": "28/12/2026 01:08 PY",
+      "resumen": "Enersa normalizó el servicio eléctrico en Concepción del Uruguay tras el temporal | ConcepcionHoy www.examedia.com.ar",
+      "etiquetas": [
+        "Energía, agua y salud",
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 2
     },
     {
       "titulo": "Río Paraguay acecha subestación de ANDE y podría dejar sin luz a la planta de agua de Viñas Cué, advierte informe",
@@ -167,17 +222,6 @@
       "resumen": "",
       "etiquetas": [
         "Energía, agua y salud"
-      ],
-      "prioridad_max": 2
-    },
-    {
-      "titulo": "Paraguay — Paraguay: la crecida del río Paraguay inunda el casco histórico de Concepción y amenaza la ruta PY05",
-      "fuente": "Prensa Mercosur",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPX3JMZThheGtZeWFTV09SM1lEMDRTZ1Q4UVJ2dHU4MDM5bTAzbU12YU5XQ2hLR25OZGxURWFfYnV5aXBWcGc0amgyeFhmczdRcXRNRTBaRGNlcXhrMEJEenhac3gyRllNN2VuX2FXaXVHVEstRmhuWGo1SWZLdWxRaGd1d3lidEV3TjVqU21xdVRCZlc0ejlENGRmLTRvY0JxLVZvRXZzNGxDZzlHaGxtLVNNQ2p2akJZbXY1bTg2V0lwSHIwZTFkMHRZY0I4TUZKaGtya2Zpd0E0RUtzQmNMXw?oc=5",
-      "fecha_txt": "25/12/2026 03:08 PY",
-      "resumen": "Paraguay — Paraguay: la crecida del río Paraguay inunda el casco histórico de Concepción y amenaza la ruta PY05 Prensa Mercosur",
-      "etiquetas": [
-        "Rutas, puentes y raudales"
       ],
       "prioridad_max": 2
     },
@@ -205,10 +249,10 @@
     },
     {
       "titulo": "El IPS ordena evacuar su hospital regional de Concepción",
-      "fuente": "https://www.latribuna.com.py/",
+      "fuente": "latribuna.com.py",
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUENWVlZ2VUJsbm5ZdjJqWTN1cE5ETEtSbGk1N2JWdmxZVW94U3d2ZnRNRVBfZnNGWlNsd0N0aDhPVHFqRlhNZkphSFhVb3dlUFo0QVJvS3dEUFR0OG9zQ091U3dRMjNpLTdiZ3d6YTFhVTBVSDRCNWV1SHdxcEJKRGdZNlBFdC1vRFhhN2xsckZMckU0VG01R2JNbGZUWHJKZXRaLTgzU1VpV1RkdjJ1aFdseTVIeWc?oc=5",
       "fecha_txt": "24/12/2026 01:00 PY",
-      "resumen": "El IPS ordena evacuar su hospital regional de Concepción https://www.latribuna.com.py/",
+      "resumen": "El IPS ordena evacuar su hospital regional de Concepción latribuna.com.py",
       "etiquetas": [
         "Energía, agua y salud"
       ],
@@ -259,28 +303,6 @@
       "prioridad_max": 2
     },
     {
-      "titulo": "“Concepción vive la emergencia más grande de su historia”: Nivel del río alcanza los 9,30 metros y avanza a la ciudad",
-      "fuente": "ABC Color",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQSWpYTkpVVEpfQThpRWhYWk0xcXoxRFBuV3pQaGx4X1Zza2ptSzFLRG5kcEFmWUVRVnFLOW1rRjBGc3NqWGpSc0hrcmNyYkNacHNTdV8yY1dCcmlZMVdFUjVIdDA5RURrY21Oa3lDUEhQM1dvX042QjltVWFZUXltVGVOZXlGdWplQnhnSXd0V01NcXpVZC1qSEdyaEZGcnVxNV8wQUFFZVpJWEJlSTdZMDRpTWE1dDl6M25icy1lN2luc1labG1yMFoySVJEUEkwUWtMVDQxbGRFLVRDNE9Kc3AwbEdjTlg5LW1ZbDlrbVE?oc=5",
-      "fecha_txt": "21/12/2026 13:04 PY",
-      "resumen": "“Concepción vive la emergencia más grande de su historia”: Nivel del río alcanza los 9,30 metros y avanza a la ciudad ABC Color",
-      "etiquetas": [
-        "Energía, agua y salud"
-      ],
-      "prioridad_max": 2
-    },
-    {
-      "titulo": "Desborde del río Aquidabán clausura el tramo entre Pedro Juan Caballero y Fortín Pilcomayo",
-      "fuente": "La Nación",
-      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNm5RbGl4LUdVUHdBMEZDTE05SGtUTXVEV2VITy1uNHYyQTJvOEJDNlQ4QndYb2tIejEyTGUwejA4Mlpzb0RLQXV4S2d3UVlZVkwxcjhXekw4ZE8zSEtxLWp5cjBheFJBUmwzRHpDZjRTRDU3aDNILWphVFk5OU8wY1FpanF3VThGaHduMHpRdDQ5bUlNWUZiX2JwUjJSb2FFS2VsMW1NOUtRWHh2YVBoc2tlclRHcDJ1cHBpQV9oQkVPZlktUHlKbHBicXJxODVs?oc=5",
-      "fecha_txt": "21/12/2026 00:05 PY",
-      "resumen": "Desborde del río Aquidabán clausura el tramo entre Pedro Juan Caballero y Fortín Pilcomayo La Nación",
-      "etiquetas": [
-        "Rutas, puentes y raudales"
-      ],
-      "prioridad_max": 2
-    },
-    {
       "titulo": "Río Paraguay da primera señal de bajada pero persiste preocupación por lluvias en Concepción",
       "fuente": "Última Hora",
       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQNkl5bDV6dTVFd2Rmei1QZ3RxejhGNUl0NkRKMHctS1RrZ3JZMmY3OVNXUUFnM0kzdjhLTlVEdDg0SWg3eThRdWdZVEJfQy1sanFVVWxNNFlCODdwcm5FaS14SHdSemtGQ3dZQm91aG5sNU9kakpFeVVOVjdoQjlWNDBDeHZ5b2FiSllMXzZPa3pfdGE1N3pvdlBBWHJXY1hIS3VLWkdfMlJ2Qmo1d016aEN2Wnl5ZHZodlg40gHIAUFVX3lxTE9pbkRZcnVwYmJDYWlTd1NPbENkV0hLbWxhaWd1RkI0NFBjcm02b3FLLW02dFUwNVB6SGZaSllFX0pfVXk1RC01anBKdGhHWkcxTnJ3TjliaTZjOEduUlBIbHJCWURsNXVQWlVwaTFENXNadnV4eG5oanVjZTlHTjVhTmZDTEFhOVY5MDcxUmx6SHlFSXJWcElVNlpYSlQzQXhkUVVpOEJDc1NwMGd0U1o1Qm9sX2FvMERPejczWkpHTzdQaWQwZzkz?oc=5",
@@ -294,7 +316,7 @@
     {
       "titulo": "Lluvia navideña causa afectaciones en distintos puntos de Concepción",
       "fuente": "SoyChile.cl",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUTdiLVRMN0s2bkxEYnlNUkdOV3BGeVNhbmsteGUwUzRobTV1WDZmWWZyX3V2b0hnRy1CWHluQzhvcW13bjFEcHVxd1NzYk1fN0JXaF9PSHpyb0wzQmRCS2hPY04tVGdSZHFWbk1IYjJsNEZ3blQ5TE9tWTFEcVZJWmFnRmlFbVBlTi1ISmFIQ0Z5YW9YRlFZd19jOXItN3g3a0E?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSlNLaks0dmRwV2VqT0xDek5qSTBpc3hFdHJJdU56cjlHNXJydzdHSXpJYjlSeFJqVVVvaFowem85VDVWUlNjRTZxYkphX2Rpblg3a0M4Z2duaFhoV3FpUnlTZVdJbElDVXFIUkFkZ0JtS3JscUxfVmdOSFFqR1FpX01lZlhWVTlEVUQzVjZ3WEdxSVJHQ19KSlRmcThOdEZRV0E?oc=5",
       "fecha_txt": "26/12/2026 01:07 PY",
       "resumen": "Lluvia navideña causa afectaciones en distintos puntos de Concepción SoyChile.cl",
       "etiquetas": [
@@ -316,7 +338,7 @@
     {
       "titulo": "Concepción se prepara para una jornada lluvia moderada este jueves",
       "fuente": "el tucumano",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQZDZ6N20tT0k4Y1N2aUhUd19pX1J6U3hrWXdBY2dhbXV2LW5oNXZRbk92WXIwMzR3aFROZXRUcGV4VjgyNm8yMDNqV2NKS19FdjdDY2FSS2h4dTFoSmNaZDdoYnB1U0U2d1BhaHZIZE5Ea2JlRUdqd180Yk9YSWZ5YThaSElRRjhQV2ZaM0lPMkZDRTZOcnAyLUh4OWdaRkRuZWhUbWtYVzk4b29BS0FDSkJGa1hGaVlJYzFfOXBEZ2RPY0ZLZ19N?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZm5LQjFJYWxGOURyaFpydEF2VlhJUmhCQXpiUjROYkdOVmRhanVjUDFSLTVVNE5UX3ROc2hJYnIwU01IczBRck9BN2ZwRDNQOGQtVzF3bDQ3ZWRPLTZjQjlaWFlvbjRoeTlEUV94YlAwbWZkN0RvVG1QY3FySUROS0NLX0M2T1p5bEpUYVQ5U1NTempHX2JzWnMxblhkSFpRZEl2Tkw4b1VWVVVtMlRFZUJyNnY?oc=5",
       "fecha_txt": "24/12/2026 00:02 PY",
       "resumen": "Concepción se prepara para una jornada lluvia moderada este jueves el tucumano",
       "etiquetas": [
@@ -336,17 +358,6 @@
       "prioridad_max": 3
     },
     {
-      "titulo": "El temporal provocó voladuras de techos, caída de árboles y postes en Concepción del Uruguay",
-      "fuente": "La Pirámide",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMDRMSDZubXlSZEZ4S19SMDlLcEdLMWtFaGNITUxxT1NYTE1qLWZSdHlVbnBtRnBLLS04X01hek4xR1VlQTMzcEZMX3VsWlZfNHhIRU9NLW5UNmFwQU8wWXJNLWI5ZVpTOUNTVTVjeTVjaGV5QkdtMElLMzZ5Qnl4TURVYkpsazQxRFNwTGRxVnVsYkQtRGEzUDlHNl81RWcwWnVqd2FPbEtMMkdoczh5SGE4cVViWlk4cXBiZ2N2UEg2SjR3NWNKaW5xVndZU0RZVnVIbUNyUHJPNnRNSkHSAeMBQVVfeXFMTXpOTnlWZUtPbXl3TWFYaEdDa1o4NFh4d3JsNzBITjVsSS1ORVg4dkIwbEQyREpJZ2dwMGowQkF5SEN0b2UxOWpENUtLX2l0ck83Wm95SGdhRVlibHZQX1RyQkdqaTBpSXlINl9LaVQ5Q0JVZmQ5RElXZXRRNlRaZ29fa3E4YlFIbTV3bnF4c1ZrQmF5anI4Z2tLNjdhbmwxbm5mZXZqTDh1S0NSXzc3Y1lSNjhxZkVNVTVDaHZiS08xaVNqMzdfZWFKRkNnYWthQmZTQXFxRmRucE1RejltOXRyaGs?oc=5",
-      "fecha_txt": "22/12/2026 09:38 PY",
-      "resumen": "El temporal provocó voladuras de techos, caída de árboles y postes en Concepción del Uruguay La Pirámide",
-      "etiquetas": [
-        "Lluvias y alertas DMH"
-      ],
-      "prioridad_max": 3
-    },
-    {
       "titulo": "Temporal: Paraná, Gualeguay y Concepción fueron afectadas",
       "fuente": "R2820",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQLWJDMWN0SS1rdkRpWExnNGc4XzFkMThSLS1rRG43UnJoOFZNbzN3ZU1ER2VqYTRkQzFxSW1wLWZOYUl3ZHVESnhLR3lrUnYySzNfZkp1VnMxMG5lbnpSWWZidHpEc05wQlY5RGFHZWY2emE1SXlQMHdKdldmTkJqVDNFZUYybTRxVDU4WHRCTW1DaUV6cFR3RlkyOGNTWm1DMmJhM3NNa9IBrAFBVV95cUxPbEo1NHFnRE42TmNtRE95SllOcWx5TlFhWnNCLTJ4amMtSlR4U2JoaVU1YnV6bFN5TlBmYzltVExrZ1dKWFRhUnprYjIxYjRpWHRtSVNwUXlUZmp1SlJxM29UV1gzcWhCMkdZUGRuWFV6dGFLcFVTc1dnVFFjZTlwaXEtdGdKY2xNaER3ZUN2SUNJbkVtSmNNcGZrV1lOM3AzY3ZQNklHRXpQNDNk?oc=5",
@@ -360,7 +371,7 @@
     {
       "titulo": "Concepción: el clima anticipa lluvia ligera y una máxima de 39°C",
       "fuente": "el tucumano",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNY2pmTEdWWmpjaUJ4NzZDbDI3Y3JmcWFHOEs3RnoxRnZ2aDV5WU1pQjNVdFV5WWVLTG95d0Y4Q0V3N0NzMm5KMGJMVFdmUXZvbm9iMUl2MzFtdEVoMnFyMnNfOTlpTlVsbGZtd09FM1RvSG1MVjA1S3d6bXhST2stWEhWM1U4dzN1RkpodXRxMXJwNVJiVEZSSVlyYS0tbUM0UlF4MFFHOEF4dDhGNEdsOFNqSlBMTHkxMEpObg?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMFMtWFAtdzA5ZVczRzY2T0llekN0Mm1MSkV6SUFiWGZ2RVQ0MlNlQWZaNXVCWlRWT3RqTmV0YUdxZldJYzJ4VF9mdmk4NFFsb3JSS21udkRoNWhmVjdwQXdxaGZidkhoVnc5Z1ZMNm9PaG1xZm84OFJPYlJCTGxNSXJzLXFXNzI5RlVnWkI5MmZrMDFuNHBWRjVzaW9rWDJlVjNKQ1BqaFRuMms4MUsyRmxNTQ?oc=5",
       "fecha_txt": "22/12/2026 00:02 PY",
       "resumen": "Concepción: el clima anticipa lluvia ligera y una máxima de 39°C el tucumano",
       "etiquetas": [
@@ -369,64 +380,55 @@
       "prioridad_max": 3
     },
     {
-      "titulo": "Río Paraguay alcanza una nueva marca histórica y llega a los 9,20 metros en Asunción",
+      "titulo": "“Una catástrofe”: comerciantes de Concepción hablan de parálisis económica por inundaciones",
       "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-alcanza-una-nueva-marca-historica-y-llega-a-los-920-metros-en-asuncion/",
-      "fecha_txt": "27/12/2026 19:00 PY",
+      "link": "https://www.abc.com.py/economia/2026/12/28/una-catastrofe-comerciantes-de-concepcion-hablan-de-paralisis-economica-por-inundaciones/",
+      "fecha_txt": "28/12/2026 16:03 PY",
       "resumen": "",
       "etiquetas": [],
       "prioridad_max": 4
     },
     {
-      "titulo": "Concepción sigue bajo agua, pero el río comienza a ceder",
+      "titulo": "Río Paraguay registra una bajante desde el Pantanal hasta Concepción",
+      "fuente": "Resumen de Noticias",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQQnRGNXl4LXZiLW5zT1ZsX211Y2F6aU5sODNxaXpUUXFhWEVNbmMxeDYwb0RUaDhBMVFtWlY2YW41V1BQSTVZYVNJUDNKV2pNLTg5NFlTWjhqQjBCZmRvMUhZdU9qbzRaOW1OOFF4cHpMem80endKLTNGUXFfLTFiT1diWkIxQmZpZ1RYczdwSFVnM2YwSk1Zd0l3Q19fYkJYazNETWdR?oc=5",
+      "fecha_txt": "28/12/2026 15:31 PY",
+      "resumen": "Río Paraguay registra una bajante desde el Pantanal hasta Concepción Resumen de Noticias",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Río Ypané queda como única entrada y salida del Centro Histórico de Asunción",
+      "fuente": "www.adndigital.com.py",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOXzJiV3lMQThzZU1IalcydWllQUlud0JDQzRQVEJCUWl0RTJUZEM5a09KX0NBM0cwY2xweGJkQU9UM09EbXJISUtVa09USUtIZUI3cWFxR3VGdEFGcG82Umh1TC1ibGl0SERCNXJ0UDlPcDVjN1N4Z3JPQlR5SmhFS3hreHhsbkRETERrTU96czFxdXprVlQxOERoUERPVlRRMTVrcWg1ak1sTGc?oc=5",
+      "fecha_txt": "28/12/2026 15:22 PY",
+      "resumen": "Río Ypané queda como única entrada y salida del Centro Histórico de Asunción www.adndigital.com.py",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Llegan a Concepción 70 médicos y G. 1.700 millones en medicamentos para atender a los afectados por la crecida",
+      "fuente": "El Trueno",
+      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQbWYxYUV5QlJ5Q2ROaFN1ZlI5cEJpU0VVZV9iSzVIQ3VvZjlHRGt1VnlLeFlmanRQTzAwZVZvbmtKSFhSZEVuZUZUR2xIUEFZT3RXQVAxQS16NkFhNzFtaERBOU5JT2REaEZmN2ZVMmxRd0gwc1VkbmkxYk0zYS1TNGsyYmRoTG80Q0JDMDVaZ3pmZ3JTYjJoMlhTSHZscXA5cXZMeGdpNnVvSUZUMXBnczZnNjQyUU5DX3oweW9FWFRBd3dCR082UmtzZ3AzMVdrU3BBc1htQnVwek9pOVE?oc=5",
+      "fecha_txt": "28/12/2026 14:55 PY",
+      "resumen": "Llegan a Concepción 70 médicos y G. 1.700 millones en medicamentos para atender a los afectados por la crecida El Trueno",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Crecida del río Paraguay inunda barrios de Humaitá y se acerca a su récord histórico",
       "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/nacionales/chaco/2026/12/27/concepcion-sigue-bajo-agua-pero-el-rio-comienza-a-ceder/",
-      "fecha_txt": "27/12/2026 16:20 PY",
+      "link": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-inunda-barrios-de-humaita-y-se-acerca-a-su-record-historico/",
+      "fecha_txt": "28/12/2026 14:55 PY",
       "resumen": "",
       "etiquetas": [],
       "prioridad_max": 4
     },
     {
-      "titulo": "Concepción sigue bajo agua, pero el río comienza a ceder - Noticias del Chaco",
+      "titulo": "Sequera advierte sobre 5 olas sanitarias tras la crecida del río Paraguay",
       "fuente": "ABC Color",
-      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdHROVmlVU2w3c3BxbF9sVlhUTjZlbUJUc3FORFpLOXVDX3FqLXNHWXM1aHE0UE5mYlBRcEtmeVB1YndfNGU4WnlmYzBRbHZ2SllBa1d0VUZVSDNlQ094cGJkUXMxWGxJaHVNbXBsWmlXUlV0LWRldzVyNWYtcjFjWUo1aTRlSXdtZEVKTlBmRk9Gd3lSVzh3b1ZkM29lMWhTaTNocXR1Vm9ia0U?oc=5",
-      "fecha_txt": "27/12/2026 16:20 PY",
-      "resumen": "Concepción sigue bajo agua, pero el río comienza a ceder - Noticias del Chaco ABC Color",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "Alberdi se acerca a la histórica marca de 1983: el río Paraguay ya alcanzó los 10,37 metros",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/clima/2026/12/27/alberdi-se-acerca-a-la-historica-marca-de-1983-el-rio-paraguay-ya-alcanzo-los-1037-metros/",
-      "fecha_txt": "27/12/2026 15:07 PY",
-      "resumen": "",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "Río Paraguay llega a 8,94 metros en Puerto Antequera: la peor inundación de su historia obliga a evacuar a cerca del 80% de la población",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-llega-a-894-metros-en-puerto-antequera-la-peor-inundacion-de-su-historia-obliga-a-evacuar-a-cerca-del-80-de-la-poblacion/",
-      "fecha_txt": "27/12/2026 13:58 PY",
-      "resumen": "",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "Alliana anunció que donación europea se destinará a Villeta y Concepción",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/politica/2026/12/27/alliana-anuncio-que-donacion-europea-se-destinara-a-villeta-y-concepcion/",
-      "fecha_txt": "27/12/2026 13:06 PY",
-      "resumen": "",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "El río Paraguay no da tregua y vuelve a romper su récord",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/nacionales/2026/12/27/el-rio-paraguay-no-da-tregua-y-vuelve-a-romper-su-record/",
-      "fecha_txt": "27/12/2026 01:13 PY",
+      "link": "https://www.abc.com.py/nacionales/2026/12/28/epidemiologo-advierte-crisis-sanitaria-prolongada-en-olas-epidemiologicas-tras-inundacion/",
+      "fecha_txt": "28/12/2026 14:41 PY",
       "resumen": "",
       "etiquetas": [],
       "prioridad_max": 4
@@ -434,28 +436,20 @@
   ],
   "acciones": [
     {
+      "categoria": "Riesgo estructural y muro",
+      "prioridad": "Alta",
+      "orden": 1,
+      "accion": "Evitar acercarse a la ribera socavada, muros de contención con filtraciones o estructuras húmedas antiguas; reportar fisuras nuevas a la Municipalidad o Bomberos Voluntarios (132).",
+      "disparado_por": "¿Qué tan cerca está el río Paraguay de superar el muro de contención de Alberdi?",
+      "fuente": "ABC Color"
+    },
+    {
       "categoria": "Evacuación y albergues",
       "prioridad": "Alta",
       "orden": 1,
       "accion": "Priorizar el traslado diurno de adultos mayores, niños, embarazadas y personas con movilidad reducida; verificar puntos de refugio vigentes con el COE y resguardar documentos y medicamentos en bolsa impermeable.",
       "disparado_por": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón",
       "fuente": "La Pirámide"
-    },
-    {
-      "categoria": "Riesgo estructural y muro",
-      "prioridad": "Alta",
-      "orden": 1,
-      "accion": "Evitar acercarse a la ribera socavada, muros de contención con filtraciones o estructuras húmedas antiguas; reportar fisuras nuevas a la Municipalidad o Bomberos Voluntarios (132).",
-      "disparado_por": "Al borde del colapso, Concepción pide ayuda internacional por la crecida del río",
-      "fuente": "Diario HOY – En Paraguay y el Mundo"
-    },
-    {
-      "categoria": "Rutas, puentes y raudales",
-      "prioridad": "Media",
-      "orden": 2,
-      "accion": "Confirmar el estado de puentes y accesos (como Puente Nanawa / PY05 y ruta PY22) antes de viajar; no cruzar calles anegadas donde no se vea el cordón.",
-      "disparado_por": "Alberdi inicia evacuación preventiva ante el riesgo de quedar aislada por la crecida del río Paraguay",
-      "fuente": "ABC Color"
     },
     {
       "categoria": "Energía, agua y salud",
@@ -466,12 +460,20 @@
       "fuente": "ABC Color"
     },
     {
+      "categoria": "Rutas, puentes y raudales",
+      "prioridad": "Media",
+      "orden": 2,
+      "accion": "Confirmar el estado de puentes y accesos (como Puente Nanawa / PY05 y ruta PY22) antes de viajar; no cruzar calles anegadas donde no se vea el cordón.",
+      "disparado_por": "Tránsito caótico: Comuna cambia circulación y moviliza a PMT ante crecida del río Paraguay",
+      "fuente": "Última Hora"
+    },
+    {
       "categoria": "Lluvias y alertas DMH",
       "prioridad": "Seguimiento",
       "orden": 3,
       "accion": "Vigilar la crecida rápida de arroyos internos (Calaverita, Guasu y Zanja León), porque el río Paraguay alto frena el escurrimiento pluvial y acelera anegamientos urbanos.",
-      "disparado_por": "Río Paraguay da primera señal de bajada pero persiste preocupación por lluvias en Concepción",
-      "fuente": "Última Hora"
+      "disparado_por": "Enersa normalizó el servicio eléctrico en Concepción del Uruguay tras el temporal | ConcepcionHoy",
+      "fuente": "www.examedia.com.ar"
     }
   ]
 }

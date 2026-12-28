@@ -135,6 +135,9 @@ CRECIDAS_VALIDACION = [
 
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
+ARCHIVO_AVISOS = BASE_DIR / "estado_avisos.json"
+HORAS_ENTRE_CORRIDAS = 6  # Sin parte nuevo, el pronóstico se rehace como mucho cada tantas horas
+HORA_LIMITE_PARTE = 18  # Desde esta hora se avisa si falta el parte del día
 
 logging.basicConfig(
     level=logging.INFO,
@@ -1035,6 +1038,67 @@ def ejecutar_auditoria(df_hist: pd.DataFrame):
         cruce.to_csv(ARCHIVO_AUDITORIA, index=False)
 
 
+def leer_avisos() -> dict:
+    try:
+        return json.loads(ARCHIVO_AVISOS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def enviar_telegram(msg: str) -> bool:
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        return False
+    try:
+        r = requests.post(
+            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+            data={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"},
+            timeout=20,
+        )
+    except requests.RequestException as e:
+        # El texto del error incluye la dirección con la clave del bot: solo se registra el tipo.
+        log.warning(f"No se pudo enviar el mensaje por Telegram ({type(e).__name__}).")
+        return False
+    if r.status_code != 200:
+        log.warning(f"Telegram rechazó el mensaje (código {r.status_code}).")
+    return r.status_code == 200
+
+
+def avisar_una_vez(clave: str, fecha: str, msg: str):
+    """Manda el mensaje solo si todavía no se mandó para esa fecha."""
+    avisos = leer_avisos()
+    if avisos.get(clave) != fecha and enviar_telegram(msg):
+        ARCHIVO_AVISOS.write_text(json.dumps({**avisos, clave: fecha}, indent=1), encoding="utf-8")
+
+
+def ultimo_parte_guardado():
+    if not ARCHIVO_HISTORICO.exists():
+        return None
+    return pd.read_csv(ARCHIVO_HISTORICO, usecols=["fecha", "concepcion"], parse_dates=["fecha"]).dropna()["fecha"].max()
+
+
+def avisar_si_falta_parte(ultimo, ahora: datetime.datetime):
+    if ultimo is None or ahora.hour < HORA_LIMITE_PARTE or ultimo.date() >= ahora.date():
+        return
+    avisar_una_vez("falta_parte", ahora.strftime("%Y-%m-%d"),
+                   f"⚠️ *Monitor Río Concepción*\nTodavía no se pudo leer el parte de hoy de la DMH. El último es del {ultimo.strftime('%d/%m/%Y')}. Consultá la página de la DMH o al COE.")
+
+
+def hay_novedades(ahora: datetime.datetime) -> bool:
+    """Decide si vale la pena correr todo: parte nuevo, mensaje pendiente o pronóstico viejo."""
+    guardado = ultimo_parte_guardado()
+    publicado = descargar_estacion_dmh("concepcion", CODIGOS_ESTACIONES_DMH["concepcion"], 1).last_valid_index()
+    if guardado is None or (publicado is not None and publicado > guardado):
+        return True
+    if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID and leer_avisos().get("parte") != guardado.strftime("%Y-%m-%d"):
+        return True
+    try:
+        texto = json.loads(ARCHIVO_METADATOS.read_text(encoding="utf-8"))["ultima_ejecucion_bot"]
+        ultima = datetime.datetime.strptime(texto, "%d/%m/%Y %H:%M:%S (PY)")
+    except (OSError, ValueError, KeyError):
+        return True
+    return ahora.replace(tzinfo=None) - ultima >= datetime.timedelta(hours=HORAS_ENTRE_CORRIDAS)
+
+
 def enviar_alerta_telegram(df_hist: pd.DataFrame, df_proj: pd.DataFrame):
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
         return
@@ -1050,14 +1114,7 @@ def enviar_alerta_telegram(df_hist: pd.DataFrame, df_proj: pd.DataFrame):
         riesgo = json.loads(ARCHIVO_RIESGO.read_text(encoding="utf-8")).get("riesgos", {}).get("20cm_15d")
         if riesgo:
             msg += f"\n• *Riesgo de repunte* (20 cm o más en 15 días): {riesgo['nivel'].lower()}, {texto_probabilidad(riesgo['probabilidad']).lower()}"
-    try:
-        requests.post(
-            f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
-            data={"chat_id": TELEGRAM_CHAT_ID, "text": msg, "parse_mode": "Markdown"},
-            timeout=20,
-        )
-    except Exception as e:
-        log.warning(f"No se pudo enviar alerta por Telegram: {e}")
+    avisar_una_vez("parte", s.index[-1].strftime("%Y-%m-%d"), msg)
 
 
 def actualizar_cache_noticias_seguro():
@@ -1073,7 +1130,13 @@ def main(paginas_iniciales: int = PAGINAS_BACKFILL_INICIAL, revalidar: bool = Fa
     parser = argparse.ArgumentParser(description="Motor Predictivo Río Concepción")
     parser.add_argument("--paginas", type=int, default=paginas_iniciales)
     parser.add_argument("--validar", action="store_true", help="Vuelve a medir el error del modelo sobre las crecidas históricas (varios minutos)")
+    parser.add_argument("--si-hay-novedades", action="store_true", help="Corre solo si hay parte nuevo o el pronóstico tiene varias horas")
     args, _ = parser.parse_known_args()
+
+    if args.si_hay_novedades and not hay_novedades(obtener_hora_paraguay()):
+        avisar_si_falta_parte(ultimo_parte_guardado(), obtener_hora_paraguay())
+        log.info("Sin parte nuevo y con pronóstico reciente: no hace falta correr de nuevo.")
+        return None
 
     df_hist, df_clima, _ = sincronizar_base_datos(paginas_backfill=args.paginas)
     niveles, clima = unir_historial_largo(df_hist, df_clima)
@@ -1085,6 +1148,7 @@ def main(paginas_iniciales: int = PAGINAS_BACKFILL_INICIAL, revalidar: bool = Fa
     ejecutar_auditoria(df_hist)
     actualizar_cache_noticias_seguro()
     enviar_alerta_telegram(df_hist, df_proj)
+    avisar_si_falta_parte(ultimo_parte_guardado(), obtener_hora_paraguay())
     log.info("Ejecución finalizada correctamente.")
     return df_hist, df_proj
 
