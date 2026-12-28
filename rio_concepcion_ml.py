@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Motor Predictivo Integral del Nivel del Río Paraguay en Concepción (v7.0)
+Motor Predictivo Integral del Nivel del Río Paraguay en Concepción (v8.0)
 Fuentes oficiales:
   - DMH Paraguay: 10 estaciones convencionales + automática Río Ypané + pluviómetros
   - Open-Meteo: precipitación diaria (5 puntos), intensidad horaria (1h/3h/6h), ET0 y humedad del suelo (0-28 cm)
@@ -41,6 +41,8 @@ ARCHIVO_PROYECCION = BASE_DIR / "proyeccion_actual.csv"
 ARCHIVO_HIST_PROJ = BASE_DIR / "historial_proyecciones.csv"
 ARCHIVO_AUDITORIA = BASE_DIR / "auditoria_precision.csv"
 ARCHIVO_VALIDACION = BASE_DIR / "validacion_modelo.json"
+ARCHIVO_RIESGO = BASE_DIR / "riesgo_repunte.json"
+ARCHIVO_LLUVIA_PREVISTA = BASE_DIR / "lluvia_prevista.csv"  # Lo que se preveía en cada emisión
 ARCHIVO_BASE_LARGA = BASE_DIR / "historico_largo.csv.gz"  # Base fija 1954-2025: no se vuelve a descargar
 ARCHIVO_METADATOS = BASE_DIR / "metadatos_fuentes.json"
 ARCHIVO_NOTICIAS = BASE_DIR / "noticias_locales.json"
@@ -52,6 +54,7 @@ URL_DMH_AUTOMATICA = "https://www.meteorologia.gov.py/nivel-rio/indexautomatica.
 URL_DMH_PRECIP_AUTO = "https://www.meteorologia.gov.py/precipitacion-automatica/"
 URL_OPEN_METEO_FORECAST = "https://api.open-meteo.com/v1/forecast"
 URL_OPEN_METEO_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
+URL_OPEN_METEO_ENSAMBLE = "https://ensemble-api.open-meteo.com/v1/ensemble"
 URL_NOAA_ONI = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 URL_NOAA_WEEKLY_SST = "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
 
@@ -115,13 +118,14 @@ RECORD_HISTORICO_1992 = 8.66
 COTA_CORONAMIENTO_MURO = 9.00
 
 # Modelo
-NOMBRE_MODELO = "Mezcla v7 (lineal + HistGB + XGB, historial largo)"
-ESQUEMA_VALIDACION = "v7_mezcla"
+NOMBRE_MODELO = "Mezcla v7 (lineal + HistGB + XGB, historial largo)"  # Mismo nombre en v8: solo cambió la lluvia desde el día 10
+ESQUEMA_VALIDACION = "v8_mezcla"
 ESTACIONES_MODELO = ["concepcion", "vallemi", "fuerte_olimpo", "bahia_negra", "rosario", "asuncion", "isla_margarita"]
 PESOS_LLUVIA_CUENCA = {"lluvia_conc": 0.50, "lluvia_vallemi": 0.35, "lluvia_fuerte_olimpo": 0.15}
-DIAS_LLUVIA_PREVISTA = 5  # Más allá, la lluvia prevista agrega más ruido que información
 DIAS_CONFIABLES = 7       # Desde aquí el pronóstico se muestra como tendencia incierta
 INICIO_ENTRENAMIENTO = pd.Timestamp("1966-01-01")
+OBJETIVOS_REPUNTE = {"20cm_7d": (0.20, 7), "20cm_15d": (0.20, 15), "50cm_15d": (0.50, 15)}
+RIESGO_MEDIO, RIESGO_ALTO = 0.15, 0.35  # Probabilidad desde la que se avisa
 HORIZONTES_IMPORTANCIA = {2: "corto_1_3d", 6: "medio_4_8d", 12: "largo_9_15d"}
 CRECIDAS_VALIDACION = [
     ("1979-01-01", "1980-12-31"), ("1982-01-01", "1983-12-31"), ("1988-01-01", "1988-12-31"), ("1992-01-01", "1992-12-31"),
@@ -300,7 +304,7 @@ def obtener_datos_dmh(paginas_por_estacion: int = 1) -> tuple[pd.DataFrame, dict
     if not s_ypane.empty:
         series["rio_ypane"] = s_ypane
 
-    df = pd.DataFrame(series)
+    df = pd.DataFrame({c: series[c] for c in [*CODIGOS_ESTACIONES_DMH, "rio_ypane"] if c in series})
     if df.empty:
         return df, info_auto
     df.index = pd.to_datetime(df.index)
@@ -328,8 +332,10 @@ def sanear_datos_hidrometricos(df: pd.DataFrame) -> pd.DataFrame:
         if atipicos.any():
             df.loc[atipicos, col] = np.nan
     cols_rio = [c for c in LIMITES_FISICOS.keys() if c in df.columns]
+    ultima_lectura = df["concepcion"].last_valid_index()
     df[cols_rio] = df[cols_rio].interpolate(method="time", limit=5)
-    return df
+    # Otra estación puede traer una fecha más nueva: Concepción nunca se estira más allá de su última lectura real.
+    return df if ultima_lectura is None else df.loc[:ultima_lectura]
 
 
 def _descargar_serie_horaria_lluvia(sesion, lat, lon, fecha_inicio, hoy) -> pd.Series:
@@ -484,6 +490,36 @@ def obtener_clima_open_meteo(fecha_inicio: pd.Timestamp) -> pd.DataFrame:
     df_clima = pd.DataFrame(columnas_clima)
     df_clima.index.name = "fecha"
     return df_clima
+
+
+def obtener_ensamble_lluvia() -> pd.DataFrame:
+    """Lluvia diaria de la cuenca según los 31 escenarios del ensamble GFS (una columna por escenario). Vacío si falla."""
+    try:
+        sesion, total = crear_sesion_http(), 0.0
+        for col, peso in PESOS_LLUVIA_CUENCA.items():
+            lat, lon = PUNTOS_CLIMA[col.removeprefix("lluvia_")]
+            r = sesion.get(URL_OPEN_METEO_ENSAMBLE, timeout=30, params={
+                "latitude": lat, "longitude": lon, "hourly": "precipitation", "models": "gfs_seamless", "forecast_days": 16, "timezone": "America/Asuncion"})
+            r.raise_for_status()
+            d = pd.DataFrame(r.json()["hourly"])
+            total = total + peso * d.drop(columns="time").set_index(pd.to_datetime(d["time"])).resample("D").sum(min_count=20)
+        return total.dropna(axis=1, how="all")
+    except Exception as e:
+        log.warning(f"Escenarios de lluvia no disponibles ({e}).")
+        return pd.DataFrame()
+
+
+def guardar_lluvia_prevista(clima: pd.DataFrame, ensamble: pd.DataFrame, emision: pd.Timestamp):
+    """Archiva lo que se preveía en cada emisión, para medir después el error real del pronóstico."""
+    lluvia = sum(p * clima[c] for c, p in PESOS_LLUVIA_CUENCA.items())
+    df = pd.DataFrame({"lluvia_mm": lluvia[lluvia.index > emision]})
+    if not ensamble.empty:
+        df = df.join(ensamble.quantile([0.1, 0.5, 0.9], axis=1).T.set_axis(["p10_mm", "p50_mm", "p90_mm"], axis=1))
+    df = df.round(1).rename_axis("fecha_objetivo").reset_index()
+    df.insert(0, "fecha_emision", str(emision.date()))
+    df["fecha_objetivo"] = df["fecha_objetivo"].dt.strftime("%Y-%m-%d")
+    previo = [pd.read_csv(ARCHIVO_LLUVIA_PREVISTA)] if ARCHIVO_LLUVIA_PREVISTA.exists() else []
+    pd.concat([*previo, df], ignore_index=True).drop_duplicates(["fecha_emision", "fecha_objetivo"], keep="last").to_csv(ARCHIVO_LLUVIA_PREVISTA, index=False)
 
 
 def obtener_indices_noaa() -> tuple[pd.Series, float]:
@@ -643,6 +679,11 @@ def unir_historial_largo(df: pd.DataFrame, df_clima: pd.DataFrame) -> tuple[pd.D
     return niveles.sort_index().asfreq("D"), clima.sort_index().asfreq("D")
 
 
+def dias_lluvia_prevista(h: int) -> int:
+    """Días de lluvia prevista que usa cada plazo. Probado con pronósticos reales archivados de 2024 a 2026."""
+    return min(h, 5) if h < 10 else 7
+
+
 def construir_variables(niveles: pd.DataFrame, clima: pd.DataFrame, h: int) -> tuple[pd.DataFrame, pd.Series]:
     """Variables conocidas al emitir (más la lluvia prevista) y cambio de nivel a h días."""
     conc = niveles["concepcion"]
@@ -655,7 +696,7 @@ def construir_variables(niveles: pd.DataFrame, clima: pd.DataFrame, h: int) -> t
     # El índice se extiende hasta el último día previsto: si no, el día de emisión se queda sin lluvia futura.
     dias = pd.date_range(min(niveles.index[0], clima.index[0]), max(niveles.index[-1], clima.index[-1]))
     lluvia = sum(peso * clima[col] for col, peso in PESOS_LLUVIA_CUENCA.items()).reindex(dias)
-    tope = min(h, DIAS_LLUVIA_PREVISTA)
+    tope = dias_lluvia_prevista(h)
     X["lluvia_cuenca_futura_h"] = lluvia.rolling(tope, min_periods=1).sum().shift(-tope)
     X["lluvia_cuenca_pasada_7d"] = lluvia.rolling(7, min_periods=1).sum()
     X["lluvia_cuenca_pasada_30d"] = lluvia.rolling(30, min_periods=1).sum()
@@ -752,6 +793,68 @@ def resumir_validacion(V: pd.DataFrame) -> dict:
             "crecidas": sorted(V["crecida"].unique().tolist()), "plazos": plazos}
 
 
+def subida_maxima(conc: pd.Series, dias: int) -> pd.Series:
+    """Cuánto sube el río, como máximo, en los días siguientes a cada fecha."""
+    return pd.concat([conc.shift(-k) for k in range(1, dias + 1)], axis=1).max(axis=1, skipna=False) - conc
+
+
+def ajustar_clasificadores(X: pd.DataFrame, y: pd.Series, w: np.ndarray):
+    from sklearn.ensemble import HistGradientBoostingClassifier
+    from sklearn.impute import SimpleImputer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    logit = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=0.02, max_iter=2000)).fit(X, y, logisticregression__sample_weight=w)
+    arbol = HistGradientBoostingClassifier(max_iter=250, learning_rate=0.04, max_leaf_nodes=12, min_samples_leaf=40, l2_regularization=3, random_state=1).fit(X, y, sample_weight=w)
+    return lambda Z: (logit.predict_proba(Z)[:, 1] + arbol.predict_proba(Z)[:, 1]) / 2
+
+
+def ajustar_curva(subida_prevista: pd.Series, y: pd.Series) -> tuple[float, float]:
+    """Convierte la subida que prevé la mezcla en una probabilidad."""
+    from sklearn.linear_model import LogisticRegression
+
+    r = LogisticRegression(C=1e3).fit(subida_prevista.to_frame("m") * 10, y)
+    return float(r.intercept_[0]), float(r.coef_[0, 0])
+
+
+def combinar_riesgo(p_clasificadores, subida_prevista, curva) -> np.ndarray:
+    """Promedio de los tres modelos: logístico, árboles y la curva sobre la mezcla."""
+    p_mezcla = 1 / (1 + np.exp(-(curva[0] + curva[1] * 10 * np.asarray(subida_prevista))))
+    return (2 * np.asarray(p_clasificadores) + p_mezcla) / 3
+
+
+def validar_repunte(niveles: pd.DataFrame, clima: pd.DataFrame, V: pd.DataFrame) -> dict:
+    """Mide el riesgo de repunte en cada crecida sin haberla visto, con el río a 5,50 m o más."""
+    conc = niveles["concepcion"]
+    X, _ = construir_variables(niveles, clima, 5)
+    mezcla = V.pivot_table(index=V.index, columns="h", values="mezcla")
+    salida = {}
+    for clave, (metros, dias) in OBJETIVOS_REPUNTE.items():
+        real, previsto = subida_maxima(conc, dias), mezcla.loc[:, :dias].max(axis=1)
+        y = (real >= metros).astype(int)
+        idx = X.index[real.notna() & (X.index >= INICIO_ENTRENAMIENTO)]
+        altos = previsto.index[(conc.reindex(previsto.index) >= UMBRAL_ALERTA) & real.reindex(previsto.index).notna()]
+        margen, partes = pd.Timedelta(days=dias + 15), []
+        for desde, hasta in CRECIDAS_VALIDACION:
+            rango = idx[(idx >= desde) & (idx <= hasta)]
+            prueba = rango[rango.isin(altos)]
+            if len(prueba) < 5:
+                continue
+            fuera = lambda i: i[(i < rango[0] - margen) | (i > rango[-1] + margen)]
+            tr, cu = fuera(idx), fuera(altos)
+            p = ajustar_clasificadores(X.loc[tr], y[tr], calcular_pesos_muestra(tr, conc))(X.loc[prueba])
+            partes.append(pd.DataFrame({"p": combinar_riesgo(p, previsto[prueba], ajustar_curva(previsto[cu], y[cu])), "y": y[prueba], "sube": conc.diff(3)[prueba] > 0.03}))
+        P = pd.concat(partes)
+        P = P[~P["sube"]]  # Lo que importa es avisar cuando el río no está subiendo
+        aviso = P["p"] >= RIESGO_MEDIO
+        salida[clave] = {
+            "curva": ajustar_curva(previsto[altos], y[altos]), "dias_probados": len(P), "repuntes": int(P["y"].sum()),
+            "detectados": int((aviso & (P["y"] == 1)).sum()), "avisos": int(aviso.sum()),
+        }
+    return salida
+
+
 def cargar_o_validar(niveles, clima, forzar=False, max_dias: int = 15) -> dict:
     if ARCHIVO_VALIDACION.exists() and not forzar:
         val = json.loads(ARCHIVO_VALIDACION.read_text(encoding="utf-8"))
@@ -760,7 +863,8 @@ def cargar_o_validar(niveles, clima, forzar=False, max_dias: int = 15) -> dict:
     log.info("Validando el modelo sobre las crecidas históricas (tarda varios minutos)...")
     from joblib import Parallel, delayed
     partes = Parallel(n_jobs=-1)(delayed(validar_horizonte)(niveles, clima, h) for h in range(1, max_dias + 1))
-    val = resumir_validacion(pd.concat(partes))
+    V = pd.concat(partes)
+    val = {**resumir_validacion(V), "repunte": validar_repunte(niveles, clima, V)}
     ARCHIVO_VALIDACION.write_text(json.dumps(val, indent=1, ensure_ascii=False), encoding="utf-8")
     return val
 
@@ -768,12 +872,12 @@ def cargar_o_validar(niveles, clima, forzar=False, max_dias: int = 15) -> dict:
 # ==============================================================================
 # 5. PRONÓSTICO
 # ==============================================================================
-def entrenar_y_predecir(niveles: pd.DataFrame, clima: pd.DataFrame, validacion: dict, max_dias: int = 15) -> pd.DataFrame:
+def entrenar_y_predecir(niveles: pd.DataFrame, clima: pd.DataFrame, validacion: dict, ensamble: pd.DataFrame, max_dias: int = 15) -> pd.DataFrame:
     conc = niveles["concepcion"]
     hoy = conc.last_valid_index()
     nivel_actual = float(conc[hoy])
     regimen = str(clasificar_regimen(nivel_actual, nivel_actual - conc.get(hoy - pd.Timedelta(days=3), np.nan)))
-    filas, importancia = [], {}
+    filas, importancia, por_escenario = [], {}, {}
 
     for h in range(1, max_dias + 1):
         X, y = construir_variables(niveles, clima, h)
@@ -783,6 +887,7 @@ def entrenar_y_predecir(niveles: pd.DataFrame, clima: pd.DataFrame, validacion: 
         modelo = MezclaRio().ajustar(X.loc[idx], y[idx], calcular_pesos_muestra(idx, conc))
         p = modelo.predecir(X.loc[[hoy]]).iloc[0]
         delta = float(p["mezcla"])
+        por_escenario[h] = modelo.predecir(variables_por_escenario(X.loc[[hoy]], ensamble, hoy, h))["mezcla"].values
         v = validacion["plazos"][str(h)]
         e = v.get(regimen, v["alto"])
         # Rango probable: error histórico en esta misma situación, ampliado si los tres modelos no coinciden.
@@ -803,6 +908,13 @@ def entrenar_y_predecir(niveles: pd.DataFrame, clima: pd.DataFrame, validacion: 
                 # Es informativo: un fallo aquí no debe impedir publicar datos y proyecciones.
                 log.exception("No se pudo calcular la importancia de variables a %d días.", h)
 
+    try:
+        guardar_riesgo_repunte(niveles, clima, validacion, ensamble, hoy, pd.DataFrame(por_escenario), pd.DataFrame(filas))
+    except Exception:
+        # Un riesgo viejo confunde más que no mostrar ninguno.
+        ARCHIVO_RIESGO.unlink(missing_ok=True)
+        log.exception("No se pudo calcular el riesgo de repunte; se continúa sin él.")
+
     df_proj = pd.DataFrame(filas)
     df_proj.to_csv(ARCHIVO_PROYECCION, index=False)
     previo = [pd.read_csv(ARCHIVO_HIST_PROJ)] if ARCHIVO_HIST_PROJ.exists() else []
@@ -812,6 +924,62 @@ def entrenar_y_predecir(niveles: pd.DataFrame, clima: pd.DataFrame, validacion: 
     if importancia:
         ARCHIVO_IMPORTANCIA.write_text(json.dumps(importancia, indent=2, ensure_ascii=False), encoding="utf-8")
     return df_proj
+
+
+def texto_probabilidad(p: float) -> str:
+    """Los extremos se redondean: con tan pocas crecidas no se puede afirmar un 1 % ni un 99 %."""
+    return "Menos de 5 %" if p < 0.05 else "Más de 95 %" if p > 0.95 else f"{p * 100:.0f} %"
+
+
+def variables_por_escenario(x_hoy: pd.DataFrame, ensamble: pd.DataFrame, hoy: pd.Timestamp, h: int) -> pd.DataFrame:
+    """Repite las variables de hoy cambiando solo la lluvia futura por la de cada escenario."""
+    if ensamble.empty:
+        return x_hoy
+    futura = ensamble[ensamble.index > hoy].head(dias_lluvia_prevista(h)).sum()
+    return pd.concat([x_hoy] * len(futura), ignore_index=True).assign(lluvia_cuenca_futura_h=futura.values)
+
+
+def guardar_riesgo_repunte(niveles, clima, validacion, ensamble, hoy, por_escenario: pd.DataFrame, proyeccion: pd.DataFrame):
+    """Probabilidad de repunte, escenarios de lluvia y señales de alerta para el tablero."""
+    conc = niveles["concepcion"]
+    nivel = float(conc[hoy])
+    res = {"fecha": str(hoy.date()), "nivel_m": round(nivel, 2), "aplica": nivel >= UMBRAL_ALERTA, "escenarios": len(ensamble.columns), "riesgos": {}}
+
+    if res["aplica"]:
+        X, _ = construir_variables(niveles, clima, 5)
+        x_esc = variables_por_escenario(X.loc[[hoy]], ensamble, hoy, 5)
+        for clave, (metros, dias) in OBJETIVOS_REPUNTE.items():
+            real = subida_maxima(conc, dias)
+            idx = X.index[real.notna() & (X.index >= INICIO_ENTRENAMIENTO)]
+            p = ajustar_clasificadores(X.loc[idx], (real[idx] >= metros).astype(int), calcular_pesos_muestra(idx, conc))(x_esc)
+            val = validacion["repunte"][clave]
+            prob = float(combinar_riesgo(p, por_escenario.loc[:, :dias].max(axis=1), val["curva"]).mean())
+            res["riesgos"][clave] = {
+                "cm": round(metros * 100), "dias": dias, "probabilidad": round(prob, 3),
+                "nivel": "Alto" if prob >= RIESGO_ALTO else "Medio" if prob >= RIESGO_MEDIO else "Bajo",
+                **{k: val[k] for k in ("repuntes", "detectados", "avisos", "dias_probados")},
+            }
+
+    if not ensamble.empty:
+        futura = ensamble[ensamble.index > hoy]
+        cuantiles = (nivel + por_escenario).quantile([0.1, 0.9])
+        res["segun_lluvia"] = [{"dias": h, "poca_m": round(float(cuantiles.loc[0.1, h]), 2), "mucha_m": round(float(cuantiles.loc[0.9, h]), 2)} for h in (3, 7, 15)]
+        q = futura.head(10).sum().quantile([0.1, 0.5, 0.9]).round(0)
+        res["lluvia_10d_mm"] = {"p10": q[0.1], "p50": q[0.5], "p90": q[0.9], "prob_100": round(float((futura.head(10).sum() >= 100).mean()), 3)}
+
+    dv = niveles["vallemi"].loc[:hoy].diff().tail(2) * 100
+    lluvia_3d = float(sum(p * clima[c] for c, p in PESOS_LLUVIA_CUENCA.items()).loc[:hoy].tail(3).sum())
+    dc = float(conc.loc[:hoy].diff().iloc[-1] * 100)
+    venia_bajando = float(conc.loc[:hoy].tail(30).max()) - nivel >= 0.05
+    lluvia_10d = res.get("lluvia_10d_mm")
+    res["senales"] = [
+        {"nombre": "Lluvia fuerte en la cuenca", "activa": bool(lluvia_10d and lluvia_10d["prob_100"] >= 0.25),
+         "detalle": f"{round(lluvia_10d['prob_100'] * len(ensamble.columns))} de {len(ensamble.columns)} escenarios superan 100 mm en 10 días" if lluvia_10d else "Sin escenarios de lluvia hoy"},
+        {"nombre": "Vallemí vuelve a subir", "activa": bool((dv > 0.5).all()), "detalle": f"Cambió {dv.iloc[0]:+.0f} y {dv.iloc[1]:+.0f} cm en los últimos dos días"},
+        {"nombre": "Concepción deja de bajar sin lluvia", "activa": bool(venia_bajando and dc > -0.5 and lluvia_3d < 10),
+         "detalle": f"Cambió {dc:+.0f} cm desde el parte anterior, con {lluvia_3d:.0f} mm en 3 días"},
+    ]
+    ARCHIVO_RIESGO.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def _agrupar_categoria_variable(nombre: str) -> str:
@@ -878,6 +1046,10 @@ def enviar_alerta_telegram(df_hist: pd.DataFrame, df_proj: pd.DataFrame):
         f"• *Nivel hoy:* {n_hoy:.2f} m ({v_hoy:+.0f} cm)\n"
         f"• *En 3 días:* {p3:.2f} m | *7 días:* {p7:.2f} m | *15 días:* {p15:.2f} m (tendencia incierta)"
     )
+    if ARCHIVO_RIESGO.exists():
+        riesgo = json.loads(ARCHIVO_RIESGO.read_text(encoding="utf-8")).get("riesgos", {}).get("20cm_15d")
+        if riesgo:
+            msg += f"\n• *Riesgo de repunte* (20 cm o más en 15 días): {riesgo['nivel'].lower()}, {texto_probabilidad(riesgo['probabilidad']).lower()}"
     try:
         requests.post(
             f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
@@ -906,7 +1078,9 @@ def main(paginas_iniciales: int = PAGINAS_BACKFILL_INICIAL, revalidar: bool = Fa
     df_hist, df_clima, _ = sincronizar_base_datos(paginas_backfill=args.paginas)
     niveles, clima = unir_historial_largo(df_hist, df_clima)
     validacion = cargar_o_validar(niveles, clima, forzar=(revalidar or args.validar))
-    df_proj = entrenar_y_predecir(niveles, clima, validacion, max_dias=15)
+    ensamble = obtener_ensamble_lluvia()
+    guardar_lluvia_prevista(clima, ensamble, niveles["concepcion"].last_valid_index())
+    df_proj = entrenar_y_predecir(niveles, clima, validacion, ensamble, max_dias=15)
     log.info(f"Pronóstico emitido con {df_proj['dias_entrenamiento'].iloc[0]} días de entrenamiento.")
     ejecutar_auditoria(df_hist)
     actualizar_cache_noticias_seguro()

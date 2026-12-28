@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Tablero Web Interactivo — Monitor Hidrológico de Concepción (v7.1)
+Tablero Web Interactivo — Monitor Hidrológico de Concepción (v8.0)
 Orden de lectura: nivel frente al muro, indicadores, proyección, situación y detalle por pestañas.
 """
 
@@ -407,7 +407,7 @@ def renderizar_portada(nivel, var_cm, pico, fecha_hoy, es_manual):
     rel = f"El río está <b>{dist} por {'encima' if dif >= 0 else 'debajo'} del muro</b>"
     ref = "la última lectura oficial" if es_manual else "el parte anterior"
     if round(var_cm) == 0:
-        mov = f"sin cambios respecto de {ref}"
+        mov = "sin cambios respecto " + ("de la última lectura oficial" if es_manual else "del parte anterior")
     else:
         mov = f"{'subió' if var_cm > 0 else 'bajó'} {abs(var_cm):.0f} cm desde {ref}"
     origen = "Lectura manual cargada en este tablero (COE / Puerto)" if es_manual else f"Parte oficial DMH del {fecha_hoy.strftime('%d/%m/%Y')}, 07:00"
@@ -468,6 +468,30 @@ def renderizar_situacion(df_hist, df_proj, nivel_hoy, meta, noticias_pkg):
     li_acc = "".join(f"<li><b>{esc(a['categoria'])}.</b> {esc(a['accion'])}</li>" for a in acciones) or "<li>Sin alertas nuevas en las noticias locales.</li>"
     st.html(f"""<section class="situacion"><div><h3>Situación</h3><ul class="lista">{''.join(f'<li>{i}</li>' for i in items)}</ul></div>
 <div><h3>Recomendaciones</h3><ul class="lista">{li_acc}<li>Ante cualquier diferencia, valen los avisos del COE y de la DMH.</li></ul></div></section>""")
+
+
+def renderizar_riesgo(f_hoy, t):
+    """Riesgo de que el río vuelva a subir. Solo se muestra si corresponde al último parte."""
+    if not motor.ARCHIVO_RIESGO.exists():
+        return
+    r = json.loads(motor.ARCHIVO_RIESGO.read_text(encoding="utf-8"))
+    if not r.get("aplica") or r.get("fecha") != str(f_hoy.date()):
+        return
+    titulo("Riesgo de que vuelva a subir", "Probabilidad de que el río suba por encima del nivel del último parte, según el modelo y los escenarios de lluvia.")
+    colores = {"Bajo": t["success"], "Medio": t["warning"], "Alto": t["danger"]}
+    celdas = [(f"{x['cm']} cm o más en {x['dias']} días", f'<span style="color:{colores[x["nivel"]]}">{x["nivel"]}</span>', f"{motor.texto_probabilidad(x['probabilidad'])} de probabilidad") for x in r["riesgos"].values()]
+    activas = sum(x["activa"] for x in r["senales"])
+    celdas.append(("Señales de alerta", f"{activas} de {len(r['senales'])}", "Se revisan con cada parte"))
+    st.html('<dl class="indicadores">' + "".join(f'<div><dt>{a}</dt><dd class="v" style="margin-left:0">{b}</dd><dd class="n" style="margin-left:0">{c}</dd></div>' for a, b, c in celdas) + "</dl>")
+
+    li_s = "".join(f'<li><b>{esc(x["nombre"])}.</b> <b style="color:{t["danger"] if x["activa"] else t["success"]}">{"Activa" if x["activa"] else "Inactiva"}</b><span class="meta">{esc(x["detalle"])}</span></li>' for x in r["senales"])
+    li_l = "".join(f'<li><b>En {x["dias"]} días.</b> Con poca lluvia, {nf(x["poca_m"])} m. Con mucha, {nf(x["mucha_m"])} m.</li>' for x in r.get("segun_lluvia", []))
+    if q := r.get("lluvia_10d_mm"):
+        li_l += f'<li><b>Lluvia en 10 días.</b> Lo más probable son {nf(q["p50"], 0)} mm en la cuenca cercana; en 1 de cada 10 escenarios, más de {nf(q["p90"], 0)} mm.</li>'
+    st.html(f"""<section class="situacion"><div><h3>Señales de alerta</h3><ul class="lista">{li_s}</ul></div>
+<div><h3>Según cuánto llueva</h3><ul class="lista">{li_l or '<li>Hoy no se pudieron consultar los escenarios de lluvia.</li>'}</ul></div></section>""")
+    v = r["riesgos"]["20cm_15d"]
+    st.html(f'<p class="bajada">Probado en crecidas pasadas con el río sin subir: detectó {v["detectados"]} de {v["repuntes"]} repuntes de 20 cm a 15 días, y {v["avisos"] - v["detectados"]} de sus {v["avisos"]} avisos fueron falsas alarmas. La crecida de diciembre de 2026 superó todos los registros anteriores, así que un riesgo bajo no significa que no pueda pasar.</p>')
 
 
 def construir_sparkline_svg(valores: list, color: str) -> str:
@@ -914,6 +938,8 @@ def bloque_grafico():
 
 
 bloque_grafico()
+if not usar_manual:
+    renderizar_riesgo(f_hoy, tema)
 renderizar_situacion(df_hist, df_pv, n_hoy, meta, noticias_pkg)
 st.write("")
 

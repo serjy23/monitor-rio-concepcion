@@ -1,6 +1,17 @@
 {
-  "actualizado_py": "27/12/2026 20:21 PY",
+  "actualizado_py": "27/12/2026 22:19 PY",
   "noticias": [
+    {
+      "titulo": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón",
+      "fuente": "La Pirámide",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdzdNR25EZUlHTFFvd0Z1Y2g3U3N5X0ptU0NEYWlJbk1sMUEyaHQ0N2Z1OEYwRlF6RVRvNlFMZ2E0M0tFamdqVEZGbkJOMm5aZHl2NUNCMWZHU3k2SkF4azR1UUJLcDJweS15VnNmX3ZqbXVIb3ZPQWNGSDU5Q2xMaWQ0cHFwS3VsV3JOaDhOQ0g2M240N1Mzd1JsZVZvSmVKLVFudXQzVWEtelFwcE9ZaG0tdTRQejN2ZDVLTl9aQ0dYUWNVaFZoU3lFOEg5dUZKU2pxLUVKQ09rYUXSAeABQVVfeXFMTVc2ckQ5d2xCbGxyVXhWSGVlZmYxenBOUU5lcmtMWnptdWF6TFE4Y21RdWdzNkVFTEU2NHNVTkJaaTl2M2dnQnZneF9zN01NbGhyeTJlcjRQemlYdXRCZUhISVdaZFY5QWdDa0VoX3M5WmVWcC1SZW9sclVMMkdXRHZqSU13SllqZnMxdy1fbUlpN2VWSEo5Zm9ZOTFFZWZWdnh6M3VzLUJYdFRyWDFmQzZRcTVldXFtWjMtM2FfZ0lmaEZTaXo5Wk9RNXd0TlhYcWYxV2M1TW9CcGhkYXVNRXY?oc=5",
+      "fecha_txt": "27/12/2026 21:51 PY",
+      "resumen": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón La Pirámide",
+      "etiquetas": [
+        "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
     {
       "titulo": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
       "fuente": "EntreMedios",
@@ -419,15 +430,6 @@
       "resumen": "",
       "etiquetas": [],
       "prioridad_max": 4
-    },
-    {
-      "titulo": "Concepción: después de un mes el río Paraguay experimenta su primer descenso",
-      "fuente": "ABC Color",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUDVIVkJJemtDWlZKTGlheFVOLU1xaTd0Ykl2TEtURDU1ajgtc3lneEJ2RXJLSE5oZWdSTmp2T0hvUzlIY2ozR0NkQUcxbXNOc2pwd3U0NnoxTW5tTXZYYjFCenN0cEFLcFdXanJNY2h4SnV1OXZfcnhSeE1oWF9jQmY2OHdkTTBQOVJZdnZRcWtGRUpHc3Jqc1dEZ1hRYkhRUVo4S1FxU2l5c2kzbWY2M0VYMlg4SFhsLVFsQmpn?oc=5",
-      "fecha_txt": "26/12/2026 17:45 PY",
-      "resumen": "Concepción: después de un mes el río Paraguay experimenta su primer descenso ABC Color",
-      "etiquetas": [],
-      "prioridad_max": 4
     }
   ],
   "acciones": [
@@ -436,8 +438,8 @@
       "prioridad": "Alta",
       "orden": 1,
       "accion": "Priorizar el traslado diurno de adultos mayores, niños, embarazadas y personas con movilidad reducida; verificar puntos de refugio vigentes con el COE y resguardar documentos y medicamentos en bolsa impermeable.",
-      "disparado_por": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
-      "fuente": "EntreMedios"
+      "disparado_por": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón",
+      "fuente": "La Pirámide"
     },
     {
       "categoria": "Riesgo estructural y muro",
