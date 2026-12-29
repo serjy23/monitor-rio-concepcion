@@ -7,7 +7,7 @@
   "20cm_7d": {
    "cm": 20,
    "dias": 7,
-   "probabilidad": 0.007,
+   "probabilidad": 0.005,
    "nivel": "Bajo",
    "repuntes": 33,
    "detectados": 23,
@@ -17,7 +17,7 @@
   "20cm_15d": {
    "cm": 20,
    "dias": 15,
-   "probabilidad": 0.016,
+   "probabilidad": 0.011,
    "nivel": "Bajo",
    "repuntes": 74,
    "detectados": 61,
@@ -27,7 +27,7 @@
   "50cm_15d": {
    "cm": 50,
    "dias": 15,
-   "probabilidad": 0.013,
+   "probabilidad": 0.008,
    "nivel": "Bajo",
    "repuntes": 46,
    "detectados": 28,
@@ -43,19 +43,19 @@
   },
   {
    "dias": 7,
-   "poca_m": 8.76,
-   "mucha_m": 8.98
+   "poca_m": 8.82,
+   "mucha_m": 8.91
   },
   {
    "dias": 15,
-   "poca_m": 8.17,
+   "poca_m": 8.3,
    "mucha_m": 8.45
   }
  ],
  "lluvia_10d_mm": {
-  "p10": 10.0,
-  "p50": 34.0,
-  "p90": 67.0,
+  "p10": 9.0,
+  "p50": 25.0,
+  "p90": 48.0,
   "prob_100": 0.0
  },
  "senales": [

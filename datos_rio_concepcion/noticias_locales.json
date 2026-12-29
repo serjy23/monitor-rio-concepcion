@@ -1,17 +1,6 @@
 {
-  "actualizado_py": "28/12/2026 16:16 PY",
+  "actualizado_py": "29/12/2026 00:53 PY",
   "noticias": [
-    {
-      "titulo": "¿Qué tan cerca está el río Paraguay de superar el muro de contención de Alberdi?",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/nacionales/2026/12/28/que-tan-cerca-esta-el-rio-paraguay-de-superar-el-muro-de-contencion-de-alberdi/",
-      "fecha_txt": "28/12/2026 06:43 PY",
-      "resumen": "",
-      "etiquetas": [
-        "Riesgo estructural y muro"
-      ],
-      "prioridad_max": 1
-    },
     {
       "titulo": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón",
       "fuente": "La Pirámide",
@@ -24,10 +13,21 @@
       "prioridad_max": 1
     },
     {
+      "titulo": "La CARU advirtió que Boca del Gualeguaychú, Colón y Concepción del Uruguay podrían superar el nivel de evacuación",
+      "fuente": "Diario El Argentino de Gualeguaychú",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQdUV5dENSQXdPbHF2LXJLVWE5VFN6bVZVYUh0MVdJMjM4WWNaVFdQY2sxRElYRFA5LWRibGhGQnhKdjJLc3pXOC1USmNfb0xxWlA1azZZN2hzQ1VCV2lwMUpXaHhDTGFBc08zdndWLUV0RjdEZUFnNzBIckZDZ2p4Nk5aWlQ5NERWckpHcmdEZ19QYThVamV2bjZ3SEtyX0RqR1lvbHJrZlBNcW5ma0RBR19lSDVDeE96azZ4U21oZm9SZ0VqRkY2ajN5U3VMaERoRmFiLUx4MGUwM1RSeXV3SGJWLWI?oc=5",
+      "fecha_txt": "27/12/2026 18:49 PY",
+      "resumen": "La CARU advirtió que Boca del Gualeguaychú, Colón y Concepción del Uruguay podrían superar el nivel de evacuación Diario El Argentino de Gualeguaychú",
+      "etiquetas": [
+        "Evacuación y albergues"
+      ],
+      "prioridad_max": 1
+    },
+    {
       "titulo": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
       "fuente": "EntreMedios",
       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPVThqTVNmeEQwMENCRmg3NTI0ZERPN281aHptbDBnRFBlMmxUN0xhdGlCZE5MM1NQVWJRbThVSDQ2ZjVncF9oUVFLdWxNV1lPMUpiQUlfbkdTZjhCUGN2UjVpSnIzb2U5b0MxRTFFYVVucm9sRDQwWFdzZlkwMHMxUnpJbWtwVEEtd3h1OE1Ec2M1SVZYRE8wa2V2MkJfRGpIVUZocVBNV09XMV9hdTRNVk84R0xYOE5SZ05hSkR4Q2Nka3g0Wmh2ZEh1R1J1SFZQRlQxSGJQLW1IQUxy?oc=5",
-      "fecha_txt": "27/12/2026 13:24 PY",
+      "fecha_txt": "27/12/2026 13:25 PY",
       "resumen": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos EntreMedios",
       "etiquetas": [
         "Evacuación y albergues"
@@ -88,29 +88,6 @@
       "etiquetas": [
         "Evacuación y albergues",
         "Energía, agua y salud"
-      ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción",
-      "fuente": "La Nación",
-      "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQcUktZWUwUGtPZG9LZnpNSUFJNzJuNGN1YnJ1UW1kVWJvNERIZFVqRnZXUXFkcW1FVk1uTzBBWTkzMmlUbjM4dGtyOS1CQlZPV2U2eVRIZUVuOVFoanhQZWdCWHJMTjlPOF9WbnhPTmlZQW5sUnFxeS0tRGhTNWo1ZWhobWI3NVE1RFFrZ0pLV01NQ0NJRUpKaFhTc1h2cnkzemJTMFpEem13Sy13WVFDb1VjWnJpVzhUZUdXS0gxNWlNS0F3blZqOGtqWQ?oc=5",
-      "fecha_txt": "22/12/2026 05:00 PY",
-      "resumen": "Por riesgo de inundación, IPS activa evacuación preventiva de su hospital en Concepción La Nación",
-      "etiquetas": [
-        "Evacuación y albergues",
-        "Energía, agua y salud"
-      ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Concepción: el río Paraguay supera la altura del muro de contención y comienza a inundar el centro histórico",
-      "fuente": "Ñanduti",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdHI2SGMzSnJYRFpVRUpYWHJQUTR2T1lJamhha3poYThKbHpsRG1aQUNuQmNwQkNORzNUZ2ZxT3RuUEYzSVJnR2RHTXQ4X3NxY25lWTdVSS05Nks2NWFZUWl3V0pRUV9yWGctLUdGWDF0OWJ1Y3g1U1dKcHJuYVBCMWExSGJ5MEFmeGhkOHBjazR4bkFtNzJLTDNCNWFoTEVfbEZGek9XYmgzRlZHYTFuelBEZEhRNnFqRklQOXUyZVdncXh6T2RtSHR3?oc=5",
-      "fecha_txt": "21/12/2026 17:18 PY",
-      "resumen": "Concepción: el río Paraguay supera la altura del muro de contención y comienza a inundar el centro histórico Ñanduti",
-      "etiquetas": [
-        "Riesgo estructural y muro"
       ],
       "prioridad_max": 1
     },
@@ -215,17 +192,6 @@
       "prioridad_max": 2
     },
     {
-      "titulo": "Río Paraguay acecha subestación de ANDE y podría dejar sin luz a la planta de agua de Viñas Cué, advierte informe",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/economia/2026/12/27/rio-paraguay-acecha-subestacion-de-ande-y-podria-dejar-sin-luz-a-la-planta-de-agua-de-vinas-cue-advierte-informe/",
-      "fecha_txt": "27/12/2026 13:54 PY",
-      "resumen": "",
-      "etiquetas": [
-        "Energía, agua y salud"
-      ],
-      "prioridad_max": 2
-    },
-    {
       "titulo": "Concepción: río Paraguay presenta lento avance y ganaderos evitan que agua corte ruta PY05 - Clima",
       "fuente": "ABC Color",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOdlZ3NnVoR3l0eWV0eUl1NDdBVWMzRUZRREpOazF2by1MSEdyNFRheE04UW9sR3VrODRIOWRtN3psMGFZWG5LekFOZzZoLUhQcHVPazhCcS04S09tVVEtWkFiVHhBQnluXzUyMmhHaUJmdlZRN283dl9ZWmE1YnBRa3JFaTBvMzY0NW50STcyOFFFU2czT0pvcUt4NjM5eTlNOUUtLTlGN0Q1S0lIaW9TakNlNW5vUzluSnFuWGpFRlhFM2RUOUhJMlNB?oc=5",
@@ -292,6 +258,17 @@
       "prioridad_max": 2
     },
     {
+      "titulo": "Crecida del río Paraguay pone en riesgo el suministro de agua potable en Concepció",
+      "fuente": "Diario HOY – En Paraguay y el Mundo",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdjVKb0VjSE85VGdmY0pVQnJwVUpZZEhKem15YnVzY3FJQmJENzhXRWxGQjNESFJ5bU9SU2s2T0R6VDlCUVNibFBYaUlqYlVBZzZtV1RkNkI0TTlIZzJHT1hQS0Y3dl9MOXg5N1hOV2NRN0hFOXAwWExUZnIzZ0NFRm5XVmw4VTJvR2czWGY5eU96Q3pZX3ZlSklmaWdBMjhTbWhnbDZrQWVNZmN1RHdYRnhSeC1fWXhHa19pb2dmSllsWjlpNlE?oc=5",
+      "fecha_txt": "22/12/2026 14:30 PY",
+      "resumen": "Crecida del río Paraguay pone en riesgo el suministro de agua potable en Concepció Diario HOY – En Paraguay y el Mundo",
+      "etiquetas": [
+        "Energía, agua y salud"
+      ],
+      "prioridad_max": 2
+    },
+    {
       "titulo": "Inundación histórica en Concepción deja a Essap fuera de servicio y familias se quedan sin agua potable",
       "fuente": "Última Hora",
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQZ0ZUTEZtSkVZX3Q3eVJSZjU0NWowUHJEbVBTZEoyMmhybXh3bmFUbFJndTgtQnk3aVEwX3preXFxZDB0djY1Uk9LZDRPaVJzWEE2TWdpS1doOGZzc1Nmdmx1dnVyQjFrNjV2ajFwNWNscFFuUjFvMFI1dG9YRUNJX2RGdHdFSDBCalcxZVR0eURVaDJneWpsSlpuSzlGMjhqMmloWjJGbkdtdFRXa2ZabzR1YnpYcDlfTUZ0MEo4ZGxLUVAwMGVWb3NR0gHXAUFVX3lxTFBOZjI4ZzBSeGt5VnVGZlQ3WDNBV3ZiY3pNZ3F1dFRSalM4VGJRd3RyUnlqdWtZOFZhRmdRbkVQaWswMk5tWmlVb2JQcnNfS3c2WDRHYTRqeWgzVW1UZmo1a18xeldXSUNKUktDVEpIWkJ0Zl8zQ1g5bEl5eWVuZmV6aW1VTDF3T19JU1lyeWF4VTRoRk1uR3FZUWFpdlZkRFpsazJfX1NmVTNTeF8zeGJTMHd5VTQ0SnY3QmM1UngzaWtpandnNGRrTk13d080YWR5bDNJblRZ?oc=5",
@@ -301,6 +278,17 @@
         "Energía, agua y salud"
       ],
       "prioridad_max": 2
+    },
+    {
+      "titulo": "Concepción se prepara para una jornada lluvia ligera este martes",
+      "fuente": "el tucumano",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOWUlNdkJoSFJ6Y1I4YndNNFprX1YxWjBTWmxfcFQ4WmlGZC1xMW9BZ0czN0NkNjN2QWV6S0ZuVG5VS3daUi1PSnlUTnYwMzRwVnRXS0lEZlpnRkItUUZyYnJGSmFDbDR0ekxvck1sSXlIenU0WHhoQlJrOElldkxWYTNiS0xXUG9KdWVVNlppaGcyYVVYMWdCOHFjMUxDWW1MT1hQVFc4am1rMU8td3Npbm9R?oc=5",
+      "fecha_txt": "29/12/2026 00:02 PY",
+      "resumen": "Concepción se prepara para una jornada lluvia ligera este martes el tucumano",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
     },
     {
       "titulo": "Río Paraguay da primera señal de bajada pero persiste preocupación por lluvias en Concepción",
@@ -347,17 +335,6 @@
       "prioridad_max": 3
     },
     {
-      "titulo": "Daños por el temporal desatado en Concepción del Uruguay y la región",
-      "fuente": "La Prensa Federal",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQa05fMXh2YkNzZVpNMV96bFg0RTdxRlU3SGRDaE1JbHNxblpQeVNwVTRHZS1GOUNGY016cXdWZ0ZLUEkwbEhyRTZMYjZPSW1ncE1HSDFBUGZnWF91Zk9rczBjUUN5eUIya3RObEpxLUtKNFFtTk56ak51VVlWT0t5ZE9ObmJJVlc0MzVuei1IcXRaNEdlbW1wV0YtNTBjMFlodFMxZHUtQQ?oc=5",
-      "fecha_txt": "22/12/2026 11:08 PY",
-      "resumen": "Daños por el temporal desatado en Concepción del Uruguay y la región La Prensa Federal",
-      "etiquetas": [
-        "Lluvias y alertas DMH"
-      ],
-      "prioridad_max": 3
-    },
-    {
       "titulo": "Temporal: Paraná, Gualeguay y Concepción fueron afectadas",
       "fuente": "R2820",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQLWJDMWN0SS1rdkRpWExnNGc4XzFkMThSLS1rRG43UnJoOFZNbzN3ZU1ER2VqYTRkQzFxSW1wLWZOYUl3ZHVESnhLR3lrUnYySzNfZkp1VnMxMG5lbnpSWWZidHpEc05wQlY5RGFHZWY2emE1SXlQMHdKdldmTkJqVDNFZUYybTRxVDU4WHRCTW1DaUV6cFR3RlkyOGNTWm1DMmJhM3NNa9IBrAFBVV95cUxPbEo1NHFnRE42TmNtRE95SllOcWx5TlFhWnNCLTJ4amMtSlR4U2JoaVU1YnV6bFN5TlBmYzltVExrZ1dKWFRhUnprYjIxYjRpWHRtSVNwUXlUZmp1SlJxM29UV1gzcWhCMkdZUGRuWFV6dGFLcFVTc1dnVFFjZTlwaXEtdGdKY2xNaER3ZUN2SUNJbkVtSmNNcGZrV1lOM3AzY3ZQNklHRXpQNDNk?oc=5",
@@ -369,15 +346,31 @@
       "prioridad_max": 3
     },
     {
-      "titulo": "Concepción: el clima anticipa lluvia ligera y una máxima de 39°C",
-      "fuente": "el tucumano",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMFMtWFAtdzA5ZVczRzY2T0llekN0Mm1MSkV6SUFiWGZ2RVQ0MlNlQWZaNXVCWlRWT3RqTmV0YUdxZldJYzJ4VF9mdmk4NFFsb3JSS21udkRoNWhmVjdwQXdxaGZidkhoVnc5Z1ZMNm9PaG1xZm84OFJPYlJCTGxNSXJzLXFXNzI5RlVnWkI5MmZrMDFuNHBWRjVzaW9rWDJlVjNKQ1BqaFRuMms4MUsyRmxNTQ?oc=5",
-      "fecha_txt": "22/12/2026 00:02 PY",
-      "resumen": "Concepción: el clima anticipa lluvia ligera y una máxima de 39°C el tucumano",
-      "etiquetas": [
-        "Lluvias y alertas DMH"
-      ],
-      "prioridad_max": 3
+      "titulo": "Concepcioneros toman las armas para evitar robo de pertenencias de sus casas",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/policiales/2026/12/28/vecinos-de-concepcion-toman-las-armas-para-evitar-robo-de-sus-pertenencias/",
+      "fecha_txt": "28/12/2026 20:42 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Río Paraguay se estaciona y mantiene su nivel en Asunción desde la mañana",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/nacionales/2026/12/28/rio-paraguay-se-estaciona-y-mantiene-su-nivel-en-asuncion-desde-la-manana/",
+      "fecha_txt": "28/12/2026 20:14 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Crecida del río Paraguay continuaría hasta julio del 2027, advierten",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-continuaria-hasta-julio-del-2027-advierten/",
+      "fecha_txt": "28/12/2026 18:08 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
     },
     {
       "titulo": "“Una catástrofe”: comerciantes de Concepción hablan de parálisis económica por inundaciones",
@@ -399,10 +392,10 @@
     },
     {
       "titulo": "Río Ypané queda como única entrada y salida del Centro Histórico de Asunción",
-      "fuente": "www.adndigital.com.py",
+      "fuente": "ADN Paraguayo",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOXzJiV3lMQThzZU1IalcydWllQUlud0JDQzRQVEJCUWl0RTJUZEM5a09KX0NBM0cwY2xweGJkQU9UM09EbXJISUtVa09USUtIZUI3cWFxR3VGdEFGcG82Umh1TC1ibGl0SERCNXJ0UDlPcDVjN1N4Z3JPQlR5SmhFS3hreHhsbkRETERrTU96czFxdXprVlQxOERoUERPVlRRMTVrcWg1ak1sTGc?oc=5",
       "fecha_txt": "28/12/2026 15:22 PY",
-      "resumen": "Río Ypané queda como única entrada y salida del Centro Histórico de Asunción www.adndigital.com.py",
+      "resumen": "Río Ypané queda como única entrada y salida del Centro Histórico de Asunción ADN Paraguayo",
       "etiquetas": [],
       "prioridad_max": 4
     },
@@ -436,20 +429,20 @@
   ],
   "acciones": [
     {
-      "categoria": "Riesgo estructural y muro",
-      "prioridad": "Alta",
-      "orden": 1,
-      "accion": "Evitar acercarse a la ribera socavada, muros de contención con filtraciones o estructuras húmedas antiguas; reportar fisuras nuevas a la Municipalidad o Bomberos Voluntarios (132).",
-      "disparado_por": "¿Qué tan cerca está el río Paraguay de superar el muro de contención de Alberdi?",
-      "fuente": "ABC Color"
-    },
-    {
       "categoria": "Evacuación y albergues",
       "prioridad": "Alta",
       "orden": 1,
       "accion": "Priorizar el traslado diurno de adultos mayores, niños, embarazadas y personas con movilidad reducida; verificar puntos de refugio vigentes con el COE y resguardar documentos y medicamentos en bolsa impermeable.",
       "disparado_por": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón",
       "fuente": "La Pirámide"
+    },
+    {
+      "categoria": "Riesgo estructural y muro",
+      "prioridad": "Alta",
+      "orden": 1,
+      "accion": "Evitar acercarse a la ribera socavada, muros de contención con filtraciones o estructuras húmedas antiguas; reportar fisuras nuevas a la Municipalidad o Bomberos Voluntarios (132).",
+      "disparado_por": "Al borde del colapso, Concepción pide ayuda internacional por la crecida del río",
+      "fuente": "Diario HOY – En Paraguay y el Mundo"
     },
     {
       "categoria": "Energía, agua y salud",
