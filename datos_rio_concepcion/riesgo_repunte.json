@@ -1,13 +1,13 @@
 {
- "fecha": "2026-12-30",
- "nivel_m": 9.26,
+ "fecha": "2026-12-31",
+ "nivel_m": 9.13,
  "aplica": true,
  "escenarios": 31,
  "riesgos": {
   "20cm_7d": {
    "cm": 20,
    "dias": 7,
-   "probabilidad": 0.005,
+   "probabilidad": 0.007,
    "nivel": "Bajo",
    "repuntes": 33,
    "detectados": 23,
@@ -17,7 +17,7 @@
   "20cm_15d": {
    "cm": 20,
    "dias": 15,
-   "probabilidad": 0.012,
+   "probabilidad": 0.014,
    "nivel": "Bajo",
    "repuntes": 74,
    "detectados": 61,
@@ -27,7 +27,7 @@
   "50cm_15d": {
    "cm": 50,
    "dias": 15,
-   "probabilidad": 0.007,
+   "probabilidad": 0.006,
    "nivel": "Bajo",
    "repuntes": 46,
    "detectados": 28,
@@ -38,41 +38,41 @@
  "segun_lluvia": [
   {
    "dias": 3,
-   "poca_m": 8.85,
-   "mucha_m": 8.88
+   "poca_m": 8.75,
+   "mucha_m": 8.75
   },
   {
    "dias": 7,
-   "poca_m": 8.47,
-   "mucha_m": 8.62
+   "poca_m": 8.31,
+   "mucha_m": 8.37
   },
   {
    "dias": 15,
-   "poca_m": 8.03,
-   "mucha_m": 8.33
+   "poca_m": 7.91,
+   "mucha_m": 8.12
   }
  ],
  "lluvia_10d_mm": {
-  "p10": 11.0,
-  "p50": 26.0,
-  "p90": 102.0,
-  "prob_100": 0.129
+  "p10": 17.0,
+  "p50": 42.0,
+  "p90": 92.0,
+  "prob_100": 0.097
  },
  "senales": [
   {
    "nombre": "Lluvia fuerte en la cuenca",
    "activa": false,
-   "detalle": "4 de 31 escenarios superan 100 mm en 10 días"
+   "detalle": "3 de 31 escenarios superan 100 mm en 10 días"
   },
   {
    "nombre": "Vallemí vuelve a subir",
    "activa": false,
-   "detalle": "Cambió -9 y -16 cm en los últimos dos días"
+   "detalle": "Cambió -16 y -15 cm en los últimos dos días"
   },
   {
    "nombre": "Concepción deja de bajar sin lluvia",
    "activa": false,
-   "detalle": "Cambió -14 cm desde el parte anterior, con 14 mm en 3 días"
+   "detalle": "Cambió -13 cm desde el parte anterior, con 22 mm en 3 días"
   }
  ]
 }
