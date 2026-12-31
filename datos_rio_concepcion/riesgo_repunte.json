@@ -7,7 +7,7 @@
   "20cm_7d": {
    "cm": 20,
    "dias": 7,
-   "probabilidad": 0.007,
+   "probabilidad": 0.005,
    "nivel": "Bajo",
    "repuntes": 33,
    "detectados": 23,
@@ -27,7 +27,7 @@
   "50cm_15d": {
    "cm": 50,
    "dias": 15,
-   "probabilidad": 0.009,
+   "probabilidad": 0.007,
    "nivel": "Bajo",
    "repuntes": 46,
    "detectados": 28,
@@ -39,30 +39,30 @@
   {
    "dias": 3,
    "poca_m": 8.85,
-   "mucha_m": 8.87
+   "mucha_m": 8.88
   },
   {
    "dias": 7,
-   "poca_m": 8.48,
-   "mucha_m": 8.56
+   "poca_m": 8.47,
+   "mucha_m": 8.62
   },
   {
    "dias": 15,
-   "poca_m": 8.1,
-   "mucha_m": 8.24
+   "poca_m": 8.03,
+   "mucha_m": 8.33
   }
  ],
  "lluvia_10d_mm": {
-  "p10": 19.0,
-  "p50": 36.0,
-  "p90": 73.0,
-  "prob_100": 0.032
+  "p10": 11.0,
+  "p50": 26.0,
+  "p90": 102.0,
+  "prob_100": 0.129
  },
  "senales": [
   {
    "nombre": "Lluvia fuerte en la cuenca",
    "activa": false,
-   "detalle": "1 de 31 escenarios superan 100 mm en 10 días"
+   "detalle": "4 de 31 escenarios superan 100 mm en 10 días"
   },
   {
    "nombre": "Vallemí vuelve a subir",
@@ -72,7 +72,7 @@
   {
    "nombre": "Concepción deja de bajar sin lluvia",
    "activa": false,
-   "detalle": "Cambió -14 cm desde el parte anterior, con 17 mm en 3 días"
+   "detalle": "Cambió -14 cm desde el parte anterior, con 14 mm en 3 días"
   }
  ]
 }

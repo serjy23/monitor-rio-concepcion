@@ -5,27 +5,27 @@
       {
         "variable": "conc_diff_1d",
         "categoria": "Río en Concepción",
-        "peso_pct": 14.0
+        "peso_pct": 13.9
       },
       {
         "variable": "conc_diff_2d",
         "categoria": "Río en Concepción",
-        "peso_pct": 12.0
+        "peso_pct": 12.2
       },
       {
         "variable": "conc_diff_3d",
         "categoria": "Río en Concepción",
-        "peso_pct": 7.1
-      },
-      {
-        "variable": "lluvia_cuenca_pasada_7d",
-        "categoria": "Lluvia y saturación",
-        "peso_pct": 6.1
+        "peso_pct": 7.4
       },
       {
         "variable": "conc_diff_7d",
         "categoria": "Río en Concepción",
-        "peso_pct": 5.9
+        "peso_pct": 6.1
+      },
+      {
+        "variable": "lluvia_cuenca_pasada_7d",
+        "categoria": "Lluvia y saturación",
+        "peso_pct": 6.0
       },
       {
         "variable": "lluvia_cuenca_futura_h",
@@ -40,25 +40,25 @@
       {
         "variable": "vallemi_diff_2d",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.5
+        "peso_pct": 3.4
       },
       {
         "variable": "vallemi_diff_3d",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.5
+        "peso_pct": 3.4
       },
       {
-        "variable": "asuncion_diff_7d",
-        "categoria": "Remanso / Aguas Abajo",
+        "variable": "api_saturacion_suelo",
+        "categoria": "Lluvia y saturación",
         "peso_pct": 3.1
       }
     ],
     "por_categoria": {
-      "Río en Concepción": 41.2,
-      "Onda del Norte (Cuenca Alta)": 28.6,
-      "Lluvia y saturación": 16.3,
-      "Remanso / Aguas Abajo": 12.8,
-      "Época del año": 1.1
+      "Río en Concepción": 41.8,
+      "Onda del Norte (Cuenca Alta)": 28.4,
+      "Lluvia y saturación": 16.1,
+      "Remanso / Aguas Abajo": 12.7,
+      "Época del año": 1.0
     }
   },
   "medio_4_8d": {
@@ -67,17 +67,17 @@
       {
         "variable": "lluvia_cuenca_futura_h",
         "categoria": "Lluvia y saturación",
-        "peso_pct": 9.7
+        "peso_pct": 9.8
       },
       {
         "variable": "conc_diff_1d",
         "categoria": "Río en Concepción",
-        "peso_pct": 9.0
+        "peso_pct": 8.7
       },
       {
         "variable": "api_saturacion_suelo",
         "categoria": "Lluvia y saturación",
-        "peso_pct": 7.6
+        "peso_pct": 7.8
       },
       {
         "variable": "conc_diff_2d",
@@ -87,12 +87,7 @@
       {
         "variable": "vallemi_diff_1d",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 4.4
-      },
-      {
-        "variable": "conc_diff_7d",
-        "categoria": "Río en Concepción",
-        "peso_pct": 4.1
+        "peso_pct": 4.5
       },
       {
         "variable": "lluvia_cuenca_pasada_30d",
@@ -100,27 +95,32 @@
         "peso_pct": 4.1
       },
       {
-        "variable": "conc_diff_3d",
+        "variable": "conc_diff_7d",
         "categoria": "Río en Concepción",
         "peso_pct": 4.0
+      },
+      {
+        "variable": "conc_diff_3d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 3.9
+      },
+      {
+        "variable": "gradiente_fuerte_olimpo_conc",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 3.9
       },
       {
         "variable": "lluvia_cuenca_pasada_7d",
         "categoria": "Lluvia y saturación",
         "peso_pct": 3.8
-      },
-      {
-        "variable": "gradiente_fuerte_olimpo_conc",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.6
       }
     ],
     "por_categoria": {
-      "Onda del Norte (Cuenca Alta)": 35.7,
-      "Río en Concepción": 29.0,
-      "Lluvia y saturación": 25.3,
-      "Remanso / Aguas Abajo": 8.1,
-      "Época del año": 2.0
+      "Onda del Norte (Cuenca Alta)": 35.9,
+      "Río en Concepción": 28.5,
+      "Lluvia y saturación": 25.6,
+      "Remanso / Aguas Abajo": 8.2,
+      "Época del año": 1.8
     }
   },
   "largo_9_15d": {
@@ -132,34 +132,34 @@
         "peso_pct": 17.3
       },
       {
-        "variable": "gradiente_bahia_negra_conc",
-        "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 6.6
-      },
-      {
         "variable": "api_saturacion_suelo",
         "categoria": "Lluvia y saturación",
         "peso_pct": 6.6
       },
       {
-        "variable": "gradiente_fuerte_olimpo_conc",
+        "variable": "gradiente_bahia_negra_conc",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 5.0
+        "peso_pct": 6.2
       },
       {
         "variable": "lluvia_cuenca_pasada_30d",
         "categoria": "Lluvia y saturación",
-        "peso_pct": 4.9
+        "peso_pct": 5.1
       },
       {
-        "variable": "conc_diff_1d",
-        "categoria": "Río en Concepción",
-        "peso_pct": 4.1
+        "variable": "gradiente_fuerte_olimpo_conc",
+        "categoria": "Onda del Norte (Cuenca Alta)",
+        "peso_pct": 4.8
       },
       {
         "variable": "conc_diff_2d",
         "categoria": "Río en Concepción",
-        "peso_pct": 4.1
+        "peso_pct": 4.3
+      },
+      {
+        "variable": "conc_diff_1d",
+        "categoria": "Río en Concepción",
+        "peso_pct": 4.0
       },
       {
         "variable": "gradiente_vallemi_conc",
@@ -169,18 +169,18 @@
       {
         "variable": "vallemi_diff_1d",
         "categoria": "Onda del Norte (Cuenca Alta)",
-        "peso_pct": 3.0
+        "peso_pct": 3.1
       },
       {
         "variable": "lluvia_cuenca_pasada_7d",
         "categoria": "Lluvia y saturación",
-        "peso_pct": 3.0
+        "peso_pct": 2.8
       }
     ],
     "por_categoria": {
-      "Onda del Norte (Cuenca Alta)": 42.0,
-      "Lluvia y saturación": 31.8,
-      "Río en Concepción": 15.5,
+      "Onda del Norte (Cuenca Alta)": 41.7,
+      "Lluvia y saturación": 31.7,
+      "Río en Concepción": 15.9,
       "Remanso / Aguas Abajo": 7.6,
       "Época del año": 3.1
     }

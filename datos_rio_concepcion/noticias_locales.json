@@ -1,5 +1,5 @@
 {
-  "actualizado_py": "30/12/2026 16:43 PY",
+  "actualizado_py": "30/12/2026 22:52 PY",
   "noticias": [
     {
       "titulo": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón",
@@ -36,10 +36,10 @@
     },
     {
       "titulo": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos",
-      "fuente": "EntreMedios",
+      "fuente": "entremediosweb.com",
       "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPVThqTVNmeEQwMENCRmg3NTI0ZERPN281aHptbDBnRFBlMmxUN0xhdGlCZE5MM1NQVWJRbThVSDQ2ZjVncF9oUVFLdWxNV1lPMUpiQUlfbkdTZjhCUGN2UjVpSnIzb2U5b0MxRTFFYVVucm9sRDQwWFdzZlkwMHMxUnpJbWtwVEEtd3h1OE1Ec2M1SVZYRE8wa2V2MkJfRGpIVUZocVBNV09XMV9hdTRNVk84R0xYOE5SZ05hSkR4Q2Nka3g0Wmh2ZEh1R1J1SFZQRlQxSGJQLW1IQUxy?oc=5",
       "fecha_txt": "27/12/2026 13:22 PY",
-      "resumen": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos EntreMedios",
+      "resumen": "Concepción del Uruguay superó el nivel de evacuación y ya son siete los puntos críticos por la crecida en Entre Ríos entremediosweb.com",
       "etiquetas": [
         "Evacuación y albergues"
       ],
@@ -53,18 +53,6 @@
       "resumen": "Inundaciones golpean a Concepción y Puerto Rosario: evacuaciones, barrios bajo agua y reclamos por la respuesta ante la emergencia Ñanduti",
       "etiquetas": [
         "Evacuación y albergues"
-      ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima",
-      "fuente": "ABC Color",
-      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQTFdIUkYxSkFIRjRtWDBTcGZDMzFWMmZDNnlxMzhfTzBZeWxucW1ZeG00QUt0cjZ4NUZUUFk2My10Qllkd25PSUJndkpEUDlVU2lDZTQ0ajJxeFV2VHJBZlpXTzNQUFZJUC1kLXNTV2g4VlVuR0pGTlhEcGw0cVVDamZkWEotZjVheTZtSVNzUjBBTV9FZXZEdHM5blJuU2stZGdOQUZDdGRGM0JIZzBXYTRocTZUTVdSd0h4bFQ2SXVMNHVoeV9HeGZISnhrdGNta3ZHSm10M3FtdmJiRlJN?oc=5",
-      "fecha_txt": "23/12/2026 16:44 PY",
-      "resumen": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima ABC Color",
-      "etiquetas": [
-        "Evacuación y albergues",
-        "Energía, agua y salud"
       ],
       "prioridad_max": 1
     },
@@ -191,15 +179,15 @@
       "prioridad_max": 2
     },
     {
-      "titulo": "El IPS ordena evacuar su hospital regional de Concepción",
-      "fuente": "latribuna.com.py",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUENWVlZ2VUJsbm5ZdjJqWTN1cE5ETEtSbGk1N2JWdmxZVW94U3d2ZnRNRVBfZnNGWlNsd0N0aDhPVHFqRlhNZkphSFhVb3dlUFo0QVJvS3dEUFR0OG9zQ091U3dRMjNpLTdiZ3d6YTFhVTBVSDRCNWV1SHdxcEJKRGdZNlBFdC1vRFhhN2xsckZMckU0VG01R2JNbGZUWHJKZXRaLTgzU1VpV1RkdjJ1aFdseTVIeWc?oc=5",
-      "fecha_txt": "24/12/2026 01:00 PY",
-      "resumen": "El IPS ordena evacuar su hospital regional de Concepción latribuna.com.py",
+      "titulo": "Las lluvias intensas provocaron anegamientos en distintos sectores de Concepción del Uruguay",
+      "fuente": "AHORA Entre Ríos",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOTmRSem9pcVRYcEZSbDdRdGxyU2M3ZV92ZzlRbHlNRzBMVmZ6dTFzcU5QNlQ1REg0X1ZQMXNJNzNYYXVqRnVYRG9lSXhPOFVxWkRBa3BKVTEtazlOY2xXVUNmZDN1SVNuU29lVW1nNlRsN3B0VzJNQVB6dDZUTkVLZ1RLMGNLVGxHUU43eVAwQ05JcFMxVU1nd3FmSXpGeE1YOGVvd2dVbDFCUmpFQUdXQlQ2cUdwOTNUdWUxMkxaZw?oc=5",
+      "fecha_txt": "30/12/2026 12:01 PY",
+      "resumen": "Las lluvias intensas provocaron anegamientos en distintos sectores de Concepción del Uruguay AHORA Entre Ríos",
       "etiquetas": [
-        "Energía, agua y salud"
+        "Lluvias y alertas DMH"
       ],
-      "prioridad_max": 2
+      "prioridad_max": 3
     },
     {
       "titulo": "La lluvia continúa en Concepción del Uruguay: se esperan tormentas fuertes y ráfagas",
@@ -279,6 +267,51 @@
       "prioridad_max": 3
     },
     {
+      "titulo": "Río Paraguay se mantiene en 9,33 metros, pero subió 3 cm en 24 horas",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/30/rio-paraguay-se-mantiene-en-933-metros-pero-subio-3-cm-en-24-horas/",
+      "fecha_txt": "30/12/2026 19:55 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Video: río Aquidabán causó estragos en distritos de Concepción",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/30/video-rio-aquidaban-causo-estragos-en-distritos-de-concepcion/",
+      "fecha_txt": "30/12/2026 19:18 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Concepción: bajante del río Paraguay y arroyos permiten a algunos volver a sus casas",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/30/concepcion-bajante-del-rio-paraguay-y-arroyos-permiten-a-algunos-volver-a-sus-casas/",
+      "fecha_txt": "30/12/2026 18:27 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Concepción del Uruguay: once familias siguen evacuadas por la crecida",
+      "fuente": "EntreMedios",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNM18zZjRIOUxLSWE4UXlhSC02NDM0VllROEd4NmMtZHVOSlN5RGh1dzBISnU3NlRKMHR5eEJMOVY0WkN3bmR0SEVFTnhxVm9SbGx2VmFGaVc1TjItU05wRkY2SDhlRDdhTlhJWmpNVVR2S1cxNU5fV0FEbk00QmxEdHNhQVZDNUpicy14dDJ2Wmo3YU1oQjFCWkVKS0Q?oc=5",
+      "fecha_txt": "30/12/2026 17:58 PY",
+      "resumen": "Concepción del Uruguay: once familias siguen evacuadas por la crecida EntreMedios",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Descenso del río Paraguay causa alivio en Villa del Rosario",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2026/12/30/descenso-del-rio-paraguay-causa-alivio-en-villa-del-rosario/",
+      "fecha_txt": "30/12/2026 16:43 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
       "titulo": "Concepción: ARP lanza duras críticas a autoridades y pide presencia de Alliana",
       "fuente": "ABC Color",
       "link": "https://www.abc.com.py/politica/2026/12/30/concepcion-arp-lanza-duras-criticas-a-autoridades-y-pide-presencia-de-alliana/",
@@ -315,38 +348,11 @@
       "prioridad_max": 4
     },
     {
-      "titulo": "Río Paraguay podría alcanzar los 9,50 m en Asunción en los primeros días de enero",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/clima/2026/12/29/rio-paraguay-podria-alcanzar-los-950-m-en-asuncion-en-los-primeros-dias-de-enero/",
-      "fecha_txt": "29/12/2026 20:41 PY",
-      "resumen": "",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
       "titulo": "El tiempo en La Concepción hoy, martes 29 de diciembre",
       "fuente": "La Vanguardia",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5WMGhaaGJhMUx6UTlYNUJ4MHlnRW52YllYSFdTY2ZrdlFNWGs5MGhkYlZEVl9hZ0p2TmFKTk1zdnpZT2VYVThKejdKNWtHdGZhd2lKbUphWml0WThxQ184dw?oc=5",
       "fecha_txt": "29/12/2026 18:04 PY",
       "resumen": "El tiempo en La Concepción hoy, martes 29 de diciembre La Vanguardia",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "Río Paraguay marca nuevo récord histórico y ahora mide 9,30 metros en Asunción",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/clima/2026/12/29/rio-paraguay-marca-nuevo-record-historico-y-ahora-mide-930-metros-en-asuncion/",
-      "fecha_txt": "29/12/2026 17:46 PY",
-      "resumen": "",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "Crecida del río Paraguay: DNIT prorroga habilitaciones aduaneras hasta marzo de 2027",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/economia/2026/12/29/crecida-del-rio-paraguay-dnit-prorroga-habilitaciones-aduaneras-hasta-marzo-de-2027/",
-      "fecha_txt": "29/12/2026 17:22 PY",
-      "resumen": "",
       "etiquetas": [],
       "prioridad_max": 4
     },
@@ -403,15 +409,6 @@
       "resumen": "MINNA recibe juguetes para niños afectados por la crecida del río en Asunción y Concepción La Nación",
       "etiquetas": [],
       "prioridad_max": 4
-    },
-    {
-      "titulo": "La crecida del río Paraguay frena despachos de la INC",
-      "fuente": "5Días Paraguay",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOX2t4MU4tUHplamJUVUZqa3lEVFNCWDBJUDhNTmpFTDRlM0tZM1ptazg0eGo1QTJBT0RCWlpYb2k1MTZzbTBnaUxHN0J4QmkxU0FBME9PRlBWcFlBYUcyMk9sZnFhQmEyaG9fbmFIVGxTcmY2ZTA2bjEySXcyS05naVVVekkyejha?oc=5",
-      "fecha_txt": "29/12/2026 09:16 PY",
-      "resumen": "La crecida del río Paraguay frena despachos de la INC 5Días Paraguay",
-      "etiquetas": [],
-      "prioridad_max": 4
     }
   ],
   "acciones": [
@@ -424,20 +421,20 @@
       "fuente": "La Pirámide"
     },
     {
-      "categoria": "Energía, agua y salud",
-      "prioridad": "Media",
-      "orden": 2,
-      "accion": "Si ingresa agua a la vivienda bajar la llave térmica general, reportar cables caídos al 160 (ANDE), usar agua hervida o potabilizada (2 gotas de lavandina común por litro y reposo de 30 min) y evitar el agua estancada.",
-      "disparado_por": "Concepción: inician evacuación del IPS y damnificados se quejan de la falta de agua potable en el albergue - Clima",
-      "fuente": "ABC Color"
-    },
-    {
       "categoria": "Rutas, puentes y raudales",
       "prioridad": "Media",
       "orden": 2,
       "accion": "Confirmar el estado de puentes y accesos (como Puente Nanawa / PY05 y ruta PY22) antes de viajar; no cruzar calles anegadas donde no se vea el cordón.",
       "disparado_por": "Tránsito caótico: Comuna cambia circulación y moviliza a PMT ante crecida del río Paraguay",
       "fuente": "Última Hora"
+    },
+    {
+      "categoria": "Energía, agua y salud",
+      "prioridad": "Media",
+      "orden": 2,
+      "accion": "Si ingresa agua a la vivienda bajar la llave térmica general, reportar cables caídos al 160 (ANDE), usar agua hervida o potabilizada (2 gotas de lavandina común por litro y reposo de 30 min) y evitar el agua estancada.",
+      "disparado_por": "Enersa normalizó el servicio eléctrico en Concepción del Uruguay tras el temporal | ConcepcionHoy",
+      "fuente": "www.examedia.com.ar"
     },
     {
       "categoria": "Lluvias y alertas DMH",
