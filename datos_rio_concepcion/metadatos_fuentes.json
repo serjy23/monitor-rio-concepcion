@@ -1,5 +1,5 @@
 {
-  "ultima_ejecucion_bot": "31/12/2026 14:22:02 (PY)",
+  "ultima_ejecucion_bot": "31/12/2026 20:30:24 (PY)",
   "dmh_fecha_parte_concepcion": "31/12/2026",
   "dmh_hora_lectura_oficial": "07:00 AM (Hora oficial regla DMH)",
   "dmh_cabecera_servidor": "No informado",
@@ -18,7 +18,7 @@
     "paso_de_patria": "31/12/2026",
     "rio_ypane": "31/12/2026"
   },
-  "open_meteo_actualizacion": "Sincronizado 31/12/2026 14:22 PY (ciclo 6h)",
+  "open_meteo_actualizacion": "Sincronizado 31/12/2026 20:30 PY (ciclo 6h)",
   "lluvia_max_1h_conc_mm": 5.3,
   "lluvia_max_3h_conc_mm": 15.3,
   "umbral_p98_historico_m": 6.34,
