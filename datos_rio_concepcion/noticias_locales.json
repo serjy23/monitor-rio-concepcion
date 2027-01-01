@@ -1,5 +1,5 @@
 {
-  "actualizado_py": "31/12/2026 20:32 PY",
+  "actualizado_py": "01/01/2027 14:39 PY",
   "noticias": [
     {
       "titulo": "El río Uruguay supera el nivel de evacuación en Concepción del Uruguay",
@@ -18,17 +18,6 @@
       "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJUnZRd2NDaUlMaVFiQV9CVnZ1ZUZIVjZKV2RET3lZdll0WjlicFFvX0NNb3lNZ1VmNnZoNmo2RlFWWG1tYlZyZk1jRHphRm9odTNUV2NLcWc2TnBzTWc?oc=5",
       "fecha_txt": "31/12/2026 09:48 PY",
       "resumen": "Concepción del Uruguay reforzó la asistencia por la crecida sin registrar nuevas evacuaciones | ConcepcionHoy www.examedia.com.ar",
-      "etiquetas": [
-        "Evacuación y albergues"
-      ],
-      "prioridad_max": 1
-    },
-    {
-      "titulo": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón",
-      "fuente": "La Pirámide",
-      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdzdNR25EZUlHTFFvd0Z1Y2g3U3N5X0ptU0NEYWlJbk1sMUEyaHQ0N2Z1OEYwRlF6RVRvNlFMZ2E0M0tFamdqVEZGbkJOMm5aZHl2NUNCMWZHU3k2SkF4azR1UUJLcDJweS15VnNmX3ZqbXVIb3ZPQWNGSDU5Q2xMaWQ0cHFwS3VsV3JOaDhOQ0g2M240N1Mzd1JsZVZvSmVKLVFudXQzVWEtelFwcE9ZaG0tdTRQejN2ZDVLTl9aQ0dYUWNVaFZoU3lFOEg5dUZKU2pxLUVKQ09rYUXSAeABQVVfeXFMTVc2ckQ5d2xCbGxyVXhWSGVlZmYxenBOUU5lcmtMWnptdWF6TFE4Y21RdWdzNkVFTEU2NHNVTkJaaTl2M2dnQnZneF9zN01NbGhyeTJlcjRQemlYdXRCZUhISVdaZFY5QWdDa0VoX3M5WmVWcC1SZW9sclVMMkdXRHZqSU13SllqZnMxdy1fbUlpN2VWSEo5Zm9ZOTFFZWZWdnh6M3VzLUJYdFRyWDFmQzZRcTVldXFtWjMtM2FfZ0lmaEZTaXo5Wk9RNXd0TlhYcWYxV2M1TW9CcGhkYXVNRXY?oc=5",
-      "fecha_txt": "27/12/2026 23:59 PY",
-      "resumen": "Crece el río Uruguay y supera los niveles de evacuación en Concepción del Uruguay y Colón La Pirámide",
       "etiquetas": [
         "Evacuación y albergues"
       ],
@@ -102,21 +91,10 @@
     },
     {
       "titulo": "Desborde del arroyo Avay obliga a cerrar la ruta Villeta-Ypané",
-      "fuente": "ADN Paraguayo",
+      "fuente": "adndigital.com.py",
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQa0dUUzB1dWgxd1EwMlljcGlQbWpGMHlUb084dXNwWnpMaTZMd2FERlVvcnR2XzBrenlfZVItQkZ1eVlnUmVza2k5X1ljdUpPaWpzY2pPSjlxOXgzbmdyTDVxQlFYdW1VMlpwWVp5NVVjaGpWX1ZVdjh2WjlJZkxHeURGUXBHVllDQ2xxNEhuelZBQXh4SWVtTA?oc=5",
       "fecha_txt": "28/12/2026 07:21 PY",
-      "resumen": "Desborde del arroyo Avay obliga a cerrar la ruta Villeta-Ypané ADN Paraguayo",
-      "etiquetas": [
-        "Rutas, puentes y raudales"
-      ],
-      "prioridad_max": 2
-    },
-    {
-      "titulo": "Cierran preventivamente la ruta D012 entre Villeta e Ypané por desborde del arroyo Avay - Amambay News",
-      "fuente": "Howl.Link",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE96S3Nod2J0elBMYjFwOGNxLVVoVjJxNEhLcEtsTEs1MVVaU0dHa1V2T1lRWE9zdWgzWXVN?oc=5",
-      "fecha_txt": "28/12/2026 06:47 PY",
-      "resumen": "Cierran preventivamente la ruta D012 entre Villeta e Ypané por desborde del arroyo Avay - Amambay News Howl.Link",
+      "resumen": "Desborde del arroyo Avay obliga a cerrar la ruta Villeta-Ypané adndigital.com.py",
       "etiquetas": [
         "Rutas, puentes y raudales"
       ],
@@ -137,7 +115,7 @@
       "titulo": "Clausuran tramo Villeta-Ypané por desborde de arroyo Avay",
       "fuente": "Diario HOY – En Paraguay y el Mundo",
       "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOcU85OXZTVUdSQlN3Rk85QjJMTWZ4SnVBR1JHZEY3R0pMUEFmU2hDU3c5eUZyZjdqUnp6bXl4c1lNQjJ0VUxNN3hYU1RrNDVETkVwaVZaUWNENU9kUThLRTViWUdLNmpkM0ZKRmROSGk1NXBPaW5VOVJFMV85LU9vT285S0VLVmhlYmxVWlR5TWo3Vm9ZbVpzeW1DMVp6aEExVl9SUQ?oc=5",
-      "fecha_txt": "28/12/2026 05:09 PY",
+      "fecha_txt": "28/12/2026 05:06 PY",
       "resumen": "Clausuran tramo Villeta-Ypané por desborde de arroyo Avay Diario HOY – En Paraguay y el Mundo",
       "etiquetas": [
         "Rutas, puentes y raudales"
@@ -157,6 +135,17 @@
       "prioridad_max": 2
     },
     {
+      "titulo": "Alerta en el Litoral: qué ciudades están en riesgo por la crecida del río Uruguay",
+      "fuente": "BAE Negocios",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOXd5bUZDcExqY3IyNzhtQ3VaX2k2MmJWY0JQNzZXY2I1Z2FsMTBpazRYTy16NV9ZN0pnRGNITTFMSS1LWFB1OGRCMXJURUJmZXVLVm9VTjI4NElUYzBOM19GT2NDLUlEUUl1eGVESEc2eEhwUVNkS2FVVFE1cmtOOFNpbk1yeFFfUlBFVlM0QV9hSXRseUZnQnltVVpwWGlTekRzSDRFb05DTVFEMFVlYWg5X01lWncyTG92Vnc1NU5Gcy0yd1lFTm5RcUHSAcYBQVVfeXFMUGc0M19MRVhnVnZEa2ZsbVJ4YVJ2UnhzaVNGXzI1MW5nZ05SUElsRVBCTDk5MWIxa3htT0ZybFpnTlhyenVqSVBnd05Jekt6S3FVMjNjSXA5VTg1Ri1ZM21aeDk5dzZlUjRlRURmT1RabkZwT3hpLXRybmVWQ1huV0l0Y1pNTjhBSXVrUDYwenc5NDdFcmdVbmg4SUx1U0I4bGVWaUdSaWkxVVdjcmFLUUZ4dkJsOUlxODZhWlpuSmxYeURIaWpR?oc=5",
+      "fecha_txt": "31/12/2026 16:43 PY",
+      "resumen": "Alerta en el Litoral: qué ciudades están en riesgo por la crecida del río Uruguay BAE Negocios",
+      "etiquetas": [
+        "Lluvias y alertas DMH"
+      ],
+      "prioridad_max": 3
+    },
+    {
       "titulo": "La lluvia continúa en Concepción del Uruguay: se esperan tormentas fuertes y ráfagas",
       "fuente": "La Pirámide",
       "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQbXlfXzBBMHQ4UV93U0JFSVFrUk5DV2NaN01qM19OYXNxUmJJZkdJWlhJQzlrSjVKRUY1YlZNdlJXQ2hOcVo1VXVIVXpmS1ByZTUtRUQ2azJyOUNESWFobEt3anlTNjZsUlpTSzctWjF3YnM1b0pxeTR1clloN0Jvem96Uzc1Rm5wNjBwOTRpRlNaNWNtSDQ1cWZDRXBFRXdlcEZER0dueVBBT2tHYTFzUmtjel8tOHRIMmFSVUFhMF8tZHAxV0k0Si1jUTEyREpDRDFr0gHYAUFVX3lxTE1vMlMza2tIX3hxd0ltZmViWWVVWlNoUUNJVzZwR3FyTUpjeWUyTjhrRlUyOEJIYm9FTEJQd1NpREVOS0J6UU9SRy1YUHRZckNDakZDTFJTNzhmaWdQaUNZNmRGV3JtdTZRczcwSDZJSHdsXzloZnFiVDZmUDFWa2ZzelJhYUx6OWpPRjU3a2J0TVFSc3JDemdxUzF3VmVFV2hUaXFObW9UZG43RUtJek5Fc3RBWFIzbmNWQVFROG9qNUdDTklzV3hweng3TlFYLUlUM0xsSGxVbQ?oc=5",
@@ -170,7 +159,7 @@
     {
       "titulo": "Lluvia moderada y jornada fresca: así será este miércoles en Concepción",
       "fuente": "el tucumano",
-      "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQaHEtTVltV0dRUlVuSFBMM1ItSUpaNUhMOS1hTThhSVNLWjBfaW1QYmZ5YXFya2s4dlJ5MVM0clNlblBQc1VBYUpLTUpXdk1taXJQbW9CQ3NORGhlUDBJbjBVNU53aDk2QjFGaU00c2NJSU50SUhUelk1VFhEOElEWjU5RHliUjByUTllcVJYUm9PbmwzQzh1cFZBeXdIS1ZhWklmMkloV3NZeW5kQmZMcjZWSnFhUmk5N3B4aDhHVDdDc0o5Qmxn?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNc0pKYXF5aXNSb1FYSlNMQ2xPSllEVU5IZ0piN0wtWUgxX0ozcFJQU2xvWG9DdHdBektuZmFUeWVZTGJyTFE3REh0ZXhIeXRfbG56VHhNQUpKUDBoWnB4MVF1RTFlTGVrcWdvSmNMV0psQzhTbWJjOFBpMGF5LUNqZDRtOFQ5M3o1S2dyVW1sSnZ1cnpseUZoQmtJaVVPSGVmWm1zeUZuVW03ZjhYT1g1OWpMS2w0Q1podVE?oc=5",
       "fecha_txt": "30/12/2026 00:02 PY",
       "resumen": "Lluvia moderada y jornada fresca: así será este miércoles en Concepción el tucumano",
       "etiquetas": [
@@ -201,15 +190,49 @@
       "prioridad_max": 3
     },
     {
-      "titulo": "Lluvia navideña causa afectaciones en distintos puntos de Concepción",
-      "fuente": "SoyChile.cl",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQSlNLaks0dmRwV2VqT0xDek5qSTBpc3hFdHJJdU56cjlHNXJydzdHSXpJYjlSeFJqVVVvaFowem85VDVWUlNjRTZxYkphX2Rpblg3a0M4Z2duaFhoV3FpUnlTZVdJbElDVXFIUkFkZ0JtS3JscUxfVmdOSFFqR1FpX01lZlhWVTlEVUQzVjZ3WEdxSVJHQ19KSlRmcThOdEZRV0E?oc=5",
-      "fecha_txt": "26/12/2026 01:07 PY",
-      "resumen": "Lluvia navideña causa afectaciones en distintos puntos de Concepción SoyChile.cl",
-      "etiquetas": [
-        "Lluvias y alertas DMH"
-      ],
-      "prioridad_max": 3
+      "titulo": "Capturan en Concepción a una de las hermanas Jara Larrea",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/policiales/2027/01/01/capturan-en-concepcion-a-una-de-las-hermanas-jara-larrea/",
+      "fecha_txt": "01/01/2027 11:40 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Alentadora bajante del río Paraguay en la zona norte al comenzar el 2027",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/clima/2027/01/01/alentadora-bajante-del-rio-paraguay-en-la-zona-norte-al-comenzar-el-2027/",
+      "fecha_txt": "01/01/2027 11:26 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Concepción: El río Paraguay descendió 68 centímetros desde Navidad, pero la emergencia continúa",
+      "fuente": "Última Hora",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcWptRElHRTVlcnduODBJRWYyWjNfdzVOVkZMMVRPcDI0cDBTQW5KYW9wc3NfN3FzeU9ocU1MM2E0YURhbW9NREU1OG1pazFWY05IeTdnZHV6c1hNWE5La3c4UW1hN3RlRXJJNEczS0loMmFIdUpzOGlhdVctdHAyaDF1Z2xNejNnR3pCakFEeEpFanRXMERKTVltcTBtZEl2SDBSdHljN25OQ2RYODBWYWRqN2NTNGk0dWdzWdIBygFBVV95cUxNYWFwZ3hmS04yNm5kVDJmQk9tSF9qek5sQmllT0wtZlVrcDU0N2JVLW13Z3VTU1NWNVNpaUZtRnVYRHpqRTFoMi04SXJlN2tEUFAyWEozcG5XUTAyVEM4QTlfdzhHMWhDVlRDM2lYWGMwNWFEUnVRRklyZy0tb0E2RUd4Q0g0c0I4bENzLUMwWWU3TlZrMzhmSTFaTHBaUXplNkdRTllSV2tGZ0lBSFZPZTF1dmZCUFk3YzZ2SVBYdnVLZnJOekxxblN3?oc=5",
+      "fecha_txt": "01/01/2027 10:45 PY",
+      "resumen": "Concepción: El río Paraguay descendió 68 centímetros desde Navidad, pero la emergencia continúa Última Hora",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Río Paraguay volvió a subir: así amanecieron Asunción y Alberdi",
+      "fuente": "ABC Color",
+      "link": "https://www.abc.com.py/nacionales/2027/01/01/rio-paraguay-volvio-a-subir-asi-amanecieron-asuncion-y-alberdi/",
+      "fecha_txt": "01/01/2027 09:57 PY",
+      "resumen": "",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
+      "titulo": "Bajante del río Paraguay trae alivio en Concepción, pero miles de evacuados cerraron el 2026 lejos de sus hogares",
+      "fuente": "ABC Color",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQM0psRUViNEEteFF4NzU4bUVNQ1ptVllqSGVTV0dRS0pCeUR2YmVybGc1R3RGdlh1aVJRd2hiM3ZuNkFCYXNta0xjdHB2WE5UcGFtU1dMLXNSYjdpaUFJcjB6Wmg1M24yOXZfWEdrcFdvTEtRY3A3WmY4TG9kd2lKcFNHY1hxS1dPSk9uNlpvWFdqcDZsdTFSYkRPc0VmNllzMjlPMV85eUxJSl9ydTdqYXktWUx5bFVsSXB3c3RBVW84NndOVDZNQTVPU0ltRl9NRlpBV01sN2xsaVhicTNEVUNXUGdMNWl5?oc=5",
+      "fecha_txt": "01/01/2027 09:37 PY",
+      "resumen": "Bajante del río Paraguay trae alivio en Concepción, pero miles de evacuados cerraron el 2026 lejos de sus hogares ABC Color",
+      "etiquetas": [],
+      "prioridad_max": 4
     },
     {
       "titulo": "Río Paraguay marca nuevo récord histórico de 9,40 metros en Asunción",
@@ -253,24 +276,6 @@
       "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNHVrQ3JiaERPZ1hnSnNaODk0UXFQLU5QNnBvZkxpRU93ZElJTGZpZlNSaWxncjZpbHdxTGpQQUltaWR2X2M5TzFTRUtlZXR0WmdWQ1hVNVdPU09YcjVBRTlIbU5LZFRtVE42R2QxQkZNbXd2TnhmSnlWak95SXV2U2JKaFpIZEM3eFB4TERtWkdxNFJ4NkswVlVaY0M4WVJXcEdIV25sWVV3ZTRFR0VoZzFvMzFNUUtCRy1ldzVkSnlldldON0NXeEdyQjJJNDNLbXc?oc=5",
       "fecha_txt": "31/12/2026 10:53 PY",
       "resumen": "Concepción: río Paraguay sigue en descenso, pero advierten que aún es riesgoso volver a las casas - Clima ABC Color",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "El río Paraguay llega a 9,39 metros en Asunción en el amanecer del último día del 2026",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/nacionales/2026/12/31/el-rio-paraguay-llega-a-939-metros-en-asuncion-en-el-amanecer-del-ultimo-dia-del-2026/",
-      "fecha_txt": "31/12/2026 07:55 PY",
-      "resumen": "",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "Río Paraguay se mantiene en 9,33 metros, pero subió 3 cm en 24 horas",
-      "fuente": "ABC Color",
-      "link": "https://www.abc.com.py/clima/2026/12/30/rio-paraguay-se-mantiene-en-933-metros-pero-subio-3-cm-en-24-horas/",
-      "fecha_txt": "30/12/2026 19:55 PY",
-      "resumen": "",
       "etiquetas": [],
       "prioridad_max": 4
     },
@@ -329,6 +334,15 @@
       "prioridad_max": 4
     },
     {
+      "titulo": "El Paraguay llegó a 9,30 metros en Asunción y bajó en Concepción",
+      "fuente": "La Nación",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSExhd2N4Q0M5MW9XYS1Fa2pIU0p4emc3ak9YWWNGWDJPV3VteEVIRzE2a0pRU1RMQzZidThGd1dYS1Ytc2N2V2YxTmVEMWdmT1JuRjR5YW1zXy1hLTlIc1NzNHM0WVQ2ak5iWXQyTjRrazcwWXNkdHZ0UUs1LXVMYVlNU2lNdFFaU1N6bF9fNXV2SjI3bE5XU0JTejZyckdINlhaV2FqZ2VZYkFFZ1FsYm5XWExoOWN0dWJzWFNXZ3Y1dw?oc=5",
+      "fecha_txt": "29/12/2026 20:02 PY",
+      "resumen": "El Paraguay llegó a 9,30 metros en Asunción y bajó en Concepción La Nación",
+      "etiquetas": [],
+      "prioridad_max": 4
+    },
+    {
       "titulo": "El tiempo en La Concepción hoy, martes 29 de diciembre",
       "fuente": "La Vanguardia",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5WMGhaaGJhMUx6UTlYNUJ4MHlnRW52YllYSFdTY2ZrdlFNWGs5MGhkYlZEVl9hZ0p2TmFKTk1zdnpZT2VYVThKejdKNWtHdGZhd2lKbUphWml0WThxQ184dw?oc=5",
@@ -347,15 +361,6 @@
       "prioridad_max": 4
     },
     {
-      "titulo": "El río Paraguay sube a 9,29 metros en Asunción y en Concepción desciende",
-      "fuente": "La Nación",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUzBNeTVRWnIyTlV4S19KRmczRm9yNUc2TlFTSUZLVWk0MkNKNHBWVzBOZmtPU0ZtaFlUV1U2TmVJVUtYY1VyNmk2SFJFMm9jcmNPb0ppc29LWk9INVY3UWNWeDdKbFNLSzRyTUVGY2NyM04zQ01hUS15dlZLeFp6M1NkV182d09ZSFhYYjZZeGJNSFRLTG1SbC1kN1RsdDNra3UyT0xZVEV1QkVmVHg4RU9IUEYyWHc?oc=5",
-      "fecha_txt": "29/12/2026 15:17 PY",
-      "resumen": "El río Paraguay sube a 9,29 metros en Asunción y en Concepción desciende La Nación",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
       "titulo": "Crecida del río en Ypané: 40 familias están afectadas y se resisten a dejar sus casas",
       "fuente": "Ñanduti",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMUpiSFc4bXdWbDh3d21VcW1IMDJ1OTRZVEV3dTNGUWhZS20wbmgteUlyLThzcDBDNENrdGZILW5tY2c5aGwxLURqYUJVSWdOZ3dqZElWQW1IQmZpby1pMzFyNHg0d1BpZV9mOTBBRHEzajU4TXJncU1NVC00R3JUOFFMTFJXbVRLcDI0Y1drY3ZFQ2xEdmxQNm9tTFh3SE5ZVWR4bTFVajNWMDQ?oc=5",
@@ -368,7 +373,7 @@
       "titulo": "Paraguay — Inundaciones: el nivel del río Paraguay volvió a bajar hoy en Concepción",
       "fuente": "Prensa Mercosur",
       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSW5kS2dZbjh0aTZDQkF3cldVcWJYWFlrWnBVT19aZDAzbDZONmI4NUlXcHptZ01SMlhjLVBlX2tqYm1iNDlNcEd6VHBuQlkyT1RSUm1PLVpMb0dNVWltam5Fa0lueDRmUEpQb19yWm0yRldUUHZCSi1UWU5hdWlmNVpOTWNHQkhXSnB2NGZOdTdqTWhJTlhvdVlNcVcwOFdSdjJOS01RZUFYbEMzMnNKdVJ2d1Jfb3dUUU9R?oc=5",
-      "fecha_txt": "29/12/2026 11:08 PY",
+      "fecha_txt": "29/12/2026 12:40 PY",
       "resumen": "Paraguay — Inundaciones: el nivel del río Paraguay volvió a bajar hoy en Concepción Prensa Mercosur",
       "etiquetas": [],
       "prioridad_max": 4
@@ -379,15 +384,6 @@
       "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQmpYXzk5Y3BoMndMczgwTUNFSjRiNjlsY2g0d3N0ZUlFLU0zcFNma1VDWG9Sd192bEJJLXVTUGFSVUVueHZQSlNIUndPaWRSVVM2VUxEQ1VrUDBpWG9oX253YW0tY0lseDNrOTJZX1NGR3hTZnA3QjBRamZQZHZJdW9NVGJMWWpYVUZVYWg0S0h1bEFINjFkbXIwV0tuektyVHM3SXJNWmNoanJTU0FldDhQSWxLT2lFdlVISU96dTAtRjM4SVgxdTZB?oc=5",
       "fecha_txt": "29/12/2026 10:02 PY",
       "resumen": "El río Paraguay en Asunción trepa a 9,29 metros, mientras que en Concepción baja sostenidamente El Comercial",
-      "etiquetas": [],
-      "prioridad_max": 4
-    },
-    {
-      "titulo": "Paraguay: el río Paraguay alcanzó los 9,29 metros en Asunción y ya hay más de 50.000 familias afectadas",
-      "fuente": "NEA HOY",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMElLVG1USGJEcFZSejlVUUMwZkNUZnlTRm1rd2M1dnhXT2pSaFRFQ29JZHJObnMwd20xOTM2X21xaXF4OG55dEcteTJYSm9nQU9nV1BmamRQVUNUTXROTTdyVHNFZkFCdXhGd3JHa0toeHJJNHUwM0lGaXZJT0o1SzVyVl82ZDdDdXdWZUNGdjlyRFBCVE84NXpnMVh0c1k2R1RWejdzb1N0OUgtUGVTYS1WYy1KV1cwNVU1THdObE5ZdUhXMFgyS2tJZ1k?oc=5",
-      "fecha_txt": "29/12/2026 09:58 PY",
-      "resumen": "Paraguay: el río Paraguay alcanzó los 9,29 metros en Asunción y ya hay más de 50.000 familias afectadas NEA HOY",
       "etiquetas": [],
       "prioridad_max": 4
     },
