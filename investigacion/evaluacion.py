@@ -13,6 +13,7 @@ AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
 import rio_concepcion_ml as m  # noqa: E402
 
+CACHE = AQUI / "cache"
 DATOS, SALIDA = AQUI / "datos" / "serie_congelada.csv.gz", AQUI / "resultados"
 HORIZONTES = (1, 3, 5, 7, 10, 15)
 PRINCIPALES = (3, 7, 15)
@@ -38,6 +39,18 @@ def congelar():
 def leer():
     d = pd.read_csv(DATOS, parse_dates=["fecha"]).set_index("fecha").asfreq("D")
     return d[m.ESTACIONES_MODELO], d[list(m.PESOS_LLUVIA_CUENCA)]
+
+
+def con_memoria(tarea):
+    """Guarda cada tarea terminada para poder retomar si la corrida se corta."""
+    h, bloque, ll, grupo = tarea
+    f = CACHE / f"{h}_{bloque[0][:4]}_{int(ll)}_{grupo}.pkl"
+    if f.exists():
+        return pd.read_pickle(f)
+    p = corrida(tarea)
+    p.to_pickle(f.with_suffix(".tmp"), compression=None)
+    f.with_suffix(".tmp").replace(f)
+    return p
 
 
 def corrida(tarea):
@@ -74,13 +87,14 @@ def corrida(tarea):
 
 if __name__ == "__main__":
     SALIDA.mkdir(exist_ok=True)
+    CACHE.mkdir(exist_ok=True)
     congelar()
     procesos = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     tareas = [(h, b, ll, None) for h in HORIZONTES for b in BLOQUES for ll in (False, True)]
     tareas += [(h, b, False, g) for h in PRINCIPALES for b in BLOQUES[:-1] for g in GRUPOS]
     with ProcessPoolExecutor(procesos) as ex:
         partes = []
-        for i, p in enumerate(ex.map(corrida, tareas), 1):
+        for i, p in enumerate(ex.map(con_memoria, tareas), 1):
             partes.append(p)
             if i % 20 == 0:
                 print(f"{i}/{len(tareas)}", flush=True)

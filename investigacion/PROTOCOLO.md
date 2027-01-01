@@ -49,3 +49,19 @@ Se quita un grupo por vez (aguas arriba, aguas abajo, lluvia, época del año) y
 - La crecida de 2026 ya se miró en pruebas anteriores: no es un examen a ciegas.
 - La lluvia es de reanálisis, no de pluviómetros.
 - El "híbrido" es estadístico. No resuelve ecuaciones hidráulicas.
+
+---
+
+# Ampliación 1 (2027-01-01): fenómenos climáticos a escala de meses
+
+Agregada con la evaluación principal en curso y **sin haber visto sus resultados**. Motivo: El Niño y el Atlántico actúan a través de la lluvia de varios meses. A 15 días su efecto ya está en los niveles y la lluvia observados, pero a escala estacional podrían aportar información propia.
+
+**H4.** Agregar los fenómenos climáticos reduce el MAE del nivel máximo de los próximos meses frente a un modelo que solo conoce el estado del río y la lluvia caída.
+
+- **Emisión:** el primer día de cada mes, 1990–2025, reentrenando cada año solo con objetivos ya observados (desde 1966).
+- **Objetivos:** nivel máximo en Concepción en los meses 1 a 3 y 4 a 6, y si ese máximo llega a 5,50 m.
+- **Modelos:** (0) climatología del mes; (A) estado del río: nivel en Concepción y Bahía Negra, cambio de 30 días, lluvia de 90 días y época; (B) A más Niño 3.4, Atlántico tropical norte (TNA), Atlántico tropical sur (TSA) y Niño 3.4 por época. Regresión ridge y logística, con penalización 10 fija sobre variables estandarizadas.
+- **Sin información futura:** los índices entran con dos meses de atraso, para usar solo valores ya publicados.
+- **Comparaciones principales:** B contra A en MAE, para los dos objetivos, con remuestreo por años y corrección de Holm. Exploratorio: puntaje de Brier.
+- **Descriptivo:** frecuencia de años con máximo de enero a julio ≥ 5,50 m según Niño 3.4 de octubre a diciembre (≥ 1,0 °C, ≥ 1,5 °C, resto), con prueba exacta de Fisher.
+- **Limitación:** ya se sabía que 1982/83, 1997/98 y 2015/16 tuvieron crecidas, y una prueba previa con árboles a 30, 60 y 90 días no mostró mejora al agregar El Niño.
