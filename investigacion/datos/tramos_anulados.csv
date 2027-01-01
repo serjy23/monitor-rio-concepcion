@@ -1,0 +1,20 @@
+estacion,desde,hasta,dias,motivo,desvio_vecinas_m
+bahia_negra,1998-05-06,1998-05-27,20,recta,0.21
+bahia_negra,2000-05-03,2000-05-30,26,recta,0.4
+bahia_negra,2012-11-12,2012-12-02,19,recta,0.44
+bahia_negra,2014-01-01,2014-01-21,19,recta,1.21
+bahia_negra,2016-05-24,2016-06-13,19,recta,0.36
+bahia_negra,2022-11-20,2023-04-06,136,recta,2.3
+bahia_negra,2023-04-06,2023-05-21,44,recta,0.44
+bahia_negra,2023-09-29,2024-03-28,180,recta,2.21
+fuerte_olimpo,1977-12-26,1978-01-15,19,recta,0.2
+fuerte_olimpo,1978-05-30,1978-06-19,19,recta,0.21
+fuerte_olimpo,1985-03-26,1985-04-16,20,recta,0.36
+fuerte_olimpo,2001-04-10,2001-05-08,27,recta,0.54
+fuerte_olimpo,2006-02-28,2006-03-20,19,recta,0.25
+vallemi,1990-04-30,1994-01-01,1341,recta,6.14
+vallemi,2018-03-01,2018-03-27,25,recta,0.5
+vallemi,1988-01-01,1988-09-22,266,copia 1988-1989,
+vallemi,1989-01-01,1989-09-22,265,copia 1988-1989,
+concepcion,1962-05-04,1962-05-26,21,recta,0.31
+rosario,1978-10-28,1978-11-18,20,recta,0.26

@@ -1,2 +1,4 @@
 cache/
+cache2/
 resultados/pronosticos.csv.gz
+resultados/*.pkl

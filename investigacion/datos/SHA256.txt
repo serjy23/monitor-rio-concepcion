@@ -1,1 +1,2 @@
 e385cd955a0ccdcaa98572aef9021f16759438dcb00e1cdd4a2a65f820c0f87a  serie_congelada.csv.gz
+e9f51ad6121e78c46e3633f3e7b5c4f537680dad35a36c147c7ee063eb89b60d  serie_corregida.csv.gz

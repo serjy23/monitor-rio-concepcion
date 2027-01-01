@@ -65,3 +65,33 @@ Agregada con la evaluación principal en curso y **sin haber visto sus resultado
 - **Comparaciones principales:** B contra A en MAE, para los dos objetivos, con remuestreo por años y corrección de Holm. Exploratorio: puntaje de Brier.
 - **Descriptivo:** frecuencia de años con máximo de enero a julio ≥ 5,50 m según Niño 3.4 de octubre a diciembre (≥ 1,0 °C, ≥ 1,5 °C, resto), con prueba exacta de Fisher.
 - **Limitación:** ya se sabía que 1982/83, 1997/98 y 2015/16 tuvieron crecidas, y una prueba previa con árboles a 30, 60 y 90 días no mostró mejora al agregar El Niño.
+
+---
+
+# Ampliación 2 (2027-01-01): datos corregidos, afluentes y crecidas nunca vistas
+
+Escrita después de ver los resultados de la versión 1 y **antes** de correr lo que sigue. H5 y H6 nacen de esos resultados.
+
+## Corrección de datos
+En Vallemí la fuente trae una línea recta entre 1990 y 1993, mientras las estaciones vecinas crecían. Se aplica la misma regla a las 9 estaciones (`calidad.py`): se anula todo tramo de 20 días o más que no se aparte más de 1 cm de una recta, si alguna vecina se apartó 20 cm o más de la suya. Además, en Vallemí el tramo del 1/1 al 22/9 es prácticamente idéntico en 1988 y en 1989, con desvíos de hasta 3 m respecto de las vecinas. Regla para todas: si dos años comparten 60 o más días del calendario iguales (±1 cm), se anula en ambos el período que va del primer al último día igual. Los tramos anulados quedan en `datos/tramos_anulados.csv`. Los días anulados no se usan para entrenar ni para evaluar.
+
+Se repiten H1 y H2 con los datos corregidos y se informan **las dos versiones**.
+
+## H5. Afluentes
+Agregar la lluvia de las cuencas del Apa (San Carlos) y del Aquidabán (Paso Barreto), acumulada a 3, 7 y 30 días, reduce el MAE de la mezcla en Concepción **con el río en subida** (más de 3 cm en 3 días, a cualquier nivel).
+- Mismo diseño hacia adelante. Comparaciones principales: 3, 7 y 15 días, con Holm.
+- Exploratorio: sumar además el caudal simulado por GloFAS (Apa, Aquidabán e Ypané, desde 1997; nivel y cambios a 1, 3 y 7 días) en los bloques desde 2006. Es una simulación, no una medición.
+
+## H6. Crecidas nunca vistas
+Experimento controlado en 9 estaciones del río Paraguay: Bahía Negra, Fuerte Olimpo, Vallemí, Concepción, Rosario, Villeta, Asunción, Alberdi y Pilar.
+- **Años de crecida:** años hidrológicos (septiembre a agosto) cuyo máximo supera el percentil 80 de los máximos anuales de la estación.
+- **Vista:** se pronostica cada año de crecida sin ese grupo de años, pero con las demás crecidas en el entrenamiento (4 grupos).
+- **Control:** igual, quitando además tantos años tranquilos al azar como crecidas quedaban.
+- **Nunca vista:** se quitan del entrenamiento todos los años de crecida.
+- **Variables:** solo niveles (la propia estación, hasta tres aguas arriba y una aguas abajo) y época del año, iguales para todas.
+- **Modelos:** lineal robusto, HistGB, XGBoost y su mezcla, con los parámetros ya usados.
+- **Medida principal:** MAE en los días de crecida cuyo nivel al emitir supera el percentil 90 de todos los días de la estación.
+- **H6:** el deterioro (nunca vista menos control) es mayor en la mezcla que en el lineal. Principales: 3, 7 y 15 días, con Holm.
+- **Incertidumbre:** remuestreo de años hidrológicos completos, con las 9 estaciones juntas, porque comparten las crecidas.
+
+**Limitación:** es un experimento sobre la capacidad de extrapolar, no un pronóstico en tiempo real: usa años posteriores para entrenar.
