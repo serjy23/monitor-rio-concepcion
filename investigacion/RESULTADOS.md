@@ -59,7 +59,7 @@ Con la serie corregida. Errores en cm (MAE), sin lluvia futura.
 | **H5** Afluentes | **Se confirma, con efecto chico**: la lluvia del Apa y el Aquidabán baja el error de la mezcla con el río en subida 0,06, 0,67 y 0,35 cm a 3, 7 y 15 días (Holm p = 0,032, 0,003 y 0,008). En el lineal no hay mejora demostrable |
 | **H6** Crecidas nunca vistas | **Se confirma a 7 y 15 días** (+0,51 y +1,59 cm de deterioro extra de la mezcla; Holm p = 0,006), **no a 3** (p = 0,18) |
 
-Corregir Vallemí cambió poco los errores (menos de 0,5 cm en el promedio de 1990–2025) y no mejoró la crecida de 2026 (mezcla a 7 días: 77,4 antes, 79,3 después).
+Corregir Vallemí cambió poco el error de la mezcla (menos de 0,5 cm en el conjunto de los días de 1990–2025) y no mejoró la crecida de 2026 (mezcla a 7 días: 77,4 antes, 79,3 después).
 
 ## H6: nueve estaciones, 28 años con crecida
 Días con nivel alto y en subida (exploratorio; la medida principal es nivel alto):
