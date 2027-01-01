@@ -45,3 +45,46 @@ Hubo crecida (≥ 5,50 m entre enero y julio) en 6 de 11 años posteriores a Ni�
 - El protocolo no fijó qué ancho usar cuando el rango adaptativo pide más cobertura que todo lo visto. Se usó el error máximo ampliado 50 %, y eso explica parte de su ancho excesivo.
 - `resultados/pronosticos.csv.gz` (7 MB) no está en el repositorio: se regenera con `evaluacion.py` en unos 30 minutos. Luego se corren `analisis.py` y `estacional.py`.
 - Todo lo que se pruebe a partir de estos resultados es exploratorio y debe declararse así.
+
+---
+
+# Resultados de la ampliación 2 (2027-01-01)
+
+Con la serie corregida. Errores en cm (MAE), sin lluvia futura.
+
+| | Resultado |
+|---|---|
+| **H1** (repetida) | **Se confirma**: −0,3, −0,8 y −1,8 cm a 3, 7 y 15 días (Holm p = 0,006) |
+| **H2** (repetida) | **No se confirma** (Holm p = 1,0) |
+| **H5** Afluentes | **Se confirma, con efecto chico**: la lluvia del Apa y el Aquidabán baja el error de la mezcla con el río en subida 0,06, 0,67 y 0,35 cm a 3, 7 y 15 días (Holm p = 0,032, 0,003 y 0,008). En el lineal no hay mejora demostrable |
+| **H6** Crecidas nunca vistas | **Se confirma a 7 y 15 días** (+0,51 y +1,59 cm de deterioro extra de la mezcla; Holm p = 0,006), **no a 3** (p = 0,18) |
+
+Corregir Vallemí cambió poco los errores (menos de 0,5 cm en el promedio de 1990–2025) y no mejoró la crecida de 2026 (mezcla a 7 días: 77,4 antes, 79,3 después).
+
+## H6: nueve estaciones, 28 años con crecida
+Días con nivel alto y en subida (exploratorio; la medida principal es nivel alto):
+
+| Plazo | Lineal: control | Lineal: nunca vista | Mezcla: control | Mezcla: nunca vista |
+|---|---|---|---|---|
+| 3 | 5,5 | 5,8 | 5,3 | 5,8 |
+| 7 | 13,3 | 14,5 | 12,4 | 14,7 |
+| 15 | 28,6 | 31,6 | 26,8 | 33,8 |
+
+A 15 días la ventaja se invierte: con crecidas conocidas la mezcla gana por 2,1 cm (IC −4,1 a 0,1); sin ellas pierde por 2,2 cm (IC 0,4 a 4,4). En la medida principal (todo nivel alto) la mezcla pierde su ventaja, pero no queda peor que el lineal.
+
+El deterioro no es igual en todos lados: es mayor en Concepción, Fuerte Olimpo, Rosario y Vallemí. En Alberdi y Villeta ocurre lo contrario, al menos en algún plazo.
+
+![Figura 1](figuras/fig1_crecidas_nunca_vistas.png)
+
+## Crecida de 2026 en Concepción, nivel ≥ 5,50 m (una sola crecida, sin pruebas de significancia)
+| Plazo | Mezcla | + lluvia de afluentes | + caudal simulado | Lineal | Lineal + caudal simulado |
+|---|---|---|---|---|---|
+| 3 | 18,2 | 16,5 | 14,8 | 16,5 | 14,6 |
+| 7 | 79,3 | 69,5 | 64,0 | 60,7 | 53,0 |
+| 15 | 254,5 | 235,6 | 208,6 | 186,3 | 172,4 |
+
+## Límites
+- Las estaciones comparten río y crecidas: el remuestreo es por año, no por estación.
+- El subconjunto "supera lo visto" de las tablas se define con el nivel que finalmente ocurrió; solo describe.
+- El caudal simulado (GloFAS) y la lluvia son productos de reanálisis. En tiempo real estarían disponibles con otra calidad.
+- Las columnas "caudal simulado" incluyen también la lluvia de afluentes.
